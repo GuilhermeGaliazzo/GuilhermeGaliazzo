@@ -1,32 +1,3 @@
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f2027,100:203a43&height=180&section=header&text=Guilherme%20Galiazzo&fontSize=40&fontColor=ffffff" />
+  <img src="./header.svg" alt="Guilherme Galiazzo" width="100%">
 </p>
-
-# 👋 Olá, Bem vindo(a)!
-
-<p>🎯 Objetivo atual: Conseguir minha primeira vaga na área de TI.</p>
-<p>💻 Estudando: Spring</p>
-<p>🚀 Buscando evolução constante e novas oportunidades</p>
-
-## 🧠 Sobre mim
-Olá! Sou Guilherme, estudante de Engenharia de Software na Cruzeiro do Sul e desenvolvedor back-end em formação, com foco em Java. Atualmente, estou aprimorando meus conhecimentos em programação e desenvolvimento de sistemas. No futuro, pretendo estudar front-end e testes de software para me tornar um profissional mais completo.
-
-## 🛠️ Tecnologias & Ferramentas
-
-<div style="display: inline_block"><br>
-  <img align="center" alt="Java logo" height="40" src="https://raw.githubusercontent.com/devicons/devicon/master/icons/java/java-original.svg">
-  <img align="center" alt="Python logo" height="40" src="https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg">
-  <img align="center" alt="Git logo" height="40" src="https://raw.githubusercontent.com/devicons/devicon/master/icons/git/git-original.svg">
-  <img align="center" alt="IntelliJ logo" height="40" src="https://raw.githubusercontent.com/devicons/devicon/master/icons/intellij/intellij-original.svg">
-</div>
-
-
-## 🌐 Contato
-
-<p>**Email:** guilhermegaliazzo.dev@outlook.com </p>
-<p>**LinkedIn:**  https://www.linkedin.com/in/guilherme-galiazzo-bb3946233</p>
-
-
-
-
-
