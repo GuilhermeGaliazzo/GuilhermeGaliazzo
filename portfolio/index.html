@@ -29,6 +29,7 @@ a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 <style>
 nav.top{position:sticky;top:0;z-index:5;background:rgba(26,15,31,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule);display:flex;gap:4px;align-items:center;padding:0 max(5vw,16px);overflow-x:auto}
 nav.top b{font-family:"Inter Tight";font-weight:700;margin-right:auto;padding-right:16px;white-space:nowrap}
+.lang{display:flex;gap:2px;margin-left:8px;flex:none;border:1px solid var(--rule);border-radius:999px;padding:3px}.lang button{font:700 13px Inter,sans-serif;background:none;border:0;color:var(--mut);padding:6px 10px;border-radius:999px;cursor:pointer;min-height:32px}.lang button[aria-pressed=true]{background:var(--rose);color:#1a0f1f}.lang button:focus-visible{outline:3px solid var(--ink)}
 nav.top a{flex:none;padding:14px 10px;font-size:15px;font-weight:600;text-decoration:none;color:var(--mut)}nav.top a:hover{color:var(--ink)}
 @media(max-width:900px){nav.top{position:static}}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,5vw,72px);align-items:center}
@@ -52,20 +53,20 @@ nav.top a{flex:none;padding:14px 10px;font-size:15px;font-weight:600;text-decora
 .key{display:flex;gap:18px;flex-wrap:wrap;font-size:13.5px;color:var(--mut);margin-top:14px}
 .key em{display:inline-block;width:18px;height:7px;border-radius:3px;margin-right:6px;vertical-align:middle}
 </style>
-<nav class="top" aria-label="Seções"><b>Guilherme Galiazzo</b><a href="#porque">Por que contratar</a><a href="#servicos">Serviços</a><a href="#projetos">Projetos</a><a href="#processo">Como funciona</a><a href="#curriculo">Currículo</a><a href="#faq">Dúvidas</a><a href="#contato">Contato</a></nav>
+<nav class="top" aria-label="Seções"><b>Guilherme Galiazzo</b><a href="#porque" data-t="n1">Por que contratar</a><a href="#servicos" data-t="n2">Serviços</a><a href="#projetos" data-t="n3">Projetos</a><a href="#processo" data-t="n4">Como funciona</a><a href="#curriculo" data-t="n5">Currículo</a><a href="#faq" data-t="n6">Dúvidas</a><a href="#contato" data-t="n7">Contato</a><span class="lang" role="group" aria-label="Idioma / Language"><button type="button" data-l="pt" lang="pt-BR">PT</button><button type="button" data-l="en" lang="en">EN</button></span></nav>
 
 <header class="band"><div class="in hero">
   <div>
-    <h1>Seu projeto pronto em <strong>dias</strong>, não em semanas.</h1>
-    <div class="who"><img src="foto.jpg" alt="Foto de Guilherme Galiazzo" width="64" height="64"><p class="role">Guilherme Galiazzo<br><span>Desenvolvimento com IA · back-end, dados e automação</span></p></div>
-    <p class="lead">Sou Guilherme, estudante de Inteligência Artificial. Uso IA para escrever código e conteúdo em alta velocidade, e reviso, testo e documento cada entrega antes de ela chegar até você.</p>
-    <div class="ctas"><a class="btn pri" href="#contato">Pedir um orçamento</a><a class="btn" href="#projetos">Ver os 15 projetos</a></div>
+    <h1 data-h="h1">Seu projeto pronto em <strong>dias</strong>, não em semanas.</h1>
+    <div class="who"><img src="foto.jpg" alt="Foto de Guilherme Galiazzo" width="64" height="64"><p class="role">Guilherme Galiazzo<br><span data-t="role">Desenvolvimento com IA · back-end, dados e automação</span></p></div>
+    <p class="lead" data-t="intro">Sou Guilherme, estudante de Inteligência Artificial. Uso IA para escrever código e conteúdo em alta velocidade, e reviso, testo e documento cada entrega antes de ela chegar até você.</p>
+    <div class="ctas"><a class="btn pri" href="#contato" data-t="cta1">Pedir um orçamento</a><a class="btn" href="#projetos" data-t="cta2">Ver os 15 projetos</a></div>
   </div>
   <figure class="clock" style="margin:0">
     <div class="big"><div class="ia" id="tIA"></div><div class="hum" id="tHum"></div></div>
-    <p class="cap">Tempo de produção dos 12 projetos de demonstração, comparado com a minha estimativa para um freelancer trabalhando sem IA.</p>
+    <p class="cap" data-t="cap">Tempo de produção dos 12 projetos de demonstração, comparado com a minha estimativa para um freelancer trabalhando sem IA.</p>
     <div id="bars"></div>
-    <div class="key"><span><em style="background:var(--rose)"></em>Com IA (medido)</span><span><em style="background:var(--dusk)"></em>Sem IA (estimativa, ponto médio)</span></div>
+    <div class="key"><span><em style="background:var(--rose)"></em><span data-t="k1">Com IA (medido)</span></span><span><em style="background:var(--dusk)"></em><span data-t="k2">Sem IA (estimativa, ponto médio)</span></span></div>
   </figure>
 </div></header>
 
@@ -81,14 +82,14 @@ nav.top a{flex:none;padding:14px 10px;font-size:15px;font-weight:600;text-decora
 .split b{display:block;margin-bottom:6px}.split ul{margin:0;padding-left:18px;color:var(--mut)}
 </style>
 <section class="band" id="porque"><div class="in">
-  <h2>Por que contratar um desenvolvedor que trabalha com IA</h2>
-  <p class="lead">Você paga pelo resultado, não pelas horas digitando. A IA acelera a produção; o meu trabalho é garantir que o resultado funcione e atenda ao seu briefing.</p>
+  <h2 data-t="whyh">Por que contratar um desenvolvedor que trabalha com IA</h2>
+  <p class="lead" data-t="whyl">Você paga pelo resultado, não pelas horas digitando. A IA acelera a produção; o meu trabalho é garantir que o resultado funcione e atenda ao seu briefing.</p>
   <div class="why" id="why"></div>
   <div class="vibe">
-    <div><h3>O que é "vibe coding"</h3><p>É programar conversando com uma IA: eu descrevo o que precisa ser feito, a IA escreve o código e eu dirijo, corrijo e testo até ficar certo. Ferramentas como o Claude transformaram dias de digitação em minutos.</p><p>Isso não dispensa conhecimento: saber o que pedir, conferir o que a IA entregou e achar os erros é o que separa um projeto que funciona de um que quebra no primeiro uso.</p></div>
+    <div><h3 data-t="vibeh">O que é "vibe coding"</h3><p data-t="vibe1">É programar conversando com uma IA: eu descrevo o que precisa ser feito, a IA escreve o código e eu dirijo, corrijo e testo até ficar certo. Ferramentas como o Claude transformaram dias de digitação em minutos.</p><p data-t="vibe2">Isso não dispensa conhecimento: saber o que pedir, conferir o que a IA entregou e achar os erros é o que separa um projeto que funciona de um que quebra no primeiro uso.</p></div>
     <div class="split">
-      <div><b>A IA faz</b><ul><li>Escreve o código e o texto</li><li>Gera variações rápidas</li><li>Monta a documentação</li></ul></div>
-      <div><b>Eu faço</b><ul><li>Entendo o seu briefing</li><li>Reviso e testo tudo</li><li>Corrijo bugs e ajusto</li><li>Respondo por você</li></ul></div>
+      <div><b data-t="aih">A IA faz</b><ul data-h="aiul"><li>Escreve o código e o texto</li><li>Gera variações rápidas</li><li>Monta a documentação</li></ul></div>
+      <div><b data-t="meh">Eu faço</b><ul data-h="meul"><li>Entendo o seu briefing</li><li>Reviso e testo tudo</li><li>Corrijo bugs e ajusto</li><li>Respondo por você</li></ul></div>
     </div>
   </div>
 </div></section>
@@ -101,10 +102,10 @@ nav.top a{flex:none;padding:14px 10px;font-size:15px;font-weight:600;text-decora
 .note{color:var(--mut);font-size:13.5px;margin-top:12px}
 </style>
 <section class="band" id="servicos"><div class="in">
-  <h2>O que eu entrego</h2>
-  <p class="lead">Quatro áreas, com prazos pensados para incluir conversa, revisões e testes, não só a produção.</p>
+  <h2 data-t="svch">O que eu entrego</h2>
+  <p class="lead" data-t="svcl">Quatro áreas, com prazos pensados para incluir conversa, revisões e testes, não só a produção.</p>
   <div class="svc" id="svc"></div>
-  <p class="note">Prazos típicos depois do briefing aprovado. O prazo exato vai na proposta de cada projeto.</p>
+  <p class="note" data-t="svcn">Prazos típicos depois do briefing aprovado. O prazo exato vai na proposta de cada projeto.</p>
 </div></section>
 
 <style>
@@ -122,12 +123,12 @@ nav.top a{flex:none;padding:14px 10px;font-size:15px;font-weight:600;text-decora
 .honest{color:var(--mut);font-size:14px;margin-top:22px;max-width:80ch}
 </style>
 <section class="band" id="projetos"><div class="in">
-  <h2>15 projetos, do briefing à entrega documentada</h2>
-  <p class="lead">Clique no nome para ver o projeto. Doze projetos de demonstração feitos a partir de briefings reais de vagas da Workana e do 99Freelas, cada um com código, testes e documentação técnica. Mais três projetos pessoais em andamento.</p>
+  <h2 data-t="prh">15 projetos, do briefing à entrega documentada</h2>
+  <p class="lead" data-t="prl">Clique no nome para ver o projeto. Doze projetos de demonstração feitos a partir de briefings reais de vagas da Workana e do 99Freelas, cada um com código, testes e documentação técnica. Mais três projetos pessoais em andamento.</p>
   <div class="cards" id="demo"></div>
-  <h3 class="sub" style="font-size:26px">Projetos pessoais</h3>
+  <h3 class="sub" style="font-size:26px" data-t="pess">Projetos pessoais</h3>
   <div class="cards" id="pessoais"></div>
-  <p class="honest">Os projetos 01 a 12 são de demonstração: os briefings vêm de vagas reais, mas as empresas e os dados são fictícios. O tempo "com IA" foi medido pelo relógio do ambiente, do início ao fim da produção; o tempo "sem IA" é uma estimativa minha, só como referência. Clique no nome de um projeto para abrir a entrega, ou em "Documentação técnica" para ver briefing, decisões, testes e código.</p>
+  <p class="honest" data-t="honest">Os projetos 01 a 12 são de demonstração: os briefings vêm de vagas reais, mas as empresas e os dados são fictícios. O tempo "com IA" foi medido pelo relógio do ambiente, do início ao fim da produção; o tempo "sem IA" é uma estimativa minha, só como referência. Clique no nome de um projeto para abrir a entrega, ou em "Documentação técnica" para ver briefing, decisões, testes e código.</p>
 </div></section>
 
 <style>
@@ -137,8 +138,8 @@ nav.top a{flex:none;padding:14px 10px;font-size:15px;font-weight:600;text-decora
 .steps p{margin:6px 0 0;color:var(--mut);font-size:15px}
 </style>
 <section class="band" id="processo"><div class="in">
-  <h2>Como funciona</h2>
-  <p class="lead">Um processo curto e transparente: você acompanha cada etapa e aprova antes da próxima.</p>
+  <h2 data-t="proh">Como funciona</h2>
+  <p class="lead" data-t="prol">Um processo curto e transparente: você acompanha cada etapa e aprova antes da próxima.</p>
   <ol class="steps" id="steps"></ol>
 </div></section>
 
@@ -150,7 +151,7 @@ nav.top a{flex:none;padding:14px 10px;font-size:15px;font-weight:600;text-decora
 .faq p{margin:0 0 16px;color:var(--mut)}
 </style>
 <section class="band" id="faq"><div class="in">
-  <h2>Dúvidas comuns</h2>
+  <h2 data-t="faqh">Dúvidas comuns</h2>
   <div class="faq" id="perguntas"></div>
 </div></section>
 
@@ -172,15 +173,15 @@ footer{color:var(--mut);font-size:14px;border-top:1px solid var(--rule)}
 </style>
 <section class="band" id="contato"><div class="in about">
   <div class="cv" id="curriculo">
-    <div class="cvh"><img src="foto.jpg" alt="Foto de Guilherme Galiazzo"><div><h2 style="margin:0">Currículo</h2><p class="lead" style="font-size:16px">Guilherme Galiazzo Massari Rodrigues · Pindamonhangaba, SP · atendo 100% online</p></div></div>
-    <p class="lead" style="margin:18px 0">Busco estágio, vaga de entrada ou projetos freelance em back-end, dados e inteligência artificial.</p>
+    <div class="cvh"><img src="foto.jpg" alt="Foto de Guilherme Galiazzo"><div><h2 style="margin:0" data-t="cvh">Currículo</h2><p class="lead" style="font-size:16px" data-t="cvsub">Guilherme Galiazzo Massari Rodrigues · Pindamonhangaba, SP · atendo 100% online</p></div></div>
+    <p class="lead" style="margin:18px 0" data-t="cvl">Busco estágio, vaga de entrada ou projetos freelance em back-end, dados e inteligência artificial.</p>
     <div class="facts" id="facts"></div>
   </div>
   <div class="contact">
-    <h2>Vamos conversar?</h2>
-    <p>Mande um resumo do que você precisa e eu respondo com uma proposta, prazo e valor. Para vagas, peço que me escreva e eu envio o currículo em PDF.</p>
+    <h2 data-t="cth">Vamos conversar?</h2>
+    <p data-t="ctp">Mande um resumo do que você precisa e eu respondo com uma proposta, prazo e valor. Para vagas, peço que me escreva e eu envio o currículo em PDF.</p>
     <ul>
-      <li><span>E-mail</span><a href="mailto:guilhermemassari.rodrigues@gmail.com">guilhermemassari.rodrigues@gmail.com</a></li>
+      <li><span data-t="mail">E-mail</span><a href="mailto:guilhermemassari.rodrigues@gmail.com">guilhermemassari.rodrigues@gmail.com</a></li>
       <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/guilherme-galiazzo-bb3946233">linkedin.com/in/guilherme-galiazzo-bb3946233</a></li>
       <li><span>GitHub</span><a href="https://github.com/GuilhermeGaliazzo">github.com/GuilhermeGaliazzo</a></li>
     </ul>
@@ -191,8 +192,12 @@ footer{color:var(--mut);font-size:14px;border-top:1px solid var(--rule)}
 <script>
 {
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const n=v=>String(v).replace('.',',');
-const P=[
+const ENT={"01": "01-landing-page/index.html", "02": "02-site-institucional/dist/index.html", "03": "03-traducao-localizacao/relatorio_qa.html", "04": "04-redacao-seo/artigo.html", "05": "05-copywriting/pagina-de-vendas.html", "06": "06-automacao-python/exemplo_execucao.txt.html", "07": "07-planilha-excel/preview_resultado.png.html", "08": "08-analise-dados/relatorio.html", "09": "09-chatbot-ia/static/simulador.html", "10": "10-ebook-design/cozinha-facil.html", "11": "11-identidade-visual/manual-de-marca.html", "12": "12-video-motion/contamei-anuncio-15s.mp4.html"};
+const DIR=k=>'projetos/'+ENT[k].split('/')[0]+'/';
+// [id, short label, title, area, description, stack, minutes with AI, [hours without AI]]
+const T={
+pt:{
+ P:[
 ['01','Landing page','Landing page de captação: ContaMEI','Web','Página de lista de espera com teste A/B, eventos para Google Tag Manager, formulário validado e calculadora do DAS.',['HTML','CSS','JavaScript','JSON-LD'],2.5,[12,20]],
 ['02','Site + blog','Site institucional com blog: Prumo Segurança do Trabalho','Web','Site de consultoria com gerador estático próprio em Python, blog em Markdown, formulário em 2 etapas, sitemap e RSS.',['Python','Jinja2','Markdown','CSS'],2.9,[20,35]],
 ['03','Tradução','Tradução técnica e localização EN→PT-BR','Conteúdo','47 textos de software traduzidos com glossário e um script de QA que achou 2 erros; mais um resumo acadêmico PT→EN.',['JSON i18n','Python (QA)','Glossário'],1.6,[3,5]],
@@ -204,60 +209,143 @@ const P=[
 ['09','Chatbot IA','Chatbot com IA para WhatsApp','Dados e automação','Integração oficial com o WhatsApp, respostas com base de conhecimento, agendamento e relatório. Acertou 12 de 12 perguntas no teste.',['FastAPI','WhatsApp API','Claude / OpenAI','SQLite'],3.2,[25,40]],
 ['10','E-book','E-book diagramado: Cozinha Fácil','Design e mídia','13 páginas com capa, sumário, guia de economia e 10 receitas, exportado em PDF.',['HTML/CSS','PDF','SVG'],1.7,[12,20]],
 ['11','Identidade visual','Identidade visual e manual de marca','Design e mídia','Logo em 5 versões, paleta com contraste acessível, tipografia, mockups e regras de uso.',['SVG','Acessibilidade','Python'],1.7,[15,25]],
-['12','Vídeo 15 s','Anúncio vertical em motion graphics','Design e mídia','Vídeo 1080×1920 de 15 segundos com gancho, dor, solução e chamada, com trilha sincronizada.',['Motion','Áudio','FFmpeg'],1.7,[6,10]]];
-const ENT={"01": "01-landing-page/index.html", "02": "02-site-institucional/dist/index.html", "03": "03-traducao-localizacao/relatorio_qa.html", "04": "04-redacao-seo/artigo.html", "05": "05-copywriting/pagina-de-vendas.html", "06": "06-automacao-python/exemplo_execucao.txt.html", "07": "07-planilha-excel/preview_resultado.png.html", "08": "08-analise-dados/relatorio.html", "09": "09-chatbot-ia/static/simulador.html", "10": "10-ebook-design/cozinha-facil.html", "11": "11-identidade-visual/manual-de-marca.html", "12": "12-video-motion/contamei-anuncio-15s.mp4.html"};
-const DIR=k=>'projetos/'+ENT[k].split('/')[0]+'/';
-const tIA=P.reduce((a,p)=>a+p[6],0), tH=P.reduce((a,p)=>a+(p[7][0]+p[7][1])/2,0);
-document.getElementById('tIA').innerHTML=`${n(tIA.toFixed(0))} min<small>com IA, os 12 projetos</small>`;
-document.getElementById('tHum').innerHTML=`${Math.round(tH)} h<small>sem IA, estimativa aproximada</small>`;
-const maxH=Math.max(...P.map(p=>p[7][1]))*60, mid=p=>(p[7][0]+p[7][1])/2;
-document.getElementById('bars').innerHTML=P.map(p=>`<div class="tr"><span>${esc(p[1])}</span><div class="bars"><i class="a" style="width:${p[6]/maxH*100}%"></i><i class="h" style="width:${mid(p)*60/maxH*100}%"></i></div></div>`).join('');
-
-document.getElementById('why').innerHTML=[
+['12','Vídeo 15 s','Anúncio vertical em motion graphics','Design e mídia','Vídeo 1080×1920 de 15 segundos com gancho, dor, solução e chamada, com trilha sincronizada.',['Motion','Áudio','FFmpeg'],1.7,[6,10]]],
+ why:[
 ['Entrega rápida','A produção leva minutos; o tempo vai para entender o seu pedido, revisar e ajustar. Projetos que levariam semanas ficam prontos em dias.'],
 ['Preço mais justo','Menos horas de produção significam um orçamento menor do que o de uma agência, sem cortar testes nem documentação.'],
 ['Qualidade conferida','Cada entrega passa por testes e revisão. Nos projetos de demonstração encontrei e corrigi bugs reais antes da entrega.'],
-['Tudo documentado','Você recebe o projeto com um guia explicando como funciona, por que cada tecnologia foi usada e como mexer depois.']
-].map(([t,d])=>`<div><h3>${t}</h3><p>${d}</p></div>`).join('');
-
-document.getElementById('svc').innerHTML=[
+['Tudo documentado','Você recebe o projeto com um guia explicando como funciona, por que cada tecnologia foi usada e como mexer depois.']],
+ svc:[
 ['Sites e landing pages','Páginas de captação, sites institucionais com blog e páginas de vendas, rápidas e prontas para o Google.','2 a 7 dias'],
 ['Automação e chatbots','Robôs que coletam dados, enviam alertas, preenchem planilhas e chatbots com IA para WhatsApp.','5 a 14 dias'],
 ['Dados e planilhas','Limpeza de dados, relatórios com gráficos, planilhas automatizadas e análise de vendas e clientes.','2 a 7 dias'],
-['Conteúdo e design','Artigos com SEO, tradução EN↔PT, copy de vendas, e-books, identidade visual e vídeos curtos.','1 a 5 dias']
-].map(([t,d,p])=>`<div><h3>${t}</h3><p>${d}</p><div class="pz">Prazo típico: <b>${p}</b></div></div>`).join('');
-
-document.getElementById('demo').innerHTML=P.map(p=>`<article class="card"><div class="tag">${p[0]} · ${esc(p[3])}</div><h3><a class="pt" href="projetos/${ENT[p[0]]}">${esc(p[2])}</a></h3><p>${esc(p[4])}</p><div class="chips">${p[5].map(s=>`<span>${esc(s)}</span>`).join('')}</div><div class="tm"><span>Com IA: <b>${n(p[6])} min</b></span><span>Sem IA: <b class="h">${p[7][0]}–${p[7][1]} h</b></span></div><div class="acts"><a class="btn pri sm" href="projetos/${ENT[p[0]]}">Ver projeto</a><a class="btn sm" href="${DIR(p[0])}doc.html">Documentação técnica</a></div></article>`).join('');
-
-document.getElementById('pessoais').innerHTML=[
+['Conteúdo e design','Artigos com SEO, tradução EN↔PT, copy de vendas, e-books, identidade visual e vídeos curtos.','1 a 5 dias']],
+ pes:[
 ['Aplicação web','Channel Hub: painel de gestão de canais','Aplicação para conectar e administrar vários canais do YouTube em um só lugar, com IA para criar, editar e agendar vídeos e thumbnails.',['Web','IA','GitHub'],'Em desenvolvimento'],
 ['Jogo','Jogo Tycoon para Roblox','Economia com criptomoeda fictícia, peças de PC em 6 níveis de raridade, NPCs contratáveis e mercado com ofertas periódicas. Compatível com celular.',['Roblox Studio','Luau','IA via MCP'],'Em desenvolvimento'],
-['Conteúdo','Rede de 10 canais com vídeos animados','Canais temáticos de YouTube Shorts e TikTok em inglês, com roteiro, animação, narração e agendamento por fuso horário feitos com IA.',['YouTube','TikTok','ElevenLabs'],'Em andamento']
-].map(([t,h,d,s,st])=>`<article class="card"><div class="tag">${t}</div><h3>${esc(h)}</h3><p>${esc(d)}</p><div class="chips">${s.map(x=>`<span>${esc(x)}</span>`).join('')}</div><div class="tm"><span>Status: <b>${st}</b></span></div></article>`).join('');
-
-document.getElementById('steps').innerHTML=[
+['Conteúdo','Rede de 10 canais com vídeos animados','Canais temáticos de YouTube Shorts e TikTok em inglês, com roteiro, animação, narração e agendamento por fuso horário feitos com IA.',['YouTube','TikTok','ElevenLabs'],'Em andamento']],
+ steps:[
 ['Briefing','Você conta o que precisa. Eu faço as perguntas certas para não haver surpresa depois.'],
 ['Proposta','Envio escopo, prazo e valor por escrito. Só começo depois da sua aprovação.'],
 ['Primeira versão','Entrego uma versão funcionando cedo, para você ver e opinar logo.'],
 ['Ajustes','Faço as revisões combinadas na proposta até ficar do jeito que você quer.'],
-['Entrega','Você recebe os arquivos, o código e a documentação, e é dono de tudo.']
-].map(([t,d])=>`<li><h3>${t}</h3><p>${d}</p></li>`).join('');
-
-document.getElementById('perguntas').innerHTML=[
+['Entrega','Você recebe os arquivos, o código e a documentação, e é dono de tudo.']],
+ faq:[
 ['Código feito com IA é confiável?','A IA escreve rápido, mas também erra. Por isso cada entrega passa por testes e revisão minha antes de chegar até você, e eu explico o que foi feito na documentação.'],
 ['Se demora poucos minutos, por que leva dias para entregar?','Os minutos são só a produção. O prazo inclui entender o seu negócio, ajustar detalhes, testar em celular e computador e fazer as revisões com você.'],
 ['De quem é o código e o conteúdo?','Seus. Na entrega você recebe todos os arquivos e pode usar, alterar e hospedar onde quiser.'],
 ['Você dá suporte depois da entrega?','Sim. Correções de erros do que entreguei e ajustes pequenos podem ser combinados na proposta, e manutenção contínua pode ser contratada à parte.'],
-['Meus dados ficam em sigilo?','Sim. Uso os seus dados só para o seu projeto e posso assinar um acordo de confidencialidade se você precisar.']
-].map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
-
-document.getElementById('facts').innerHTML=[
+['Meus dados ficam em sigilo?','Sim. Uso os seus dados só para o seu projeto e posso assinar um acordo de confidencialidade se você precisar.']],
+ facts:[
 ['Formação','Bacharelado em Inteligência Artificial, Uniasselvi (EAD), previsão 2031'],
 ['Técnico','Técnico em Informática integrado ao Ensino Médio, Senac, 2022'],
 ['Ferramentas','Python (em estudo), Git e GitHub, Claude, ElevenLabs, Excel, Word, PowerPoint, Photoshop básico'],
 ['Idiomas','Português nativo · Inglês, leitura intermediária'],
-['Interesses','Back-end, análise de dados e inteligência artificial'],['Currículo em PDF','Envio por e-mail, é só pedir']
-].map(([k,v])=>`<div><span>${k}</span><b style="font-weight:400">${v}</b></div>`).join('');
+['Interesses','Back-end, análise de dados e inteligência artificial'],['Currículo em PDF','Envio por e-mail, é só pedir']],
+ w:{ia:'com IA, os 12 projetos',hum:'sem IA, estimativa aproximada',pz:'Prazo típico',with:'Com IA',without:'Sem IA',see:'Ver projeto',doc:'Documentação técnica',st:'Status',dec:',',title:'Guilherme Galiazzo – Desenvolvimento com IA',lang:'pt-BR'}
+},
+en:{
+ P:[
+['01','Landing page','Lead-capture landing page: ContaMEI','Web','Waitlist page with A/B testing, Google Tag Manager events, a validated form and a tax calculator.',['HTML','CSS','JavaScript','JSON-LD'],2.5,[12,20]],
+['02','Site + blog','Company website with blog: Prumo Workplace Safety','Web','Consulting website with a custom Python static-site generator, Markdown blog, 2-step form, sitemap and RSS.',['Python','Jinja2','Markdown','CSS'],2.9,[20,35]],
+['03','Translation','Technical translation and localization EN→PT-BR','Content','47 software strings translated with a glossary and a QA script that caught 2 errors, plus an academic abstract PT→EN.',['JSON i18n','Python (QA)','Glossary'],1.6,[3,5]],
+['04','SEO article','SEO-optimized article','Content','A 1,249-word guide that passed 11 of 11 checks in a custom SEO checker, with easy readability (Flesch ≈ 75).',['SEO brief','Python','Readability'],1.6,[3,5]],
+['05','Sales copy','Copywriting for a digital product','Content','Ready-to-use sales page, 5 headlines, 3 cart-recovery emails and a UGC video script.',['PAS / AIDA','HTML','Email','Script'],1.2,[6,10]],
+['06','Automation','Price monitor with alerts and Excel','Data and automation','Scrapes 2 stores, keeps history in SQLite, alerts on price drops and stock-outs, outputs a formatted spreadsheet, with 10 automated tests.',['Python','BeautifulSoup','SQLite','pandas','pytest'],2.4,[12,20]],
+['07','Spreadsheet','Automated assessment spreadsheet','Data and automation','Dropdown questionnaire that produces a score, priorities, an action plan and charts, using only native Excel formulas.',['Excel','Formulas','Conditional formatting'],1.7,[6,10]],
+['08','Data analysis','Sales analysis: cohorts and RFM','Data and automation','13.8k orders cleaned and analyzed: KPIs, seasonality, margin by channel, retention and customer segmentation.',['pandas','Charts','RFM','Cohorts'],2.2,[10,16]],
+['09','AI chatbot','AI chatbot for WhatsApp','Data and automation','Official WhatsApp integration, knowledge-base answers, scheduling and reporting. Answered 12 of 12 test questions correctly.',['FastAPI','WhatsApp API','Claude / OpenAI','SQLite'],3.2,[25,40]],
+['10','E-book','E-book layout: Cozinha Fácil (easy cooking)','Design and media','13 pages with cover, table of contents, savings guide and 10 recipes, exported to PDF.',['HTML/CSS','PDF','SVG'],1.7,[12,20]],
+['11','Brand identity','Brand identity and brand guidelines','Design and media','Logo in 5 versions, accessible-contrast palette, typography, mockups and usage rules.',['SVG','Accessibility','Python'],1.7,[15,25]],
+['12','15 s video','Vertical motion-graphics ad','Design and media','15-second 1080×1920 video with hook, pain point, solution and call to action, with a synced soundtrack.',['Motion','Audio','FFmpeg'],1.7,[6,10]]],
+ why:[
+['Fast delivery','Production takes minutes; the time goes into understanding your request, reviewing and refining. Projects that would take weeks are ready in days.'],
+['Fairer pricing','Fewer production hours mean a lower quote than an agency, without cutting tests or documentation.'],
+['Checked quality','Every delivery is tested and reviewed. In the demo projects I found and fixed real bugs before delivery.'],
+['Fully documented','You get the project with a guide explaining how it works, why each technology was chosen and how to change it later.']],
+ svc:[
+['Websites and landing pages','Lead-capture pages, company websites with blogs and sales pages, fast and ready for Google.','2 to 7 days'],
+['Automation and chatbots','Bots that collect data, send alerts and fill spreadsheets, plus AI chatbots for WhatsApp.','5 to 14 days'],
+['Data and spreadsheets','Data cleaning, reports with charts, automated spreadsheets and sales and customer analysis.','2 to 7 days'],
+['Content and design','SEO articles, EN↔PT translation, sales copy, e-books, brand identity and short videos.','1 to 5 days']],
+ pes:[
+['Web app','Channel Hub: channel management dashboard','An app to connect and manage several YouTube channels in one place, with AI to create, edit and schedule videos and thumbnails.',['Web','AI','GitHub'],'In development'],
+['Game','Tycoon game for Roblox','Economy with a fictional cryptocurrency, PC parts in 6 rarity tiers, hireable NPCs and a market with rotating offers. Mobile-friendly.',['Roblox Studio','Luau','AI via MCP'],'In development'],
+['Content','Network of 10 animated video channels','Themed YouTube Shorts and TikTok channels in English, with script, animation, narration and time-zone scheduling done with AI.',['YouTube','TikTok','ElevenLabs'],'Ongoing']],
+ steps:[
+['Brief','You tell me what you need. I ask the right questions so there are no surprises later.'],
+['Proposal','I send scope, timeline and price in writing. I only start after you approve.'],
+['First version','I deliver a working version early, so you can see it and give feedback right away.'],
+['Revisions','I make the revisions agreed in the proposal until it is the way you want.'],
+['Delivery','You get the files, the code and the documentation, and you own all of it.']],
+ faq:[
+['Is AI-written code reliable?','AI writes fast, but it also makes mistakes. That is why every delivery is tested and reviewed by me before it reaches you, and I explain what was done in the documentation.'],
+['If it takes minutes, why does delivery take days?','The minutes are just production. The timeline includes understanding your business, fine-tuning details, testing on phone and desktop and doing revisions with you.'],
+['Who owns the code and content?','You do. On delivery you get all the files and can use, change and host them wherever you want.'],
+['Do you offer support after delivery?','Yes. Bug fixes on what I delivered and small tweaks can be included in the proposal, and ongoing maintenance can be hired separately.'],
+['Is my data kept confidential?','Yes. I use your data only for your project and can sign an NDA if you need one.']],
+ facts:[
+['Education','Bachelor’s in Artificial Intelligence, Uniasselvi (online), expected 2031'],
+['Technical','IT Technician program integrated with high school, Senac, 2022'],
+['Tools','Python (learning), Git and GitHub, Claude, ElevenLabs, Excel, Word, PowerPoint, basic Photoshop'],
+['Languages','Portuguese (native) · English (intermediate reading)'],
+['Interests','Back-end, data analysis and artificial intelligence'],['PDF résumé','Sent by email on request']],
+ w:{ia:'with AI, all 12 projects',hum:'without AI, rough estimate',pz:'Typical timeline',with:'With AI',without:'Without AI',see:'View project',doc:'Technical docs (PT)',st:'Status',dec:'.',title:'Guilherme Galiazzo – AI-Assisted Development',lang:'en'},
+ s:{n1:'Why hire me',n2:'Services',n3:'Projects',n4:'How it works',n5:'Résumé',n6:'FAQ',n7:'Contact',
+ h1:'Your project ready in <strong>days</strong>, not weeks.',
+ role:'AI-assisted development · back-end, data and automation',
+ intro:'I’m Guilherme, an Artificial Intelligence student. I use AI to write code and content at high speed, and I review, test and document every delivery before it reaches you.',
+ cta1:'Get a quote',cta2:'See the 15 projects',
+ cap:'Production time for the 12 demo projects, compared with my estimate for a freelancer working without AI.',
+ k1:'With AI (measured)',k2:'Without AI (estimate, midpoint)',
+ whyh:'Why hire a developer who works with AI',
+ whyl:'You pay for results, not for hours of typing. AI speeds up production; my job is to make sure the result works and matches your brief.',
+ vibeh:'What is "vibe coding"',
+ vibe1:'It means programming by talking to an AI: I describe what needs to be done, the AI writes the code, and I steer, fix and test until it’s right. Tools like Claude have turned days of typing into minutes.',
+ vibe2:'That doesn’t replace know-how: knowing what to ask for, checking what the AI delivered and finding the bugs is what separates a project that works from one that breaks on first use.',
+ aih:'The AI does',aiul:'<li>Writes the code and text</li><li>Produces quick variations</li><li>Drafts the documentation</li>',
+ meh:'I do',meul:'<li>Understand your brief</li><li>Review and test everything</li><li>Fix bugs and fine-tune</li><li>Answer to you</li>',
+ svch:'What I deliver',svcl:'Four areas, with timelines that include communication, revisions and testing, not just production.',
+ svcn:'Typical timelines after the brief is approved. The exact timeline is in each project’s proposal.',
+ prh:'15 projects, from brief to documented delivery',
+ prl:'Click a name to open the project. Twelve demo projects built from real job briefs on Brazilian freelance platforms (Workana and 99Freelas), each with code, tests and technical documentation. Plus three personal projects in progress.',
+ pess:'Personal projects',
+ honest:'Projects 01 to 12 are demos: the briefs come from real job posts, but the companies and data are fictional, and the deliverables are in Brazilian Portuguese because they were made for Brazilian clients. "With AI" time was measured by the environment clock from start to finish of production; "without AI" time is my own estimate, for reference only. Click a project name to open the deliverable, or "Technical docs" to see the brief, decisions, tests and code.',
+ proh:'How it works',prol:'A short, transparent process: you follow every step and approve before the next one.',
+ faqh:'Common questions',cvh:'Résumé',
+ cvsub:'Guilherme Galiazzo Massari Rodrigues · Brazil (UTC−3) · 100% remote',
+ cvl:'Looking for internships, entry-level roles or freelance projects in back-end, data and artificial intelligence.',
+ cth:'Let’s talk',ctp:'Send a short summary of what you need and I’ll reply with a proposal, timeline and price. For job openings, write to me and I’ll send my résumé as a PDF.',
+ mail:'Email'}
+}};
+// keep the Portuguese static text that is already in the page
+const PT={};document.querySelectorAll('[data-t],[data-h]').forEach(e=>PT[e.dataset.t||e.dataset.h]=e.innerHTML);
+let cur;
+function render(l){
+ cur=l;const D=T[l],w=D.w,n=v=>String(v).replace('.',w.dec);
+ document.documentElement.lang=w.lang;document.title=w.title;
+ document.querySelectorAll('[data-t],[data-h]').forEach(e=>{const k=e.dataset.t||e.dataset.h;e.innerHTML=l==='pt'?PT[k]:D.s[k]});
+ document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+ const P=D.P,tIA=P.reduce((a,p)=>a+p[6],0),tH=P.reduce((a,p)=>a+(p[7][0]+p[7][1])/2,0);
+ document.getElementById('tIA').innerHTML=`${n(tIA.toFixed(0))} min<small>${w.ia}</small>`;
+ document.getElementById('tHum').innerHTML=`${Math.round(tH)} h<small>${w.hum}</small>`;
+ const maxH=Math.max(...P.map(p=>p[7][1]))*60,mid=p=>(p[7][0]+p[7][1])/2;
+ document.getElementById('bars').innerHTML=P.map(p=>`<div class="tr"><span>${esc(p[1])}</span><div class="bars"><i class="a" style="width:${p[6]/maxH*100}%"></i><i class="h" style="width:${mid(p)*60/maxH*100}%"></i></div></div>`).join('');
+ document.getElementById('why').innerHTML=D.why.map(([t,d])=>`<div><h3>${t}</h3><p>${d}</p></div>`).join('');
+ document.getElementById('svc').innerHTML=D.svc.map(([t,d,p])=>`<div><h3>${t}</h3><p>${d}</p><div class="pz">${w.pz}: <b>${p}</b></div></div>`).join('');
+ document.getElementById('demo').innerHTML=P.map(p=>`<article class="card"><div class="tag">${p[0]} · ${esc(p[3])}</div><h3><a class="pt" href="projetos/${ENT[p[0]]}">${esc(p[2])}</a></h3><p>${esc(p[4])}</p><div class="chips">${p[5].map(s=>`<span>${esc(s)}</span>`).join('')}</div><div class="tm"><span>${w.with}: <b>${n(p[6])} min</b></span><span>${w.without}: <b class="h">${p[7][0]}–${p[7][1]} h</b></span></div><div class="acts"><a class="btn pri sm" href="projetos/${ENT[p[0]]}">${w.see}</a><a class="btn sm" href="${DIR(p[0])}doc.html">${w.doc}</a></div></article>`).join('');
+ document.getElementById('pessoais').innerHTML=D.pes.map(([t,h,d,s,st])=>`<article class="card"><div class="tag">${t}</div><h3>${esc(h)}</h3><p>${esc(d)}</p><div class="chips">${s.map(x=>`<span>${esc(x)}</span>`).join('')}</div><div class="tm"><span>${w.st}: <b>${st}</b></span></div></article>`).join('');
+ document.getElementById('steps').innerHTML=D.steps.map(([t,d])=>`<li><h3>${t}</h3><p>${d}</p></li>`).join('');
+ const open=[...document.querySelectorAll('#perguntas details')].map(d=>d.open);
+ document.getElementById('perguntas').innerHTML=D.faq.map(([q,a],i)=>`<details${open[i]?' open':''}><summary>${q}</summary><p>${a}</p></details>`).join('');
+ document.getElementById('facts').innerHTML=D.facts.map(([k,v])=>`<div><span>${k}</span><b style="font-weight:400">${v}</b></div>`).join('');
+}
+// language: ?lang=en|pt in the link wins, then the visitor's last choice, then the browser language
+let l=new URLSearchParams(location.search).get('lang');
+if(l!=='en'&&l!=='pt'){try{l=localStorage.getItem('lang')}catch(e){}}
+if(l!=='en'&&l!=='pt')l=(navigator.language||'').toLowerCase().startsWith('pt')?'pt':'en';
+render(l);
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{render(b.dataset.l);try{localStorage.setItem('lang',b.dataset.l)}catch(e){}const u=new URL(location);u.searchParams.set('lang',b.dataset.l);history.replaceState(null,'',u)}));
 }
 </script>
 </body>
