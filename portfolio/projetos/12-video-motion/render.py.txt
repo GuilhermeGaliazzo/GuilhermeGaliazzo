@@ -1,0 +1,175 @@
+"""Anúncio vertical (9:16, 15 s, 30 fps) em motion graphics para a ContaMEI — 100% gerado por código.
+
+Pipeline: roteiro (lista de cenas com tempos) -> quadros desenhados em Pillow com easing ->
+trilha sintetizada em NumPy (pad + batida + "pops" sincronizados) -> FFmpeg (H.264 + AAC).
+Uso: python3 render.py   -> contamei-anuncio-15s.mp4, thumb.png
+"""
+import math
+import shutil
+import subprocess
+import wave
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+
+RAIZ = Path(__file__).parent
+W, H, FPS, DUR = 1080, 1920, 30, 15.0
+NAVY, NAVY2, MINT, WHITE, RED, CREAM = (11, 42, 60), (18, 59, 82), (46, 230, 166), (255, 255, 255), (236, 70, 71), (237, 231, 223)
+F = "/usr/share/fonts/opentype/inter/Inter-{}.otf"
+font = lambda w, s: ImageFont.truetype(F.format(w), s)
+FX, FB, FS, FR = font("ExtraBold", 112), font("Bold", 64), font("SemiBold", 44), font("Regular", 40)
+
+# ---------- utilidades de animação ----------
+clamp = lambda x: max(0.0, min(1.0, x))
+prog = lambda t, a, b: clamp((t - a) / (b - a))                      # 0→1 entre a e b
+ease_out = lambda x: 1 - (1 - x) ** 3
+def ease_back(x, s=1.70158):                                          # "salta" um pouco além e volta
+    x -= 1
+    return x * x * ((s + 1) * x + s) + 1
+
+
+def texto_centro(d, y, txt, fnt, cor, alpha=1.0, escala=1.0, img=None):
+    """Desenha texto centralizado com escala e transparência (render em camada separada)."""
+    if alpha <= 0:
+        return
+    bbox = d.textbbox((0, 0), txt, font=fnt)
+    tw, th = bbox[2] - bbox[0], bbox[3] - bbox[1] + 20
+    camada = Image.new("RGBA", (tw + 20, th + 20), (0, 0, 0, 0))
+    ImageDraw.Draw(camada).text((10 - bbox[0], 10 - bbox[1]), txt, font=fnt, fill=cor + (int(255 * alpha),))
+    if escala != 1.0:
+        camada = camada.resize((max(1, int(camada.width * escala)), max(1, int(camada.height * escala))), Image.LANCZOS)
+    img.alpha_composite(camada, (int(W / 2 - camada.width / 2), int(y - camada.height / 2)))
+
+
+def balao(img, x, y, w, txt, cor, lado, alpha, dy):
+    if alpha <= 0:
+        return
+    linhas = txt.split("\n")
+    h = 40 + 56 * len(linhas)
+    cam = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(cam)
+    d.rounded_rectangle((0, 0, w - 1, h - 1), 28, fill=cor + (int(255 * alpha),))
+    for i, l in enumerate(linhas):
+        d.text((32, 22 + i * 56), l, font=FR, fill=(16, 32, 43, int(255 * alpha)))
+    img.alpha_composite(cam, (x if lado == "in" else x - w, int(y + dy)))
+
+
+# ---------- cenas ----------
+def quadro(t: float) -> Image.Image:
+    img = Image.new("RGBA", (W, H), NAVY + (255,))
+    d = ImageDraw.Draw(img)
+    # fundo: círculo de luz que respira
+    r = 620 + 40 * math.sin(t * 1.6)
+    glow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    ImageDraw.Draw(glow).ellipse((W - r * .6, -r * .7, W + r * 1.0, r * .9), fill=MINT + (22,))
+    img.alpha_composite(glow)
+
+    # Cena 1 (0–3 s): gancho com alerta tremendo
+    if t < 3.2:
+        a = ease_out(prog(t, 0, .4)) * (1 - prog(t, 2.8, 3.2))
+        tremor = 14 * math.sin(t * 60) * (1 - prog(t, .3, 1.2)) if t > .3 else 0
+        cx, cy = W / 2 + tremor, 640
+        rr = 120 * ease_back(prog(t, 0, .5))
+        if rr > 0:
+            d.ellipse((cx - rr, cy - rr, cx + rr, cy + rr), fill=RED + (int(255 * a),))
+            texto_centro(d, cy - 6, "!", font("ExtraBold", 150), WHITE, a, img=img)
+        texto_centro(d, 900, "Esqueceu o DAS", FX, WHITE, a * ease_out(prog(t, .3, .8)), img=img)
+        texto_centro(d, 1040, "de novo?", FX, MINT, a * ease_out(prog(t, .6, 1.1)), img=img)
+
+    # Cena 2 (3–6 s): consequências, uma palavra por batida
+    if 3.0 <= t < 6.3:
+        sai = 1 - prog(t, 5.9, 6.3)
+        for i, (pal, cor) in enumerate((("Multa.", RED), ("Juros.", RED), ("Dor de cabeça.", WHITE))):
+            p = prog(t, 3.2 + i * .7, 3.55 + i * .7)
+            texto_centro(d, 760 + i * 170, pal, FX if i < 2 else FB, cor, ease_out(p) * sai, escala=.6 + .4 * ease_back(p) if p > 0 else 1, img=img)
+
+    # Cena 3 (6–11.4 s): celular sobe e a conversa resolve
+    if 6.0 <= t < 11.6:
+        sobe = ease_out(prog(t, 6.0, 6.7)) * (1 - ease_out(prog(t, 11.1, 11.6)))
+        px, py, pw, ph = 140, int(H - (H - 330) * sobe), 800, 1300
+        texto_centro(d, 200 + (1 - sobe) * -200, "Com a ContaMEI:", FB, MINT, sobe, img=img)
+        d.rounded_rectangle((px, py, px + pw, py + ph), 70, fill=NAVY2, outline=(8, 30, 44), width=18)
+        d.rounded_rectangle((px + 24, py + 24, px + pw - 24, py + ph - 24), 52, fill=CREAM)
+        d.rounded_rectangle((px + 24, py + 24, px + pw - 24, py + 170), 52, fill=NAVY)
+        d.rectangle((px + 24, py + 110, px + pw - 24, py + 170), fill=NAVY)
+        d.ellipse((px + 60, py + 60, px + 140, py + 140), fill=MINT)
+        d.text((px + 86, py + 66), "C", font=FB, fill=NAVY)
+        d.text((px + 165, py + 62), "ContaMEI", font=FS, fill=WHITE)
+        d.text((px + 165, py + 112), "online", font=font("Regular", 30), fill=(160, 190, 205))
+        msgs = [(6.9, "in", "Oi, Ana! Seu DAS vence\ndia 20. Gero o PIX?"), (7.9, "out", "Sim, por favor!"),
+                (8.8, "in", "Pronto ✅ PIX enviado.\nTudo em dia este mês."), (9.9, "out", "Assim é fácil 😄")]
+        y = py + 220
+        for t0, lado, txt in msgs:
+            p = ease_out(prog(t, t0, t0 + .35))
+            cor = (255, 255, 255) if lado == "in" else (211, 248, 200)
+            largura = 600 if "\n" in txt else 420
+            balao(img, px + 60 if lado == "in" else px + pw - 60, y, largura, txt.replace("👋", "").replace("✅", "✓").replace("😄", ":)"),
+                  cor, lado, p * sobe, (1 - p) * 30)
+            y += 40 + 56 * (txt.count("\n") + 1) + 30
+
+    # Cena 4 (11.4–15 s): marca + CTA pulsando
+    if t >= 11.4:
+        p = ease_back(prog(t, 11.4, 12.0))
+        s = 170 * p
+        if s > 1:
+            cx, cy = W / 2, 760
+            d.rounded_rectangle((cx - s / 2, cy - s / 2, cx + s / 2, cy + s / 2), int(s * .28), fill=MINT)
+            k = s / 170
+            d.line([(cx - 45 * k, cy + 5 * k), (cx - 12 * k, cy + 38 * k), (cx + 50 * k, cy - 35 * k)], fill=NAVY, width=max(1, int(22 * k)), joint="curve")
+        texto_centro(d, 980, "ContaMEI", FX, WHITE, ease_out(prog(t, 11.8, 12.3)), img=img)
+        texto_centro(d, 1110, "seu contador virtual no WhatsApp", FS, (159, 180, 192), ease_out(prog(t, 12.1, 12.6)), img=img)
+        pc = ease_out(prog(t, 12.6, 13.0))
+        if pc > 0:
+            pulso = 1 + .04 * math.sin((t - 12.6) * 7)
+            bw, bh = 760 * pulso, 140 * pulso
+            d.rounded_rectangle((W / 2 - bw / 2, 1380 - bh / 2, W / 2 + bw / 2, 1380 + bh / 2), int(bh / 2), fill=MINT + (int(255 * pc),))
+            texto_centro(d, 1376, "Entre na lista de espera", FB, NAVY, pc, escala=pulso * .92, img=img)
+            texto_centro(d, 1530, "acesso antecipado grátis · contamei.example", font("Regular", 34), (159, 180, 192), pc, img=img)
+    # barra de progresso discreta (retenção em Shorts/Reels)
+    d.rectangle((0, H - 10, W * t / DUR, H), fill=MINT)
+    return img.convert("RGB")
+
+
+# ---------- trilha sonora sintetizada ----------
+def trilha(caminho):
+    sr = 44100
+    tt = np.arange(int(sr * DUR)) / sr
+    audio = np.zeros_like(tt)
+    acordes = [(220.0, 277.18, 329.63), (196.0, 246.94, 293.66), (174.61, 220.0, 261.63), (196.0, 246.94, 329.63)]  # Am–G–F–G (aprox.)
+    for i, ac in enumerate(acordes * 2):
+        a, b = i * 1.875, (i + 1) * 1.875
+        m = (tt >= a) & (tt < b)
+        env = np.clip((tt[m] - a) / .3, 0, 1) * np.clip((b - tt[m]) / .3, 0, 1)
+        for f in ac:
+            audio[m] += .045 * env * (np.sin(2 * np.pi * f * tt[m]) + .3 * np.sin(2 * np.pi * 2 * f * tt[m]))
+    bpm = 128
+    for k in np.arange(0, DUR, 60 / bpm):                       # batida grave
+        if k < 2.9 or k > 3.0:
+            n = int(sr * .18); i0 = int(k * sr)
+            seg = np.arange(n) / sr
+            audio[i0:i0 + n] += .35 * np.sin(2 * np.pi * (110 * np.exp(-seg * 18) + 45) * seg) * np.exp(-seg * 14)
+    for k in [0.05, 3.2, 3.9, 4.6, 6.9, 7.9, 8.8, 9.9, 11.4, 12.6]:  # "pops" sincronizados com o visual
+        n = int(sr * .09); i0 = int(k * sr)
+        seg = np.arange(n) / sr
+        audio[i0:i0 + n] += .22 * np.sin(2 * np.pi * (900 + 2400 * seg) * seg) * np.exp(-seg * 40)
+    audio *= np.clip(tt / .2, 0, 1) * np.clip((DUR - tt) / .6, 0, 1)   # fade in/out
+    audio = audio / np.max(np.abs(audio)) * .8
+    pcm = (np.repeat(audio[:, None], 2, axis=1) * 32767).astype(np.int16)
+    with wave.open(str(caminho), "wb") as w:
+        w.setnchannels(2); w.setsampwidth(2); w.setframerate(sr); w.writeframes(pcm.tobytes())
+
+
+if __name__ == "__main__":
+    tmp = RAIZ / "_frames"
+    shutil.rmtree(tmp, ignore_errors=True); tmp.mkdir()
+    n = int(DUR * FPS)
+    for i in range(n):
+        quadro(i / FPS).save(tmp / f"f{i:04d}.png", compress_level=1)
+    quadro(12.0 + 1.5).save(RAIZ / "thumb.png")
+    trilha(tmp / "trilha.wav")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", str(tmp / "f%04d.png"), "-i", str(tmp / "trilha.wav"),
+                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k",
+                    "-movflags", "+faststart", "-shortest", str(RAIZ / "contamei-anuncio-15s.mp4")], check=True)
+    shutil.rmtree(tmp)
+    print("vídeo pronto")

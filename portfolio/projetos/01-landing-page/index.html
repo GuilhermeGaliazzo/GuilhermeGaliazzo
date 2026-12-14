@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ContaMEI — seu contador virtual para MEI | Lista de espera</title>
+  <meta name="description" content="ContaMEI é um agente virtual de contabilidade para MEIs: lembra o DAS, organiza notas e responde dúvidas no WhatsApp. Entre na lista de espera.">
+  <meta name="theme-color" content="#0B2A3C">
+  <link rel="canonical" href="https://contamei.example/">
+  <!-- Open Graph / redes sociais -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ContaMEI — seu contador virtual para MEI">
+  <meta property="og:description" content="Lembretes do DAS, notas organizadas e respostas em segundos. Entre na lista de espera.">
+  <meta property="og:image" content="img/og-image.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+  <!-- Dados estruturados: produto + FAQ (ajudam o Google a montar rich results) -->
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"SoftwareApplication","name":"ContaMEI","applicationCategory":"FinanceApplication","operatingSystem":"WhatsApp, Web","offers":{"@type":"Offer","price":"0","priceCurrency":"BRL","description":"Acesso antecipado gratuito para a lista de espera"}}
+  </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+    {"@type":"Question","name":"O ContaMEI substitui um contador?","acceptedAnswer":{"@type":"Answer","text":"Para a rotina do MEI (DAS, notas, declaração anual), ele cobre o essencial. Quando o assunto exige um profissional, o app avisa e indica um contador parceiro."}},
+    {"@type":"Question","name":"Quanto vai custar?","acceptedAnswer":{"@type":"Answer","text":"Quem entra na lista de espera usa grátis durante o acesso antecipado e garante preço de fundador no lançamento."}},
+    {"@type":"Question","name":"Meus dados ficam seguros?","acceptedAnswer":{"@type":"Answer","text":"Sim. Os dados são criptografados, seguimos a LGPD e você pode pedir a exclusão a qualquer momento."}}
+  ]}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topbar" id="topo">
+    <div class="wrap topbar__inner">
+      <a class="logo" href="#topo" aria-label="ContaMEI, início">
+        <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#2EE6A6"/><path d="M9 17.5l4.5 4.5L23 11" stroke="#0B2A3C" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Conta<b>MEI</b></span>
+      </a>
+      <nav aria-label="Principal" class="nav">
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#recursos">Recursos</a>
+        <a href="#faq">Dúvidas</a>
+      </nav>
+      <a class="btn btn--small" href="#lista" data-track="cta_topbar">Quero acesso</a>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <!-- HERO — headline tem 2 variantes para teste A/B (ver js/main.js) -->
+    <section class="hero">
+      <div class="wrap hero__grid">
+        <div class="hero__copy">
+          <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Acesso antecipado · vagas limitadas</p>
+          <h1 data-ab="headline"
+              data-a="Seu CNPJ em dia, <em>sem planilha e sem susto.</em>"
+              data-b="O contador do MEI que <em>responde em 5 segundos</em> no WhatsApp.">
+            Seu CNPJ em dia, <em>sem planilha e sem susto.</em>
+          </h1>
+          <p class="lead">O ContaMEI é um agente virtual de contabilidade que lembra o DAS, organiza suas notas fiscais e tira dúvidas a qualquer hora, direto no WhatsApp.</p>
+          <div class="hero__actions">
+            <a class="btn" href="#lista" data-track="cta_hero">Entrar na lista de espera</a>
+            <a class="link-arrow" href="#como-funciona">Ver como funciona →</a>
+          </div>
+          <ul class="proof" aria-label="Destaques">
+            <li><strong>2.300+</strong> MEIs na fila</li>
+            <li><strong>24h</strong> por dia</li>
+            <li><strong>LGPD</strong> desde o dia 1</li>
+          </ul>
+        </div>
+
+        <!-- Mockup de conversa: puro HTML/CSS, sem imagem pesada -->
+        <div class="phone" role="img" aria-label="Exemplo de conversa com o ContaMEI no WhatsApp">
+          <div class="phone__bar"><span class="avatar" aria-hidden="true">C</span><div><b>ContaMEI</b><small>online</small></div></div>
+          <div class="chat">
+            <p class="msg msg--in">Oi, Ana! 👋 Seu DAS de dezembro vence <b>dia 20</b>. Quer que eu gere o boleto agora?</p>
+            <p class="msg msg--out">Sim, por favor!</p>
+            <p class="msg msg--in">Pronto ✅ Enviei o PIX copia-e-cola. Também vi 3 notas emitidas este mês, tudo certo com o seu limite.</p>
+            <p class="msg msg--out">Posso emitir nota pra outro estado?</p>
+            <p class="msg msg--in typing" aria-hidden="true"><i></i><i></i><i></i></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROBLEMA -->
+    <section class="section section--soft" aria-labelledby="dor-titulo">
+      <div class="wrap narrow center">
+        <h2 id="dor-titulo">Ser MEI é simples. Até a burocracia aparecer.</h2>
+        <p class="muted">Guia atrasado, nota perdida no e-mail, dúvida que ninguém responde. O ContaMEI cuida disso para você focar no que dá dinheiro.</p>
+      </div>
+      <div class="wrap cards3">
+        <article class="pain"><span class="pain__icon" aria-hidden="true">⏰</span><h3>Esqueceu o DAS?</h3><p>Multa e juros todo mês. Com lembretes automáticos isso acaba.</p></article>
+        <article class="pain"><span class="pain__icon" aria-hidden="true">🧾</span><h3>Notas espalhadas</h3><p>Encaminhe a nota pelo WhatsApp e ela vai para a pasta certa.</p></article>
+        <article class="pain"><span class="pain__icon" aria-hidden="true">🤔</span><h3>Dúvida às 23h</h3><p>Pergunte em português normal e receba resposta clara na hora.</p></article>
+      </div>
+    </section>
+
+    <!-- COMO FUNCIONA -->
+    <section class="section" id="como-funciona" aria-labelledby="como-titulo">
+      <div class="wrap">
+        <h2 id="como-titulo" class="center">Como funciona</h2>
+        <ol class="steps">
+          <li><span class="steps__n">1</span><h3>Conecte seu CNPJ</h3><p>Informe o CNPJ e autorize o acesso. Leva menos de 2 minutos.</p></li>
+          <li><span class="steps__n">2</span><h3>Converse no WhatsApp</h3><p>Pergunte, envie notas e peça guias como se falasse com um contador.</p></li>
+          <li><span class="steps__n">3</span><h3>Receba tudo em dia</h3><p>Lembretes, boletos e resumo mensal chegam sozinhos.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- RECURSOS + widget interativo -->
+    <section class="section section--dark" id="recursos" aria-labelledby="rec-titulo">
+      <div class="wrap feat">
+        <div>
+          <h2 id="rec-titulo">Tudo o que o MEI precisa, num só contato</h2>
+          <ul class="checks">
+            <li><b>Lembrete do DAS</b> com PIX pronto para pagar</li>
+            <li><b>Organização de notas</b> enviadas por foto ou PDF</li>
+            <li><b>Acompanhamento do faturamento</b> com alerta antes do limite</li>
+            <li><b>Declaração anual (DASN-SIMEI)</b> preenchida com você</li>
+            <li><b>Respostas 24h</b> em linguagem simples</li>
+          </ul>
+        </div>
+        <aside class="countdown" aria-labelledby="cd-titulo">
+          <p class="countdown__label" id="cd-titulo">Próximo vencimento do DAS</p>
+          <p class="countdown__date" id="das-date">—</p>
+          <div class="countdown__grid" aria-live="polite">
+            <div><span id="cd-d">--</span><small>dias</small></div>
+            <div><span id="cd-h">--</span><small>horas</small></div>
+            <div><span id="cd-m">--</span><small>min</small></div>
+          </div>
+          <p class="countdown__hint">O DAS do MEI vence todo dia 20 (ou no próximo dia útil). O ContaMEI avisa antes.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- DEPOIMENTOS (rotulados como fictícios — peça de portfólio) -->
+    <section class="section" aria-labelledby="dep-titulo">
+      <div class="wrap">
+        <h2 id="dep-titulo" class="center">Quem testou no beta</h2>
+        <p class="center tiny muted">Depoimentos ilustrativos (projeto de portfólio)</p>
+        <div class="cards3">
+          <blockquote class="quote"><p>“Paguei o DAS em dia pela primeira vez no ano. O lembrete com PIX mudou tudo.”</p><footer>— Carla, confeiteira</footer></blockquote>
+          <blockquote class="quote"><p>“Mando a foto da nota e esqueço. No fim do mês chega o resumo.”</p><footer>— Diego, eletricista</footer></blockquote>
+          <blockquote class="quote"><p>“Tirei uma dúvida de nota interestadual às 22h. Resposta clara e rápida.”</p><footer>— Paula, designer</footer></blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- FORMULÁRIO DE CAPTURA -->
+    <section class="section section--accent" id="lista" aria-labelledby="form-titulo">
+      <div class="wrap form-wrap">
+        <div>
+          <h2 id="form-titulo">Garanta seu lugar na lista</h2>
+          <p>Quem entra agora usa grátis no acesso antecipado e trava o <b>preço de fundador</b>.</p>
+          <p class="tiny">Sem spam. Você pode sair da lista quando quiser.</p>
+        </div>
+        <form id="waitlist" class="form" novalidate>
+          <div class="field">
+            <label for="nome">Nome</label>
+            <input id="nome" name="nome" autocomplete="given-name" required minlength="2" placeholder="Como podemos te chamar?">
+            <p class="err" id="nome-err"></p>
+          </div>
+          <div class="field">
+            <label for="email">E-mail</label>
+            <input id="email" name="email" type="email" autocomplete="email" required placeholder="voce@email.com">
+            <p class="err" id="email-err"></p>
+          </div>
+          <div class="field">
+            <label for="whats">WhatsApp</label>
+            <input id="whats" name="whats" type="tel" inputmode="numeric" autocomplete="tel-national" required placeholder="(11) 91234-5678">
+            <p class="err" id="whats-err"></p>
+          </div>
+          <div class="field">
+            <label for="atividade">Sua área</label>
+            <select id="atividade" name="atividade" required>
+              <option value="">Selecione…</option>
+              <option>Serviços</option><option>Comércio</option><option>Indústria</option><option>Ainda vou abrir meu MEI</option>
+            </select>
+            <p class="err" id="atividade-err"></p>
+          </div>
+          <label class="consent"><input type="checkbox" id="lgpd" required> Concordo em receber contato do ContaMEI conforme a política de privacidade.</label>
+          <p class="err" id="lgpd-err"></p>
+          <!-- honeypot anti-bot: humanos não veem, bots preenchem -->
+          <input type="text" name="empresa_site" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="btn btn--block" type="submit">Quero entrar na lista</button>
+          <p class="form__status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- FAQ com <details>: acessível e sem JS -->
+    <section class="section" id="faq" aria-labelledby="faq-titulo">
+      <div class="wrap narrow">
+        <h2 id="faq-titulo" class="center">Dúvidas frequentes</h2>
+        <details><summary>O ContaMEI substitui um contador?</summary><p>Para a rotina do MEI (DAS, notas, declaração anual), ele cobre o essencial. Quando o assunto exige um profissional, o app avisa e indica um contador parceiro.</p></details>
+        <details><summary>Quanto vai custar?</summary><p>Quem entra na lista de espera usa grátis durante o acesso antecipado e garante preço de fundador no lançamento.</p></details>
+        <details><summary>Meus dados ficam seguros?</summary><p>Sim. Os dados são criptografados, seguimos a LGPD e você pode pedir a exclusão a qualquer momento.</p></details>
+        <details><summary>Preciso instalar algum aplicativo?</summary><p>Não. Tudo acontece no WhatsApp que você já usa. Um painel web opcional mostra os relatórios.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <p>© <span id="ano">2026</span> ContaMEI · marca fictícia criada para portfólio</p>
+      <a href="#topo">Voltar ao topo ↑</a>
+    </div>
+  </footer>
+
+  <!-- CTA fixo no mobile -->
+  <a class="sticky-cta" href="#lista" data-track="cta_sticky">Entrar na lista de espera</a>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Análise de vendas: limpeza, coortes e RFM</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="../../assets/doc.css"></head>
+<body style="--c:var(--l3)"><header class="top"><nav><a href="../../index.html#projetos">← Portfólio</a> · Projeto 08 de 12</nav>
+<span class="tag"><i></i>Dados e automação</span><h1>Análise de vendas: limpeza, coortes e RFM</h1>
+<p style="max-width:62ch;color:var(--mut);margin:0">13,8 mil pedidos (sintéticos) limpos e analisados: KPIs, sazonalidade, margem por canal, retenção por coorte, segmentos RFM e recomendações.</p><div class="cta"><a href="relatorio.html">Abrir o relatório</a></div></header><main><blockquote>
+<p><strong>Categoria:</strong> Ciência de dados / Análise de dados · <strong>Tipo:</strong> projeto conceitual · <strong>Dados:</strong> sintéticos</p>
+</blockquote>
+<h2>1. Briefing</h2>
+<p><em>Data analytics</em> e <em>data visualization</em> aparecem entre as habilidades mais pedidas de dados no relatório <em>In-Demand Skills 2026</em> da Upwork. Pedidos típicos: "tenho a planilha de vendas exportada da loja, quero entender o que está acontecendo e onde melhorar". Simulei esse cenário com um e-commerce fictício de cafés especiais, <strong>Casa &amp; Café</strong>, com 18 meses de pedidos.</p>
+<blockquote>
+<p><strong>Por que dados sintéticos?</strong> Não tenho dados reais de cliente, e usar uma base pública qualquer não teria padrões de negócio claros. Escrevi um gerador (<code>gerar_dados.py</code>) que cria 13.783 pedidos com padrões realistas e com a "sujeira" que toda base real tem. Isso também permite reproduzir tudo (semente fixa).</p>
+</blockquote>
+<h2>2. Pipeline</h2>
+<pre><code>pedidos_brutos.csv ──▶ limpeza ──▶ KPIs ──▶ série mensal ──▶ canais ──▶ categorias
+                                                                        │
+     relatorio.html ◀── conclusões em texto ◀── RFM ◀── coortes ◀──────┘
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Etapa</th>
+<th>O que faz</th>
+<th>Resultado nesta base</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Limpeza</td>
+<td>Remove duplicatas, padroniza UF, corrige sinal invertido e recupera o canal vazio pelo histórico do cliente</td>
+<td>203 duplicatas, 300 UFs, 25 valores, 64 canais recuperados (112 seguem não identificados e ficam fora da análise de canais, sem chute)</td>
+</tr>
+<tr>
+<td>KPIs</td>
+<td>Receita líquida, pedidos, ticket, margem, clientes, recompra</td>
+<td>R$ 2,1 mi, ticket de R$ 154, margem de 38,9%, recompra de 19%</td>
+</tr>
+<tr>
+<td>Série mensal</td>
+<td>Tendência e sazonalidade</td>
+<td>Pico em dez/2025; 1º semestre de 2026 cresceu 31% sobre 2025</td>
+</tr>
+<tr>
+<td>Canais</td>
+<td>Receita × margem × pedidos por cliente</td>
+<td>Marketplace vende muito, mas tem a pior margem (28%)</td>
+</tr>
+<tr>
+<td>Categorias</td>
+<td>Contribuição para o lucro</td>
+<td>Kits presente: 29% da receita no ano, 57% em dezembro</td>
+</tr>
+<tr>
+<td>Coortes</td>
+<td>Retenção mês a mês por mês de entrada</td>
+<td>Cerca de 10% voltam no mês seguinte e menos de 3% a partir do 3º mês</td>
+</tr>
+<tr>
+<td>RFM</td>
+<td>Segmenta clientes por Recência, Frequência e Valor</td>
+<td>Campeões são 9,5% dos clientes e geram 17,5% da receita; 1.040 clientes "em risco"</td>
+</tr>
+</tbody>
+</table>
+<h2>3. Tecnologias e por quê</h2>
+<table>
+<thead>
+<tr>
+<th>Escolha</th>
+<th>Motivo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>pandas</strong></td>
+<td>Padrão de mercado para tabelas; <code>groupby</code>, <code>pivot</code> e <code>qcut</code> resolvem coortes e RFM em poucas linhas</td>
+</tr>
+<tr>
+<td><strong>matplotlib → SVG embutido</strong></td>
+<td>O relatório é <strong>um único arquivo HTML</strong>: abre em qualquer navegador, vai por e-mail e imprime bem. Os gráficos em vetor ficam nítidos</td>
+</tr>
+<tr>
+<td><strong>Paleta validada para daltonismo</strong></td>
+<td>Cores de uma paleta categórica testada para visão de cores deficiente; uma cor por métrica; mapa de calor sequencial em um só tom</td>
+</tr>
+<tr>
+<td><strong>Tabela atrás de cada gráfico</strong></td>
+<td>Acessibilidade e auditoria: quem quiser confere os números exatos</td>
+</tr>
+<tr>
+<td><strong>Textos gerados pelo código</strong></td>
+<td>Todas as conclusões são montadas com os números calculados: trocar o CSV atualiza o relatório inteiro sem reescrever nada à mão</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Por que não Power BI ou Looker Studio?</strong> São ótimos para acompanhamento contínuo. Para um diagnóstico pontual, um relatório narrativo ("o que os dados dizem e o que fazer") converte melhor em decisão. O <code>pedidos_limpos.csv</code> já sai pronto para conectar num dashboard se o cliente quiser.</p>
+<h2>4. Decisões analíticas</h2>
+<ul>
+<li><strong>Canal vazio:</strong> em vez de descartar, herda o canal de aquisição do próprio cliente. O que não dá para inferir vira "Não identificado", sem inventar.</li>
+<li><strong>Valores negativos:</strong> tratados como erro de sinal (o custo do mesmo pedido é positivo e coerente) e registrados no log, para o cliente confirmar.</li>
+<li><strong>RFM com F por regra de negócio</strong> (1, 2 ou 3+ pedidos) em vez de quartis, porque a maioria compra uma vez só e quartis quebrariam.</li>
+<li><strong>Coortes:</strong> meses que ainda não aconteceram aparecem como "–", e não como 0%, para não induzir a erro.</li>
+</ul>
+<h2>5. Recomendações entregues (resumo)</h2>
+<ol>
+<li>Preparar estoque e equipe em outubro para Black Friday e Natal.</li>
+<li>Rever preço ou mix no Marketplace, ou usá-lo só para aquisição.</li>
+<li>Campanha de kits presente fora de dezembro (Dia das Mães, corporativo).</li>
+<li>Régua de e-mail pós-compra para atacar a queda de retenção depois do 1º mês.</li>
+<li>Campanha de reativação para os clientes "em risco".</li>
+</ol>
+<h2>6. Como rodar</h2>
+<pre><code class="language-bash">pip install pandas numpy matplotlib
+python3 gerar_dados.py   # cria pedidos_brutos.csv
+python3 analise.py       # cria relatorio.html, pedidos_limpos.csv, log_limpeza.json
+</code></pre>
+<h2>Tempo e valor</h2>
+<table>
+<thead>
+<tr>
+<th>Medida</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tempo de produção registrado (com IA, relógio do ambiente)</td>
+<td><strong>2,2 min</strong></td>
+</tr>
+<tr>
+<td>Estimativa para um freelancer sem IA <em>(estimativa própria)</em></td>
+<td>10–16 h</td>
+</tr>
+<tr>
+<td>Faixa de mercado no Brasil</td>
+<td>R$ 2.000 – R$ 5.000 por projeto (<a href="https://www.freelasemcrise.com.br/quanto-cobrar/analise-dados-bi">fonte</a>)</td>
+</tr>
+</tbody>
+</table>
+<p>O tempo registrado cobre a construção, os testes e a documentação deste projeto, mas não a pesquisa inicial de vagas, que foi feita uma vez para todos. A estimativa sem IA é uma referência de ordem de grandeza, não uma medição.</p><div class="files"><b>Arquivos desta pasta</b><ul><li><a href="README.md.html">README.md</a></li><li><a href="analise.py.txt.html">analise.py</a></li><li><a href="gerar_dados.py.txt.html">gerar_dados.py</a></li><li><a href="log_limpeza.json.html">log_limpeza.json</a></li><li><a href="pedidos_brutos.csv.html">pedidos_brutos.csv</a></li><li><a href="pedidos_limpos.csv.html">pedidos_limpos.csv</a></li><li><a href="relatorio.html">relatorio.html</a></li></ul><p style="margin:10px 0 0;color:var(--mut)">O código completo de todas as pastas está no pacote .zip do portfólio.</p></div></main><section id="arquivos" style="max-width:900px;margin:40px auto;padding:0 20px"><h2>Todos os arquivos do projeto</h2><p>Clique para ver cada arquivo formatado.</p><ul style="columns:2;column-gap:32px;line-height:1.9"><li><a href="README.md.html">README.md</a></li><li><a href="analise.py.txt.html">analise.py</a></li><li><a href="gerar_dados.py.txt.html">gerar_dados.py</a></li><li><a href="log_limpeza.json.html">log_limpeza.json</a></li><li><a href="pedidos_brutos.csv.html">pedidos_brutos.csv</a></li><li><a href="pedidos_limpos.csv.html">pedidos_limpos.csv</a></li><li><a href="relatorio.html">relatorio.html</a></li></ul></section></body></html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>armazenamento.py.txt</title>
+<style>body{margin:0;font:16px/1.6 system-ui,-apple-system,Segoe UI,Inter,sans-serif;background:#f7f5f9;color:#1d1622}
+header{background:#1a0f1f;color:#fff;padding:14px max(4vw,16px);display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+header b{margin-right:auto;font-size:15px}header a{color:#ff8fa3;font-weight:600;text-decoration:none;font-size:15px}
+main{max-width:1000px;margin:0 auto;padding:28px max(4vw,16px) 60px}h1{font-size:26px;margin:0 0 4px}.sub{color:#6b5e74;margin:0 0 20px;font-size:14px}
+.box{background:#fff;border:1px solid #e4dcea;border-radius:12px;overflow:auto}pre{margin:0;padding:18px;font:13.5px/1.55 ui-monospace,Menlo,Consolas,monospace}
+.md{padding:8px 26px}.md pre{background:#f4f0f7;border-radius:8px}.md code{background:#f4f0f7;padding:1px 5px;border-radius:4px}.md table{border-collapse:collapse}.md td,.md th{border:1px solid #e4dcea;padding:6px 10px}
+table.csv{border-collapse:collapse;font-size:13.5px;width:100%}table.csv td,table.csv th{border-bottom:1px solid #eee;padding:6px 10px;text-align:left;white-space:nowrap}table.csv th{background:#f4f0f7}
+img,video{max-width:100%;display:block;margin:0 auto;border-radius:10px}pre { line-height: 125%; }
+td.linenos .normal { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.hl .hll { background-color: #ffffcc }
+.hl { background: #f0f0f0; }
+.hl .c { color: #60A0B0; font-style: italic } /* Comment */
+.hl .err { border: 1px solid #F00 } /* Error */
+.hl .k { color: #007020; font-weight: bold } /* Keyword */
+.hl .o { color: #666 } /* Operator */
+.hl .ch { color: #60A0B0; font-style: italic } /* Comment.Hashbang */
+.hl .cm { color: #60A0B0; font-style: italic } /* Comment.Multiline */
+.hl .cp { color: #007020 } /* Comment.Preproc */
+.hl .cpf { color: #60A0B0; font-style: italic } /* Comment.PreprocFile */
+.hl .c1 { color: #60A0B0; font-style: italic } /* Comment.Single */
+.hl .cs { color: #60A0B0; background-color: #FFF0F0 } /* Comment.Special */
+.hl .gd { color: #A00000 } /* Generic.Deleted */
+.hl .ge { font-style: italic } /* Generic.Emph */
+.hl .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.hl .gr { color: #F00 } /* Generic.Error */
+.hl .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.hl .gi { color: #00A000 } /* Generic.Inserted */
+.hl .go { color: #888 } /* Generic.Output */
+.hl .gp { color: #C65D09; font-weight: bold } /* Generic.Prompt */
+.hl .gs { font-weight: bold } /* Generic.Strong */
+.hl .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.hl .gt { color: #04D } /* Generic.Traceback */
+.hl .kc { color: #007020; font-weight: bold } /* Keyword.Constant */
+.hl .kd { color: #007020; font-weight: bold } /* Keyword.Declaration */
+.hl .kn { color: #007020; font-weight: bold } /* Keyword.Namespace */
+.hl .kp { color: #007020 } /* Keyword.Pseudo */
+.hl .kr { color: #007020; font-weight: bold } /* Keyword.Reserved */
+.hl .kt { color: #902000 } /* Keyword.Type */
+.hl .m { color: #40A070 } /* Literal.Number */
+.hl .s { color: #4070A0 } /* Literal.String */
+.hl .na { color: #4070A0 } /* Name.Attribute */
+.hl .nb { color: #007020 } /* Name.Builtin */
+.hl .nc { color: #0E84B5; font-weight: bold } /* Name.Class */
+.hl .no { color: #60ADD5 } /* Name.Constant */
+.hl .nd { color: #555; font-weight: bold } /* Name.Decorator */
+.hl .ni { color: #D55537; font-weight: bold } /* Name.Entity */
+.hl .ne { color: #007020 } /* Name.Exception */
+.hl .nf { color: #06287E } /* Name.Function */
+.hl .nl { color: #002070; font-weight: bold } /* Name.Label */
+.hl .nn { color: #0E84B5; font-weight: bold } /* Name.Namespace */
+.hl .nt { color: #062873; font-weight: bold } /* Name.Tag */
+.hl .nv { color: #BB60D5 } /* Name.Variable */
+.hl .ow { color: #007020; font-weight: bold } /* Operator.Word */
+.hl .w { color: #BBB } /* Text.Whitespace */
+.hl .mb { color: #40A070 } /* Literal.Number.Bin */
+.hl .mf { color: #40A070 } /* Literal.Number.Float */
+.hl .mh { color: #40A070 } /* Literal.Number.Hex */
+.hl .mi { color: #40A070 } /* Literal.Number.Integer */
+.hl .mo { color: #40A070 } /* Literal.Number.Oct */
+.hl .sa { color: #4070A0 } /* Literal.String.Affix */
+.hl .sb { color: #4070A0 } /* Literal.String.Backtick */
+.hl .sc { color: #4070A0 } /* Literal.String.Char */
+.hl .dl { color: #4070A0 } /* Literal.String.Delimiter */
+.hl .sd { color: #4070A0; font-style: italic } /* Literal.String.Doc */
+.hl .s2 { color: #4070A0 } /* Literal.String.Double */
+.hl .se { color: #4070A0; font-weight: bold } /* Literal.String.Escape */
+.hl .sh { color: #4070A0 } /* Literal.String.Heredoc */
+.hl .si { color: #70A0D0; font-style: italic } /* Literal.String.Interpol */
+.hl .sx { color: #C65D09 } /* Literal.String.Other */
+.hl .sr { color: #235388 } /* Literal.String.Regex */
+.hl .s1 { color: #4070A0 } /* Literal.String.Single */
+.hl .ss { color: #517918 } /* Literal.String.Symbol */
+.hl .bp { color: #007020 } /* Name.Builtin.Pseudo */
+.hl .fm { color: #06287E } /* Name.Function.Magic */
+.hl .vc { color: #BB60D5 } /* Name.Variable.Class */
+.hl .vg { color: #BB60D5 } /* Name.Variable.Global */
+.hl .vi { color: #BB60D5 } /* Name.Variable.Instance */
+.hl .vm { color: #BB60D5 } /* Name.Variable.Magic */
+.hl .il { color: #40A070 } /* Literal.Number.Integer.Long */</style></head><body>
+<header><b>Projeto 06 · Automação em Python</b><a href="../doc.html">Documentação técnica</a><a href="../../../index.html#projetos">Voltar ao portfólio</a></header>
+<main><h1>armazenamento.py</h1><p class="sub">Projeto 06 · Automação em Python</p><div class="box"><div class="hl"><pre><span></span><span class="sd">"""Histórico em SQLite e detecção de mudanças entre execuções."""</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">sqlite3</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">asdict</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">datetime</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="n">SCHEMA</span> <span class="o">=</span> <span class="s2">"""</span>
+<span class="s2">CREATE TABLE IF NOT EXISTS execucoes (id INTEGER PRIMARY KEY, inicio TEXT NOT NULL);</span>
+<span class="s2">CREATE TABLE IF NOT EXISTS precos (</span>
+<span class="s2">  execucao_id INTEGER REFERENCES execucoes(id), loja TEXT, sku TEXT, nome TEXT,</span>
+<span class="s2">  preco REAL, disponivel INTEGER, url TEXT,</span>
+<span class="s2">  PRIMARY KEY (execucao_id, loja, sku));</span>
+<span class="s2">CREATE INDEX IF NOT EXISTS ix_precos_sku ON precos(loja, sku);</span>
+<span class="s2">"""</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Historico</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">caminho</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">):</span>
+        <span class="n">Path</span><span class="p">(</span><span class="n">caminho</span><span class="p">)</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">db</span> <span class="o">=</span> <span class="n">sqlite3</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="n">caminho</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">db</span><span class="o">.</span><span class="n">row_factory</span> <span class="o">=</span> <span class="n">sqlite3</span><span class="o">.</span><span class="n">Row</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">db</span><span class="o">.</span><span class="n">executescript</span><span class="p">(</span><span class="n">SCHEMA</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">salvar</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">itens</span><span class="p">,</span> <span class="n">quando</span><span class="p">:</span> <span class="n">datetime</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+        <span class="n">cur</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">db</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"INSERT INTO execucoes(inicio) VALUES (?)"</span><span class="p">,</span> <span class="p">((</span><span class="n">quando</span> <span class="ow">or</span> <span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">())</span><span class="o">.</span><span class="n">isoformat</span><span class="p">(</span><span class="n">timespec</span><span class="o">=</span><span class="s2">"seconds"</span><span class="p">),))</span>
+        <span class="n">ex</span> <span class="o">=</span> <span class="n">cur</span><span class="o">.</span><span class="n">lastrowid</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">db</span><span class="o">.</span><span class="n">executemany</span><span class="p">(</span>
+            <span class="s2">"INSERT OR REPLACE INTO precos VALUES (:ex,:loja,:sku,:nome,:preco,:disponivel,:url)"</span><span class="p">,</span>
+            <span class="p">[{</span><span class="s2">"ex"</span><span class="p">:</span> <span class="n">ex</span><span class="p">,</span> <span class="o">**</span><span class="n">asdict</span><span class="p">(</span><span class="n">i</span><span class="p">)}</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">itens</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">db</span><span class="o">.</span><span class="n">commit</span><span class="p">()</span>
+        <span class="k">return</span> <span class="n">ex</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">comparar</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ex_atual</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">alerta_cfg</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Compara a execução atual com a anterior e devolve a lista de alertas."""</span>
+        <span class="n">ant</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">db</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"SELECT max(id) FROM execucoes WHERE id &lt; ?"</span><span class="p">,</span> <span class="p">(</span><span class="n">ex_atual</span><span class="p">,))</span><span class="o">.</span><span class="n">fetchone</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">ant</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="p">[]</span>
+        <span class="n">rows</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">db</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"""</span>
+<span class="s2">          SELECT a.loja, a.sku, a.nome, b.preco AS antes, a.preco AS agora,</span>
+<span class="s2">                 b.disponivel AS disp_antes, a.disponivel AS disp_agora</span>
+<span class="s2">          FROM precos a JOIN precos b ON a.loja=b.loja AND a.sku=b.sku</span>
+<span class="s2">          WHERE a.execucao_id=? AND b.execucao_id=?"""</span><span class="p">,</span> <span class="p">(</span><span class="n">ex_atual</span><span class="p">,</span> <span class="n">ant</span><span class="p">))</span><span class="o">.</span><span class="n">fetchall</span><span class="p">()</span>
+        <span class="n">alertas</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">:</span>
+            <span class="n">base</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"loja"</span><span class="p">:</span> <span class="n">r</span><span class="p">[</span><span class="s2">"loja"</span><span class="p">],</span> <span class="s2">"sku"</span><span class="p">:</span> <span class="n">r</span><span class="p">[</span><span class="s2">"sku"</span><span class="p">],</span> <span class="s2">"produto"</span><span class="p">:</span> <span class="n">r</span><span class="p">[</span><span class="s2">"nome"</span><span class="p">],</span> <span class="s2">"antes"</span><span class="p">:</span> <span class="n">r</span><span class="p">[</span><span class="s2">"antes"</span><span class="p">],</span> <span class="s2">"agora"</span><span class="p">:</span> <span class="n">r</span><span class="p">[</span><span class="s2">"agora"</span><span class="p">]}</span>
+            <span class="k">if</span> <span class="n">r</span><span class="p">[</span><span class="s2">"disp_antes"</span><span class="p">]</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">r</span><span class="p">[</span><span class="s2">"disp_agora"</span><span class="p">]</span> <span class="ow">and</span> <span class="n">alerta_cfg</span><span class="p">[</span><span class="s2">"avisar_esgotado"</span><span class="p">]:</span>
+                <span class="n">alertas</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="o">**</span><span class="n">base</span><span class="p">,</span> <span class="s2">"tipo"</span><span class="p">:</span> <span class="s2">"ESGOTOU"</span><span class="p">,</span> <span class="s2">"variacao_pct"</span><span class="p">:</span> <span class="kc">None</span><span class="p">})</span>
+            <span class="k">elif</span> <span class="ow">not</span> <span class="n">r</span><span class="p">[</span><span class="s2">"disp_antes"</span><span class="p">]</span> <span class="ow">and</span> <span class="n">r</span><span class="p">[</span><span class="s2">"disp_agora"</span><span class="p">]:</span>
+                <span class="n">alertas</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="o">**</span><span class="n">base</span><span class="p">,</span> <span class="s2">"tipo"</span><span class="p">:</span> <span class="s2">"VOLTOU AO ESTOQUE"</span><span class="p">,</span> <span class="s2">"variacao_pct"</span><span class="p">:</span> <span class="kc">None</span><span class="p">})</span>
+            <span class="k">if</span> <span class="n">r</span><span class="p">[</span><span class="s2">"antes"</span><span class="p">]</span> <span class="ow">and</span> <span class="n">r</span><span class="p">[</span><span class="s2">"agora"</span><span class="p">]:</span>
+                <span class="n">var</span> <span class="o">=</span> <span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"agora"</span><span class="p">]</span> <span class="o">/</span> <span class="n">r</span><span class="p">[</span><span class="s2">"antes"</span><span class="p">]</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="mi">100</span>
+                <span class="k">if</span> <span class="n">var</span> <span class="o">&lt;=</span> <span class="o">-</span><span class="n">alerta_cfg</span><span class="p">[</span><span class="s2">"queda_minima_pct"</span><span class="p">]:</span>
+                    <span class="n">alertas</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="o">**</span><span class="n">base</span><span class="p">,</span> <span class="s2">"tipo"</span><span class="p">:</span> <span class="s2">"QUEDA DE PREÇO"</span><span class="p">,</span> <span class="s2">"variacao_pct"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">var</span><span class="p">,</span> <span class="mi">1</span><span class="p">)})</span>
+                <span class="k">elif</span> <span class="n">var</span> <span class="o">&gt;=</span> <span class="n">alerta_cfg</span><span class="p">[</span><span class="s2">"alta_minima_pct"</span><span class="p">]:</span>
+                    <span class="n">alertas</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="o">**</span><span class="n">base</span><span class="p">,</span> <span class="s2">"tipo"</span><span class="p">:</span> <span class="s2">"ALTA DE PREÇO"</span><span class="p">,</span> <span class="s2">"variacao_pct"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">var</span><span class="p">,</span> <span class="mi">1</span><span class="p">)})</span>
+        <span class="k">return</span> <span class="n">alertas</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">historico_df</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+        <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_sql_query</span><span class="p">(</span><span class="s2">"""SELECT e.inicio AS data, p.loja, p.sku, p.nome AS produto, p.preco, p.disponivel</span>
+<span class="s2">                                    FROM precos p JOIN execucoes e ON e.id=p.execucao_id ORDER BY e.id, p.loja, p.sku"""</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">db</span><span class="p">)</span>
+</pre></div>
+</div></main></body></html>

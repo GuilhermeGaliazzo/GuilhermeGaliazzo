@@ -1,0 +1,158 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>llm.py.txt</title>
+<style>body{margin:0;font:16px/1.6 system-ui,-apple-system,Segoe UI,Inter,sans-serif;background:#f7f5f9;color:#1d1622}
+header{background:#1a0f1f;color:#fff;padding:14px max(4vw,16px);display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+header b{margin-right:auto;font-size:15px}header a{color:#ff8fa3;font-weight:600;text-decoration:none;font-size:15px}
+main{max-width:1000px;margin:0 auto;padding:28px max(4vw,16px) 60px}h1{font-size:26px;margin:0 0 4px}.sub{color:#6b5e74;margin:0 0 20px;font-size:14px}
+.box{background:#fff;border:1px solid #e4dcea;border-radius:12px;overflow:auto}pre{margin:0;padding:18px;font:13.5px/1.55 ui-monospace,Menlo,Consolas,monospace}
+.md{padding:8px 26px}.md pre{background:#f4f0f7;border-radius:8px}.md code{background:#f4f0f7;padding:1px 5px;border-radius:4px}.md table{border-collapse:collapse}.md td,.md th{border:1px solid #e4dcea;padding:6px 10px}
+table.csv{border-collapse:collapse;font-size:13.5px;width:100%}table.csv td,table.csv th{border-bottom:1px solid #eee;padding:6px 10px;text-align:left;white-space:nowrap}table.csv th{background:#f4f0f7}
+img,video{max-width:100%;display:block;margin:0 auto;border-radius:10px}pre { line-height: 125%; }
+td.linenos .normal { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.hl .hll { background-color: #ffffcc }
+.hl { background: #f0f0f0; }
+.hl .c { color: #60A0B0; font-style: italic } /* Comment */
+.hl .err { border: 1px solid #F00 } /* Error */
+.hl .k { color: #007020; font-weight: bold } /* Keyword */
+.hl .o { color: #666 } /* Operator */
+.hl .ch { color: #60A0B0; font-style: italic } /* Comment.Hashbang */
+.hl .cm { color: #60A0B0; font-style: italic } /* Comment.Multiline */
+.hl .cp { color: #007020 } /* Comment.Preproc */
+.hl .cpf { color: #60A0B0; font-style: italic } /* Comment.PreprocFile */
+.hl .c1 { color: #60A0B0; font-style: italic } /* Comment.Single */
+.hl .cs { color: #60A0B0; background-color: #FFF0F0 } /* Comment.Special */
+.hl .gd { color: #A00000 } /* Generic.Deleted */
+.hl .ge { font-style: italic } /* Generic.Emph */
+.hl .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.hl .gr { color: #F00 } /* Generic.Error */
+.hl .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.hl .gi { color: #00A000 } /* Generic.Inserted */
+.hl .go { color: #888 } /* Generic.Output */
+.hl .gp { color: #C65D09; font-weight: bold } /* Generic.Prompt */
+.hl .gs { font-weight: bold } /* Generic.Strong */
+.hl .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.hl .gt { color: #04D } /* Generic.Traceback */
+.hl .kc { color: #007020; font-weight: bold } /* Keyword.Constant */
+.hl .kd { color: #007020; font-weight: bold } /* Keyword.Declaration */
+.hl .kn { color: #007020; font-weight: bold } /* Keyword.Namespace */
+.hl .kp { color: #007020 } /* Keyword.Pseudo */
+.hl .kr { color: #007020; font-weight: bold } /* Keyword.Reserved */
+.hl .kt { color: #902000 } /* Keyword.Type */
+.hl .m { color: #40A070 } /* Literal.Number */
+.hl .s { color: #4070A0 } /* Literal.String */
+.hl .na { color: #4070A0 } /* Name.Attribute */
+.hl .nb { color: #007020 } /* Name.Builtin */
+.hl .nc { color: #0E84B5; font-weight: bold } /* Name.Class */
+.hl .no { color: #60ADD5 } /* Name.Constant */
+.hl .nd { color: #555; font-weight: bold } /* Name.Decorator */
+.hl .ni { color: #D55537; font-weight: bold } /* Name.Entity */
+.hl .ne { color: #007020 } /* Name.Exception */
+.hl .nf { color: #06287E } /* Name.Function */
+.hl .nl { color: #002070; font-weight: bold } /* Name.Label */
+.hl .nn { color: #0E84B5; font-weight: bold } /* Name.Namespace */
+.hl .nt { color: #062873; font-weight: bold } /* Name.Tag */
+.hl .nv { color: #BB60D5 } /* Name.Variable */
+.hl .ow { color: #007020; font-weight: bold } /* Operator.Word */
+.hl .w { color: #BBB } /* Text.Whitespace */
+.hl .mb { color: #40A070 } /* Literal.Number.Bin */
+.hl .mf { color: #40A070 } /* Literal.Number.Float */
+.hl .mh { color: #40A070 } /* Literal.Number.Hex */
+.hl .mi { color: #40A070 } /* Literal.Number.Integer */
+.hl .mo { color: #40A070 } /* Literal.Number.Oct */
+.hl .sa { color: #4070A0 } /* Literal.String.Affix */
+.hl .sb { color: #4070A0 } /* Literal.String.Backtick */
+.hl .sc { color: #4070A0 } /* Literal.String.Char */
+.hl .dl { color: #4070A0 } /* Literal.String.Delimiter */
+.hl .sd { color: #4070A0; font-style: italic } /* Literal.String.Doc */
+.hl .s2 { color: #4070A0 } /* Literal.String.Double */
+.hl .se { color: #4070A0; font-weight: bold } /* Literal.String.Escape */
+.hl .sh { color: #4070A0 } /* Literal.String.Heredoc */
+.hl .si { color: #70A0D0; font-style: italic } /* Literal.String.Interpol */
+.hl .sx { color: #C65D09 } /* Literal.String.Other */
+.hl .sr { color: #235388 } /* Literal.String.Regex */
+.hl .s1 { color: #4070A0 } /* Literal.String.Single */
+.hl .ss { color: #517918 } /* Literal.String.Symbol */
+.hl .bp { color: #007020 } /* Name.Builtin.Pseudo */
+.hl .fm { color: #06287E } /* Name.Function.Magic */
+.hl .vc { color: #BB60D5 } /* Name.Variable.Class */
+.hl .vg { color: #BB60D5 } /* Name.Variable.Global */
+.hl .vi { color: #BB60D5 } /* Name.Variable.Instance */
+.hl .vm { color: #BB60D5 } /* Name.Variable.Magic */
+.hl .il { color: #40A070 } /* Literal.Number.Integer.Long */</style></head><body>
+<header><b>Projeto 09 · Chatbot com IA</b><a href="../doc.html">Documentação técnica</a><a href="../../../index.html#projetos">Voltar ao portfólio</a></header>
+<main><h1>llm.py</h1><p class="sub">Projeto 09 · Chatbot com IA</p><div class="box"><div class="hl"><pre><span></span><span class="sd">"""Camada de modelo de linguagem com troca de provedor por variável de ambiente.</span>
+
+<span class="sd">LLM_PROVIDER = anthropic | openai | offline (padrão: offline se não houver chave)</span>
+<span class="sd">O modo offline responde com o trecho mais relevante da base — o bot funciona e é testável sem custo.</span>
+<span class="sd">"""</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">httpx</span>
+
+<span class="n">SYSTEM</span> <span class="o">=</span> <span class="s2">"""Você é a assistente virtual da Gelo Norte Refrigeração, no WhatsApp.</span>
+<span class="s2">Regras:</span>
+<span class="s2">- Responda em português do Brasil, de forma curta (até 3 frases), simpática e direta.</span>
+<span class="s2">- Use SOMENTE as informações do CONTEXTO. Se a resposta não estiver lá, diga que vai chamar um atendente.</span>
+<span class="s2">- Nunca invente preços, prazos ou diagnósticos. Nunca peça dados de cartão.</span>
+<span class="s2">- Quando fizer sentido, ofereça agendar uma visita (o cliente pode digitar "orçamento")."""</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Provider</span><span class="p">:</span>
+    <span class="n">nome</span> <span class="o">=</span> <span class="s2">"base"</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">responder</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">pergunta</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">contexto</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">historico</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>  <span class="c1"># pragma: no cover</span>
+        <span class="k">raise</span> <span class="ne">NotImplementedError</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Offline</span><span class="p">(</span><span class="n">Provider</span><span class="p">):</span>
+    <span class="n">nome</span> <span class="o">=</span> <span class="s2">"offline"</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">responder</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">pergunta</span><span class="p">,</span> <span class="n">contexto</span><span class="p">,</span> <span class="n">historico</span><span class="p">):</span>
+        <span class="n">primeiro</span> <span class="o">=</span> <span class="n">contexto</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"</span><span class="se">\n\n</span><span class="s2">"</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">texto</span> <span class="o">=</span> <span class="n">primeiro</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span> <span class="k">if</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span> <span class="ow">in</span> <span class="n">primeiro</span> <span class="k">else</span> <span class="n">primeiro</span>
+        <span class="k">return</span> <span class="n">texto</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n\n</span><span class="s2">Posso ajudar em mais alguma coisa? Para agendar, digite *orçamento*."</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Anthropic</span><span class="p">(</span><span class="n">Provider</span><span class="p">):</span>
+    <span class="n">nome</span> <span class="o">=</span> <span class="s2">"anthropic"</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">key</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"ANTHROPIC_API_KEY"</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">model</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">getenv</span><span class="p">(</span><span class="s2">"LLM_MODEL"</span><span class="p">,</span> <span class="s2">"claude-haiku-5-5"</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">responder</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">pergunta</span><span class="p">,</span> <span class="n">contexto</span><span class="p">,</span> <span class="n">historico</span><span class="p">):</span>
+        <span class="n">msgs</span> <span class="o">=</span> <span class="n">historico</span><span class="p">[</span><span class="o">-</span><span class="mi">6</span><span class="p">:]</span> <span class="o">+</span> <span class="p">[{</span><span class="s2">"role"</span><span class="p">:</span> <span class="s2">"user"</span><span class="p">,</span> <span class="s2">"content"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"CONTEXTO:</span><span class="se">\n</span><span class="si">{</span><span class="n">contexto</span><span class="si">}</span><span class="se">\n\n</span><span class="s2">CLIENTE: </span><span class="si">{</span><span class="n">pergunta</span><span class="si">}</span><span class="s2">"</span><span class="p">}]</span>
+        <span class="n">r</span> <span class="o">=</span> <span class="n">httpx</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="s2">"https://api.anthropic.com/v1/messages"</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">headers</span><span class="o">=</span><span class="p">{</span>
+            <span class="s2">"x-api-key"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">key</span><span class="p">,</span> <span class="s2">"anthropic-version"</span><span class="p">:</span> <span class="s2">"2023-06-01"</span><span class="p">,</span> <span class="s2">"content-type"</span><span class="p">:</span> <span class="s2">"application/json"</span><span class="p">},</span>
+            <span class="n">json</span><span class="o">=</span><span class="p">{</span><span class="s2">"model"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="p">,</span> <span class="s2">"max_tokens"</span><span class="p">:</span> <span class="mi">300</span><span class="p">,</span> <span class="s2">"system"</span><span class="p">:</span> <span class="n">SYSTEM</span><span class="p">,</span> <span class="s2">"messages"</span><span class="p">:</span> <span class="n">msgs</span><span class="p">})</span>
+        <span class="n">r</span><span class="o">.</span><span class="n">raise_for_status</span><span class="p">()</span>
+        <span class="k">return</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">b</span><span class="p">[</span><span class="s2">"text"</span><span class="p">]</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">r</span><span class="o">.</span><span class="n">json</span><span class="p">()[</span><span class="s2">"content"</span><span class="p">]</span> <span class="k">if</span> <span class="n">b</span><span class="p">[</span><span class="s2">"type"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"text"</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">OpenAI</span><span class="p">(</span><span class="n">Provider</span><span class="p">):</span>
+    <span class="n">nome</span> <span class="o">=</span> <span class="s2">"openai"</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">key</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"OPENAI_API_KEY"</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">model</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">getenv</span><span class="p">(</span><span class="s2">"LLM_MODEL"</span><span class="p">,</span> <span class="s2">"gpt-4o-mini"</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">responder</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">pergunta</span><span class="p">,</span> <span class="n">contexto</span><span class="p">,</span> <span class="n">historico</span><span class="p">):</span>
+        <span class="n">msgs</span> <span class="o">=</span> <span class="p">[{</span><span class="s2">"role"</span><span class="p">:</span> <span class="s2">"system"</span><span class="p">,</span> <span class="s2">"content"</span><span class="p">:</span> <span class="n">SYSTEM</span><span class="p">}]</span> <span class="o">+</span> <span class="n">historico</span><span class="p">[</span><span class="o">-</span><span class="mi">6</span><span class="p">:]</span> <span class="o">+</span> <span class="p">[</span>
+            <span class="p">{</span><span class="s2">"role"</span><span class="p">:</span> <span class="s2">"user"</span><span class="p">,</span> <span class="s2">"content"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"CONTEXTO:</span><span class="se">\n</span><span class="si">{</span><span class="n">contexto</span><span class="si">}</span><span class="se">\n\n</span><span class="s2">CLIENTE: </span><span class="si">{</span><span class="n">pergunta</span><span class="si">}</span><span class="s2">"</span><span class="p">}]</span>
+        <span class="n">r</span> <span class="o">=</span> <span class="n">httpx</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="s2">"https://api.openai.com/v1/chat/completions"</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span>
+                       <span class="n">headers</span><span class="o">=</span><span class="p">{</span><span class="s2">"Authorization"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"Bearer </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">key</span><span class="si">}</span><span class="s2">"</span><span class="p">},</span>
+                       <span class="n">json</span><span class="o">=</span><span class="p">{</span><span class="s2">"model"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="p">,</span> <span class="s2">"messages"</span><span class="p">:</span> <span class="n">msgs</span><span class="p">,</span> <span class="s2">"max_tokens"</span><span class="p">:</span> <span class="mi">300</span><span class="p">,</span> <span class="s2">"temperature"</span><span class="p">:</span> <span class="mf">0.3</span><span class="p">})</span>
+        <span class="n">r</span><span class="o">.</span><span class="n">raise_for_status</span><span class="p">()</span>
+        <span class="k">return</span> <span class="n">r</span><span class="o">.</span><span class="n">json</span><span class="p">()[</span><span class="s2">"choices"</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="s2">"message"</span><span class="p">][</span><span class="s2">"content"</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">criar_provider</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">Provider</span><span class="p">:</span>
+    <span class="n">p</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">getenv</span><span class="p">(</span><span class="s2">"LLM_PROVIDER"</span><span class="p">)</span> <span class="ow">or</span> <span class="p">(</span><span class="s2">"anthropic"</span> <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">getenv</span><span class="p">(</span><span class="s2">"ANTHROPIC_API_KEY"</span><span class="p">)</span> <span class="k">else</span>
+                                     <span class="s2">"openai"</span> <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">getenv</span><span class="p">(</span><span class="s2">"OPENAI_API_KEY"</span><span class="p">)</span> <span class="k">else</span> <span class="s2">"offline"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s2">"anthropic"</span><span class="p">:</span> <span class="n">Anthropic</span><span class="p">,</span> <span class="s2">"openai"</span><span class="p">:</span> <span class="n">OpenAI</span><span class="p">}</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">Offline</span><span class="p">)()</span>
+</pre></div>
+</div></main></body></html>

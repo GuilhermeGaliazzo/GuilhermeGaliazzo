@@ -1,0 +1,111 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tradução técnica e localização EN→PT-BR</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="../../assets/doc.css"></head>
+<body style="--c:var(--l2)"><header class="top"><nav><a href="../../index.html#projetos">← Portfólio</a> · Projeto 03 de 12</nav>
+<span class="tag"><i></i>Conteúdo</span><h1>Tradução técnica e localização EN→PT-BR</h1>
+<p style="max-width:62ch;color:var(--mut);margin:0">47 strings de software traduzidas com glossário e um script de QA que pegou e ajudou a corrigir 2 erros; mais um abstract acadêmico PT→EN.</p><div class="cta"><a href="relatorio_qa.html">Ver relatório de QA lado a lado</a><a href="amostra-2-resumo-academico.html">Tradução acadêmica PT→EN</a></div></header><main><blockquote>
+<p><strong>Categoria:</strong> Tradução e conteúdo · <strong>Tipo:</strong> projeto conceitual baseado em vagas reais · <strong>Cliente:</strong> fictício</p>
+</blockquote>
+<h2>1. Briefing</h2>
+<p>Baseado em projetos do 99Freelas como <em>"Tradução de parâmetros de software – inglês para português"</em> (descrição de parâmetros, tradução e localização) e nos muitos pedidos de tradução de <em>abstract</em> acadêmico. O produto <strong>FlowSense Pump Controller</strong> (controlador de bombas d'água com inversor de frequência) é fictício.</p>
+<p><strong>Amostra 1 (localização):</strong> 47 strings de interface em JSON (rótulos, descrições de parâmetros, alarmes, plurais e mensagens de log), com 323 palavras.
+<strong>Amostra 2 (acadêmica):</strong> resumo de artigo PT → EN com notas do tradutor.</p>
+<h2>2. Entregáveis</h2>
+<pre><code>03-traducao-localizacao/
+├── source/en.json                    # arquivo recebido do cliente
+├── output/pt-BR.json                 # arquivo traduzido, mesma estrutura e chaves
+├── glossario.csv                     # base terminológica (19 termos) com justificativas
+├── qa_traducao.py                    # script de QA automático (pode rodar em CI)
+├── relatorio_qa.html                 # relatório lado a lado com KPIs
+├── qa_rodada1.txt / qa_rodada2.txt   # evidência: erros achados e corrigidos
+└── amostra-2-resumo-academico.md     # tradução PT→EN com notas
+</code></pre>
+<h2>3. Método de trabalho</h2>
+<ol>
+<li><strong>Análise do arquivo:</strong> identificar placeholders (<code>{min}</code>, <code>{user}</code>), plurais ICU (<code>{count, plural, ...}</code>) e restrições de interface (rótulos <code>.label</code> com no máximo 24 caracteres).</li>
+<li><strong>Glossário antes de traduzir:</strong> termos de hidráulica e controle definidos primeiro (<em>water hammer</em> → golpe de aríete, <em>overshoot</em> → sobressinal, <em>drive</em> → inversor). Consistência é o que separa localização profissional de tradução automática.</li>
+<li><strong>Tradução</strong> com foco no usuário final (operador de bombas): imperativo direto em alertas ("Verifique…", "Só rearme…"), termos que aparecem no painel físico do equipamento.</li>
+<li><strong>QA automatizado</strong> com o script próprio.</li>
+<li><strong>Correção e nova rodada</strong> até zero erros.</li>
+</ol>
+<h2>4. O script de QA</h2>
+<p>Python puro, sem dependências. Ele faz 7 verificações:</p>
+<table>
+<thead>
+<tr>
+<th>Verificação</th>
+<th>Por que importa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chaves faltando ou sobrando</td>
+<td>Chave ausente faz o app exibir o texto em inglês ou quebrar</td>
+</tr>
+<tr>
+<td>Placeholders preservados</td>
+<td><code>{user}</code> traduzido como <code>{usuário}</code> quebra o software</td>
+</tr>
+<tr>
+<td>Strings não traduzidas</td>
+<td>Detecta esquecimentos</td>
+</tr>
+<tr>
+<td>Limite de 24 caracteres em <code>.label</code></td>
+<td>Texto maior estoura o botão ou o menu</td>
+</tr>
+<tr>
+<td>Glossário</td>
+<td>Garante o mesmo termo em todas as telas</td>
+</tr>
+<tr>
+<td>Pontuação final e espaço duplo</td>
+<td>Acabamento</td>
+</tr>
+<tr>
+<td>Expansão de texto</td>
+<td>Português costuma ocupar mais espaço que o inglês; o designer precisa saber</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Resultado real das rodadas:</strong></p>
+<ul>
+<li><strong>Rodada 1:</strong> 2 erros. O rótulo "Proteção contra marcha a seco" tinha 29 caracteres (limite 24), e havia um falso positivo do glossário no nome do produto.</li>
+<li><strong>Correção:</strong> rótulo encurtado para "Proteção marcha a seco" (22) e nomes de produto e unidades isentados da checagem de glossário.</li>
+<li><strong>Rodada 2:</strong> 0 erros, 0 avisos, expansão de texto de <strong>10,4%</strong>.</li>
+</ul>
+<pre><code class="language-bash">python3 qa_traducao.py source/en.json output/pt-BR.json glossario.csv --html relatorio_qa.html
+</code></pre>
+<p>O script devolve código de saída 1 se houver erro, então pode bloquear um <em>merge</em> no GitHub Actions.</p>
+<h2>5. Decisões de tradução que valem destacar</h2>
+<ul>
+<li><strong>"Setpoint" mantido em inglês:</strong> é o termo usado por técnicos brasileiros de automação. Traduzir para "ponto de ajuste" deixaria a interface estranha para o público real.</li>
+<li><strong>"Reset" → "rearmar":</strong> em painéis elétricos brasileiros, o botão de falha é "rearme". "Resetar" soaria informal.</li>
+<li><strong>Plural ICU:</strong> só o texto dentro das chaves foi traduzido (<code># alarme ativo</code> / <code># alarmes ativos</code>); a sintaxe ficou intacta.</li>
+<li><strong>"Downstream pressure will drop" → "A pressão na rede vai cair":</strong> tradução pelo sentido, não palavra a palavra.</li>
+</ul>
+<h2>6. Preço de mercado de referência</h2>
+<p>Tradução técnica EN → PT costuma ficar entre R$ 0,12 e R$ 0,25 por palavra no Brasil. As 323 palavras da amostra 1 dariam cerca de <strong>R$ 40 a R$ 80</strong>. Em projetos reais de localização cobra-se também o QA e o glossário (por hora ou taxa fixa).</p>
+<h2>Tempo e valor</h2>
+<table>
+<thead>
+<tr>
+<th>Medida</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tempo de produção registrado (com IA, relógio do ambiente)</td>
+<td><strong>1,6 min</strong></td>
+</tr>
+<tr>
+<td>Estimativa para um freelancer sem IA <em>(estimativa própria)</em></td>
+<td>3–5 h</td>
+</tr>
+<tr>
+<td>Faixa de mercado no Brasil</td>
+<td>R$ 750 – R$ 1.500 por 5 mil palavras técnicas (<a href="https://www.freelasemcrise.com.br/quanto-cobrar/traducao-texto">fonte</a>)</td>
+</tr>
+</tbody>
+</table>
+<p>O tempo registrado cobre a construção, os testes e a documentação deste projeto, mas não a pesquisa inicial de vagas, que foi feita uma vez para todos. A estimativa sem IA é uma referência de ordem de grandeza, não uma medição.</p><div class="files"><b>Arquivos desta pasta</b><ul><li><a href="README.md.html">README.md</a></li><li><a href="amostra-2-resumo-academico.html">amostra-2-resumo-academico.html</a></li><li><a href="amostra-2-resumo-academico.md.html">amostra-2-resumo-academico.md</a></li><li><a href="glossario.csv.html">glossario.csv</a></li><li><a href="qa_rodada1.txt.html">qa_rodada1.txt</a></li><li><a href="qa_rodada2.txt.html">qa_rodada2.txt</a></li><li><a href="qa_traducao.py.txt.html">qa_traducao.py</a></li><li><a href="relatorio_qa.html">relatorio_qa.html</a></li></ul><p style="margin:10px 0 0;color:var(--mut)">O código completo de todas as pastas está no pacote .zip do portfólio.</p></div></main><section id="arquivos" style="max-width:900px;margin:40px auto;padding:0 20px"><h2>Todos os arquivos do projeto</h2><p>Clique para ver cada arquivo formatado.</p><ul style="columns:2;column-gap:32px;line-height:1.9"><li><a href="README.md.html">README.md</a></li><li><a href="amostra-2-resumo-academico.html">amostra-2-resumo-academico.html</a></li><li><a href="amostra-2-resumo-academico.md.html">amostra-2-resumo-academico.md</a></li><li><a href="glossario.csv.html">glossario.csv</a></li><li><a href="output/pt-BR.json.html">output/pt-BR.json</a></li><li><a href="qa_rodada1.txt.html">qa_rodada1.txt</a></li><li><a href="qa_rodada2.txt.html">qa_rodada2.txt</a></li><li><a href="qa_traducao.py.txt.html">qa_traducao.py</a></li><li><a href="relatorio_qa.html">relatorio_qa.html</a></li><li><a href="source/en.json.html">source/en.json</a></li></ul></section></body></html>

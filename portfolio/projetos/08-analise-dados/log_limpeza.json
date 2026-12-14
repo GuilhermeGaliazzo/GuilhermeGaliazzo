@@ -1,0 +1,9 @@
+{
+  "linhas_brutas": 13783,
+  "duplicatas_removidas": 203,
+  "uf_padronizadas": 300,
+  "valores_negativos_corrigidos": 25,
+  "canal_recuperado": 64,
+  "canal_nao_identificado": 112,
+  "linhas_finais": 13580
+}

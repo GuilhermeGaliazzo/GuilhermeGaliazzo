@@ -1,0 +1,201 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>qa_traducao.py.txt</title>
+<style>body{margin:0;font:16px/1.6 system-ui,-apple-system,Segoe UI,Inter,sans-serif;background:#f7f5f9;color:#1d1622}
+header{background:#1a0f1f;color:#fff;padding:14px max(4vw,16px);display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+header b{margin-right:auto;font-size:15px}header a{color:#ff8fa3;font-weight:600;text-decoration:none;font-size:15px}
+main{max-width:1000px;margin:0 auto;padding:28px max(4vw,16px) 60px}h1{font-size:26px;margin:0 0 4px}.sub{color:#6b5e74;margin:0 0 20px;font-size:14px}
+.box{background:#fff;border:1px solid #e4dcea;border-radius:12px;overflow:auto}pre{margin:0;padding:18px;font:13.5px/1.55 ui-monospace,Menlo,Consolas,monospace}
+.md{padding:8px 26px}.md pre{background:#f4f0f7;border-radius:8px}.md code{background:#f4f0f7;padding:1px 5px;border-radius:4px}.md table{border-collapse:collapse}.md td,.md th{border:1px solid #e4dcea;padding:6px 10px}
+table.csv{border-collapse:collapse;font-size:13.5px;width:100%}table.csv td,table.csv th{border-bottom:1px solid #eee;padding:6px 10px;text-align:left;white-space:nowrap}table.csv th{background:#f4f0f7}
+img,video{max-width:100%;display:block;margin:0 auto;border-radius:10px}pre { line-height: 125%; }
+td.linenos .normal { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.hl .hll { background-color: #ffffcc }
+.hl { background: #f0f0f0; }
+.hl .c { color: #60A0B0; font-style: italic } /* Comment */
+.hl .err { border: 1px solid #F00 } /* Error */
+.hl .k { color: #007020; font-weight: bold } /* Keyword */
+.hl .o { color: #666 } /* Operator */
+.hl .ch { color: #60A0B0; font-style: italic } /* Comment.Hashbang */
+.hl .cm { color: #60A0B0; font-style: italic } /* Comment.Multiline */
+.hl .cp { color: #007020 } /* Comment.Preproc */
+.hl .cpf { color: #60A0B0; font-style: italic } /* Comment.PreprocFile */
+.hl .c1 { color: #60A0B0; font-style: italic } /* Comment.Single */
+.hl .cs { color: #60A0B0; background-color: #FFF0F0 } /* Comment.Special */
+.hl .gd { color: #A00000 } /* Generic.Deleted */
+.hl .ge { font-style: italic } /* Generic.Emph */
+.hl .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.hl .gr { color: #F00 } /* Generic.Error */
+.hl .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.hl .gi { color: #00A000 } /* Generic.Inserted */
+.hl .go { color: #888 } /* Generic.Output */
+.hl .gp { color: #C65D09; font-weight: bold } /* Generic.Prompt */
+.hl .gs { font-weight: bold } /* Generic.Strong */
+.hl .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.hl .gt { color: #04D } /* Generic.Traceback */
+.hl .kc { color: #007020; font-weight: bold } /* Keyword.Constant */
+.hl .kd { color: #007020; font-weight: bold } /* Keyword.Declaration */
+.hl .kn { color: #007020; font-weight: bold } /* Keyword.Namespace */
+.hl .kp { color: #007020 } /* Keyword.Pseudo */
+.hl .kr { color: #007020; font-weight: bold } /* Keyword.Reserved */
+.hl .kt { color: #902000 } /* Keyword.Type */
+.hl .m { color: #40A070 } /* Literal.Number */
+.hl .s { color: #4070A0 } /* Literal.String */
+.hl .na { color: #4070A0 } /* Name.Attribute */
+.hl .nb { color: #007020 } /* Name.Builtin */
+.hl .nc { color: #0E84B5; font-weight: bold } /* Name.Class */
+.hl .no { color: #60ADD5 } /* Name.Constant */
+.hl .nd { color: #555; font-weight: bold } /* Name.Decorator */
+.hl .ni { color: #D55537; font-weight: bold } /* Name.Entity */
+.hl .ne { color: #007020 } /* Name.Exception */
+.hl .nf { color: #06287E } /* Name.Function */
+.hl .nl { color: #002070; font-weight: bold } /* Name.Label */
+.hl .nn { color: #0E84B5; font-weight: bold } /* Name.Namespace */
+.hl .nt { color: #062873; font-weight: bold } /* Name.Tag */
+.hl .nv { color: #BB60D5 } /* Name.Variable */
+.hl .ow { color: #007020; font-weight: bold } /* Operator.Word */
+.hl .w { color: #BBB } /* Text.Whitespace */
+.hl .mb { color: #40A070 } /* Literal.Number.Bin */
+.hl .mf { color: #40A070 } /* Literal.Number.Float */
+.hl .mh { color: #40A070 } /* Literal.Number.Hex */
+.hl .mi { color: #40A070 } /* Literal.Number.Integer */
+.hl .mo { color: #40A070 } /* Literal.Number.Oct */
+.hl .sa { color: #4070A0 } /* Literal.String.Affix */
+.hl .sb { color: #4070A0 } /* Literal.String.Backtick */
+.hl .sc { color: #4070A0 } /* Literal.String.Char */
+.hl .dl { color: #4070A0 } /* Literal.String.Delimiter */
+.hl .sd { color: #4070A0; font-style: italic } /* Literal.String.Doc */
+.hl .s2 { color: #4070A0 } /* Literal.String.Double */
+.hl .se { color: #4070A0; font-weight: bold } /* Literal.String.Escape */
+.hl .sh { color: #4070A0 } /* Literal.String.Heredoc */
+.hl .si { color: #70A0D0; font-style: italic } /* Literal.String.Interpol */
+.hl .sx { color: #C65D09 } /* Literal.String.Other */
+.hl .sr { color: #235388 } /* Literal.String.Regex */
+.hl .s1 { color: #4070A0 } /* Literal.String.Single */
+.hl .ss { color: #517918 } /* Literal.String.Symbol */
+.hl .bp { color: #007020 } /* Name.Builtin.Pseudo */
+.hl .fm { color: #06287E } /* Name.Function.Magic */
+.hl .vc { color: #BB60D5 } /* Name.Variable.Class */
+.hl .vg { color: #BB60D5 } /* Name.Variable.Global */
+.hl .vi { color: #BB60D5 } /* Name.Variable.Instance */
+.hl .vm { color: #BB60D5 } /* Name.Variable.Magic */
+.hl .il { color: #40A070 } /* Literal.Number.Integer.Long */</style></head><body>
+<header><b>Projeto 03 · Tradução e localização</b><a href="doc.html">Documentação técnica</a><a href="../../index.html#projetos">Voltar ao portfólio</a></header>
+<main><h1>qa_traducao.py</h1><p class="sub">Projeto 03 · Tradução e localização</p><div class="box"><div class="hl"><pre><span></span><span class="ch">#!/usr/bin/env python3</span>
+<span class="sd">"""QA automático de localização (i18n) — compara origem e tradução em JSON.</span>
+
+<span class="sd">Verificações:</span>
+<span class="sd">  1. Chaves faltando ou sobrando</span>
+<span class="sd">  2. Placeholders preservados ({min}, {user}, ICU plural {count, plural, ...})</span>
+<span class="sd">  3. Strings não traduzidas (idênticas à origem, exceto lista de exceções)</span>
+<span class="sd">  4. Limite de caracteres em rótulos de interface (*.label)</span>
+<span class="sd">  5. Consistência terminológica com o glossário (termo EN presente -&gt; termo PT presente)</span>
+<span class="sd">  6. Pontuação final e espaços duplicados</span>
+<span class="sd">  7. Expansão de texto (PT costuma ser 15–30% maior que EN)</span>
+
+<span class="sd">Uso:  python3 qa_traducao.py source/en.json output/pt-BR.json glossario.csv [--html relatorio.html]</span>
+<span class="sd">Saída: código 0 se não houver erros (avisos não bloqueiam) — pronto para CI.</span>
+<span class="sd">"""</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">csv</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">html</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="n">LABEL_LIMIT</span> <span class="o">=</span> <span class="mi">24</span>
+<span class="n">SAME_OK</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"app.title"</span><span class="p">,</span> <span class="s2">"units.bar"</span><span class="p">,</span> <span class="s2">"units.seconds"</span><span class="p">,</span> <span class="s2">"units.hertz"</span><span class="p">}</span>
+<span class="n">PH</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\{(\w+)(?:,\s*plural)?"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">placeholders</span><span class="p">(</span><span class="n">s</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+    <span class="k">return</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">PH</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="n">s</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">check</span><span class="p">(</span><span class="n">src</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span> <span class="n">tgt</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span> <span class="n">glossary</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">]:</span>
+    <span class="n">issues</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">add</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">key</span><span class="p">,</span> <span class="n">sev</span><span class="p">,</span> <span class="n">kind</span><span class="p">,</span> <span class="n">msg</span><span class="p">:</span> <span class="n">issues</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">"key"</span><span class="p">:</span> <span class="n">key</span><span class="p">,</span> <span class="s2">"sev"</span><span class="p">:</span> <span class="n">sev</span><span class="p">,</span> <span class="s2">"kind"</span><span class="p">:</span> <span class="n">kind</span><span class="p">,</span> <span class="s2">"msg"</span><span class="p">:</span> <span class="n">msg</span><span class="p">})</span>
+    <span class="n">src</span> <span class="o">=</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">v</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">src</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">k</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"_"</span><span class="p">)}</span>
+    <span class="n">tgt</span> <span class="o">=</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">v</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">tgt</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">k</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"_"</span><span class="p">)}</span>
+
+    <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">src</span><span class="o">.</span><span class="n">keys</span><span class="p">()</span> <span class="o">-</span> <span class="n">tgt</span><span class="o">.</span><span class="n">keys</span><span class="p">():</span>
+        <span class="n">add</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="s2">"erro"</span><span class="p">,</span> <span class="s2">"chave"</span><span class="p">,</span> <span class="s2">"Chave ausente na tradução"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">tgt</span><span class="o">.</span><span class="n">keys</span><span class="p">()</span> <span class="o">-</span> <span class="n">src</span><span class="o">.</span><span class="n">keys</span><span class="p">():</span>
+        <span class="n">add</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="s2">"aviso"</span><span class="p">,</span> <span class="s2">"chave"</span><span class="p">,</span> <span class="s2">"Chave extra na tradução"</span><span class="p">)</span>
+
+    <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">src</span><span class="o">.</span><span class="n">keys</span><span class="p">()</span> <span class="o">&amp;</span> <span class="n">tgt</span><span class="o">.</span><span class="n">keys</span><span class="p">():</span>
+        <span class="n">s</span><span class="p">,</span> <span class="n">t</span> <span class="o">=</span> <span class="n">src</span><span class="p">[</span><span class="n">k</span><span class="p">],</span> <span class="n">tgt</span><span class="p">[</span><span class="n">k</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">placeholders</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="o">!=</span> <span class="n">placeholders</span><span class="p">(</span><span class="n">t</span><span class="p">):</span>
+            <span class="n">add</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="s2">"erro"</span><span class="p">,</span> <span class="s2">"placeholder"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"Origem </span><span class="si">{</span><span class="n">placeholders</span><span class="p">(</span><span class="n">s</span><span class="p">)</span><span class="si">}</span><span class="s2"> ≠ tradução </span><span class="si">{</span><span class="n">placeholders</span><span class="p">(</span><span class="n">t</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">s</span> <span class="o">==</span> <span class="n">t</span> <span class="ow">and</span> <span class="n">k</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">SAME_OK</span><span class="p">:</span>
+            <span class="n">add</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="s2">"aviso"</span><span class="p">,</span> <span class="s2">"não traduzido"</span><span class="p">,</span> <span class="s2">"Texto idêntico à origem"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">k</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">".label"</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">t</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">LABEL_LIMIT</span><span class="p">:</span>
+            <span class="n">add</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="s2">"erro"</span><span class="p">,</span> <span class="s2">"tamanho"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">t</span><span class="p">)</span><span class="si">}</span><span class="s2"> caracteres (limite </span><span class="si">{</span><span class="n">LABEL_LIMIT</span><span class="si">}</span><span class="s2">): “</span><span class="si">{</span><span class="n">t</span><span class="si">}</span><span class="s2">”"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">s</span><span class="o">.</span><span class="n">rstrip</span><span class="p">()[</span><span class="o">-</span><span class="mi">1</span><span class="p">:]</span> <span class="ow">in</span> <span class="s2">".?!…"</span> <span class="ow">and</span> <span class="n">t</span><span class="o">.</span><span class="n">rstrip</span><span class="p">()[</span><span class="o">-</span><span class="mi">1</span><span class="p">:]</span> <span class="o">!=</span> <span class="n">s</span><span class="o">.</span><span class="n">rstrip</span><span class="p">()[</span><span class="o">-</span><span class="mi">1</span><span class="p">:]:</span>
+            <span class="n">add</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="s2">"aviso"</span><span class="p">,</span> <span class="s2">"pontuação"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"Origem termina com “</span><span class="si">{</span><span class="n">s</span><span class="o">.</span><span class="n">rstrip</span><span class="p">()[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2">”, tradução não"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="s2">"  "</span> <span class="ow">in</span> <span class="n">t</span><span class="p">:</span>
+            <span class="n">add</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="s2">"aviso"</span><span class="p">,</span> <span class="s2">"espaço"</span><span class="p">,</span> <span class="s2">"Espaço duplo"</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">g</span> <span class="ow">in</span> <span class="p">(</span><span class="n">glossary</span> <span class="k">if</span> <span class="n">k</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">SAME_OK</span> <span class="k">else</span> <span class="p">[]):</span>  <span class="c1"># nomes de produto/unidades ficam fora</span>
+            <span class="k">if</span> <span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="sa">rf</span><span class="s2">"\b</span><span class="si">{</span><span class="n">re</span><span class="o">.</span><span class="n">escape</span><span class="p">(</span><span class="n">g</span><span class="p">[</span><span class="s1">'termo_en'</span><span class="p">])</span><span class="si">}</span><span class="s2">\b"</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="n">re</span><span class="o">.</span><span class="n">I</span><span class="p">):</span>
+                <span class="n">alts</span> <span class="o">=</span> <span class="n">g</span><span class="p">[</span><span class="s2">"termo_pt"</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"|"</span><span class="p">)</span>
+                <span class="k">if</span> <span class="ow">not</span> <span class="nb">any</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="ow">in</span> <span class="n">t</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">alts</span><span class="p">):</span>
+                    <span class="n">add</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="s2">"erro"</span><span class="p">,</span> <span class="s2">"glossário"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"“</span><span class="si">{</span><span class="n">g</span><span class="p">[</span><span class="s1">'termo_en'</span><span class="p">]</span><span class="si">}</span><span class="s2">” deveria virar “</span><span class="si">{</span><span class="n">g</span><span class="p">[</span><span class="s1">'termo_pt'</span><span class="p">]</span><span class="si">}</span><span class="s2">”"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">issues</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">i</span><span class="p">:</span> <span class="p">(</span><span class="n">i</span><span class="p">[</span><span class="s2">"sev"</span><span class="p">]</span> <span class="o">!=</span> <span class="s2">"erro"</span><span class="p">,</span> <span class="n">i</span><span class="p">[</span><span class="s2">"key"</span><span class="p">]))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">stats</span><span class="p">(</span><span class="n">src</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span> <span class="n">tgt</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+    <span class="n">keys</span> <span class="o">=</span> <span class="p">[</span><span class="n">k</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">src</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">k</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"_"</span><span class="p">)]</span>
+    <span class="n">wsrc</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">src</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">())</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">keys</span><span class="p">)</span>
+    <span class="n">csrc</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">src</span><span class="p">[</span><span class="n">k</span><span class="p">])</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">keys</span><span class="p">)</span>
+    <span class="n">ctgt</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">tgt</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="s2">""</span><span class="p">))</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">keys</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s2">"strings"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">keys</span><span class="p">),</span> <span class="s2">"palavras_origem"</span><span class="p">:</span> <span class="n">wsrc</span><span class="p">,</span> <span class="s2">"expansao_pct"</span><span class="p">:</span> <span class="nb">round</span><span class="p">((</span><span class="n">ctgt</span> <span class="o">/</span> <span class="n">csrc</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">1</span><span class="p">)}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">html_report</span><span class="p">(</span><span class="n">src</span><span class="p">,</span> <span class="n">tgt</span><span class="p">,</span> <span class="n">issues</span><span class="p">,</span> <span class="n">st</span><span class="p">,</span> <span class="n">out</span><span class="p">:</span> <span class="n">Path</span><span class="p">):</span>
+    <span class="n">by_key</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">issues</span><span class="p">:</span>
+        <span class="n">by_key</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">i</span><span class="p">[</span><span class="s2">"key"</span><span class="p">],</span> <span class="p">[])</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">src</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="k">if</span> <span class="n">k</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"_"</span><span class="p">):</span>
+            <span class="k">continue</span>
+        <span class="n">tags</span> <span class="o">=</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s1">'&lt;span class="b </span><span class="si">{</span><span class="n">i</span><span class="p">[</span><span class="s2">"sev"</span><span class="p">]</span><span class="si">}</span><span class="s1">"&gt;</span><span class="si">{</span><span class="n">html</span><span class="o">.</span><span class="n">escape</span><span class="p">(</span><span class="n">i</span><span class="p">[</span><span class="s2">"kind"</span><span class="p">])</span><span class="si">}</span><span class="s1">: </span><span class="si">{</span><span class="n">html</span><span class="o">.</span><span class="n">escape</span><span class="p">(</span><span class="n">i</span><span class="p">[</span><span class="s2">"msg"</span><span class="p">])</span><span class="si">}</span><span class="s1">&lt;/span&gt;'</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">by_key</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="p">[]))</span>
+        <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"&lt;tr&gt;&lt;td class=k&gt;</span><span class="si">{</span><span class="n">html</span><span class="o">.</span><span class="n">escape</span><span class="p">(</span><span class="n">k</span><span class="p">)</span><span class="si">}</span><span class="s2">&lt;/td&gt;&lt;td&gt;</span><span class="si">{</span><span class="n">html</span><span class="o">.</span><span class="n">escape</span><span class="p">(</span><span class="n">v</span><span class="p">)</span><span class="si">}</span><span class="s2">&lt;/td&gt;&lt;td&gt;</span><span class="si">{</span><span class="n">html</span><span class="o">.</span><span class="n">escape</span><span class="p">(</span><span class="n">tgt</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">k</span><span class="p">,</span><span class="w"> </span><span class="s1">''</span><span class="p">))</span><span class="si">}{</span><span class="n">tags</span><span class="si">}</span><span class="s2">&lt;/td&gt;&lt;/tr&gt;"</span><span class="p">)</span>
+    <span class="n">errs</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">i</span><span class="p">[</span><span class="s2">"sev"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"erro"</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">issues</span><span class="p">)</span>
+    <span class="n">out</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="sa">f</span><span class="s2">"""&lt;!DOCTYPE html&gt;&lt;html lang=pt-BR&gt;&lt;meta charset=utf-8&gt;&lt;meta name=viewport content="width=device-width,initial-scale=1"&gt;</span>
+<span class="s2">&lt;title&gt;Relatório de QA — tradução EN→PT-BR&lt;/title&gt;&lt;style&gt;</span>
+<span class="s2">body</span><span class="se">{{</span><span class="s2">font:15px/1.5 system-ui,sans-serif;margin:0;color:#1d2433;background:#f6f7fb</span><span class="se">}}</span><span class="s2">header</span><span class="se">{{</span><span class="s2">background:#1d2433;color:#fff;padding:1.5rem 2rem</span><span class="se">}}</span>
+<span class="s2">h1</span><span class="se">{{</span><span class="s2">margin:0 0 .3rem;font-size:1.4rem</span><span class="se">}}</span><span class="s2">.kpis</span><span class="se">{{</span><span class="s2">display:flex;gap:1rem;flex-wrap:wrap;padding:1rem 2rem</span><span class="se">}}</span><span class="s2">.kpi</span><span class="se">{{</span><span class="s2">background:#fff;border-radius:10px;padding:.8rem 1.2rem;box-shadow:0 1px 3px #0001</span><span class="se">}}</span>
+<span class="s2">.kpi b</span><span class="se">{{</span><span class="s2">display:block;font-size:1.5rem</span><span class="se">}}</span><span class="s2">table</span><span class="se">{{</span><span class="s2">border-collapse:collapse;width:calc(100% - 4rem);margin:0 2rem 2rem;background:#fff</span><span class="se">}}</span>
+<span class="s2">th,td</span><span class="se">{{</span><span class="s2">text-align:left;vertical-align:top;padding:.6rem .8rem;border-bottom:1px solid #e6e8ef</span><span class="se">}}</span><span class="s2">th</span><span class="se">{{</span><span class="s2">background:#eef0f6;position:sticky;top:0</span><span class="se">}}</span>
+<span class="s2">.k</span><span class="se">{{</span><span class="s2">font-family:ui-monospace,monospace;font-size:.8rem;color:#6b7280;white-space:nowrap</span><span class="se">}}</span><span class="s2">.b</span><span class="se">{{</span><span class="s2">display:block;margin-top:.3rem;font-size:.78rem;padding:.15rem .5rem;border-radius:6px</span><span class="se">}}</span>
+<span class="s2">.erro</span><span class="se">{{</span><span class="s2">background:#fde2e1;color:#9b1c1c</span><span class="se">}}</span><span class="s2">.aviso</span><span class="se">{{</span><span class="s2">background:#fff4d6;color:#8a5a00</span><span class="se">}}</span><span class="s2">&lt;/style&gt;</span>
+<span class="s2">&lt;header&gt;&lt;h1&gt;Relatório de QA — FlowSense EN → PT-BR&lt;/h1&gt;&lt;div&gt;Gerado por qa_traducao.py&lt;/div&gt;&lt;/header&gt;</span>
+<span class="s2">&lt;div class=kpis&gt;&lt;div class=kpi&gt;&lt;b&gt;</span><span class="si">{</span><span class="n">st</span><span class="p">[</span><span class="s1">'strings'</span><span class="p">]</span><span class="si">}</span><span class="s2">&lt;/b&gt;strings&lt;/div&gt;&lt;div class=kpi&gt;&lt;b&gt;</span><span class="si">{</span><span class="n">st</span><span class="p">[</span><span class="s1">'palavras_origem'</span><span class="p">]</span><span class="si">}</span><span class="s2">&lt;/b&gt;palavras na origem&lt;/div&gt;</span>
+<span class="s2">&lt;div class=kpi&gt;&lt;b&gt;</span><span class="si">{</span><span class="n">st</span><span class="p">[</span><span class="s1">'expansao_pct'</span><span class="p">]</span><span class="si">}</span><span class="s2">%&lt;/b&gt;expansão de texto&lt;/div&gt;&lt;div class=kpi&gt;&lt;b&gt;</span><span class="si">{</span><span class="n">errs</span><span class="si">}</span><span class="s2">&lt;/b&gt;erros&lt;/div&gt;&lt;div class=kpi&gt;&lt;b&gt;</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">issues</span><span class="p">)</span><span class="o">-</span><span class="n">errs</span><span class="si">}</span><span class="s2">&lt;/b&gt;avisos&lt;/div&gt;&lt;/div&gt;</span>
+<span class="s2">&lt;table&gt;&lt;tr&gt;&lt;th&gt;Chave&lt;/th&gt;&lt;th&gt;Inglês (origem)&lt;/th&gt;&lt;th&gt;Português (tradução)&lt;/th&gt;&lt;/tr&gt;</span><span class="si">{</span><span class="s1">''</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span><span class="si">}</span><span class="s2">&lt;/table&gt;&lt;/html&gt;"""</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">argv</span><span class="p">):</span>
+    <span class="n">src</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="n">argv</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">))</span>
+    <span class="n">tgt</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="n">argv</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">))</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">argv</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="n">glossary</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">csv</span><span class="o">.</span><span class="n">DictReader</span><span class="p">(</span><span class="n">f</span><span class="p">))</span>
+    <span class="n">issues</span> <span class="o">=</span> <span class="n">check</span><span class="p">(</span><span class="n">src</span><span class="p">,</span> <span class="n">tgt</span><span class="p">,</span> <span class="n">glossary</span><span class="p">)</span>
+    <span class="n">st</span> <span class="o">=</span> <span class="n">stats</span><span class="p">(</span><span class="n">src</span><span class="p">,</span> <span class="n">tgt</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">issues</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[</span><span class="si">{</span><span class="n">i</span><span class="p">[</span><span class="s1">'sev'</span><span class="p">]</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span><span class="si">:</span><span class="s2">5</span><span class="si">}</span><span class="s2">] </span><span class="si">{</span><span class="n">i</span><span class="p">[</span><span class="s1">'key'</span><span class="p">]</span><span class="si">:</span><span class="s2">28</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">i</span><span class="p">[</span><span class="s1">'kind'</span><span class="p">]</span><span class="si">:</span><span class="s2">14</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">i</span><span class="p">[</span><span class="s1">'msg'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">errs</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">i</span><span class="p">[</span><span class="s2">"sev"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"erro"</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">issues</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="si">{</span><span class="n">st</span><span class="p">[</span><span class="s1">'strings'</span><span class="p">]</span><span class="si">}</span><span class="s2"> strings · </span><span class="si">{</span><span class="n">st</span><span class="p">[</span><span class="s1">'palavras_origem'</span><span class="p">]</span><span class="si">}</span><span class="s2"> palavras · expansão </span><span class="si">{</span><span class="n">st</span><span class="p">[</span><span class="s1">'expansao_pct'</span><span class="p">]</span><span class="si">}</span><span class="s2">% · </span><span class="si">{</span><span class="n">errs</span><span class="si">}</span><span class="s2"> erro(s), </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">issues</span><span class="p">)</span><span class="o">-</span><span class="n">errs</span><span class="si">}</span><span class="s2"> aviso(s)"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="s2">"--html"</span> <span class="ow">in</span> <span class="n">argv</span><span class="p">:</span>
+        <span class="n">html_report</span><span class="p">(</span><span class="n">src</span><span class="p">,</span> <span class="n">tgt</span><span class="p">,</span> <span class="n">issues</span><span class="p">,</span> <span class="n">st</span><span class="p">,</span> <span class="n">Path</span><span class="p">(</span><span class="n">argv</span><span class="p">[</span><span class="n">argv</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="s2">"--html"</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]))</span>
+    <span class="k">return</span> <span class="mi">1</span> <span class="k">if</span> <span class="n">errs</span> <span class="k">else</span> <span class="mi">0</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">sys</span><span class="o">.</span><span class="n">exit</span><span class="p">(</span><span class="n">main</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">))</span>
+</pre></div>
+</div></main></body></html>

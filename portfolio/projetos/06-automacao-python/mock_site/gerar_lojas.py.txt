@@ -1,0 +1,78 @@
+"""Gera duas lojas falsas (HTML estático) para testar o monitor sem bater em sites reais.
+
+Cada loja tem estrutura HTML diferente (como na vida real) e paginação.
+`--dia 2` simula o dia seguinte: alguns preços caem, um produto esgota, outro volta.
+"""
+import argparse
+import random
+from pathlib import Path
+
+PRODUTOS = [
+    ("Furadeira de Impacto 650W", 289.90), ("Parafusadeira 12V Bivolt", 349.00),
+    ("Serra Circular 1400W", 499.90), ("Esmerilhadeira 4.1/2 820W", 239.90),
+    ("Lixadeira Orbital 240W", 279.00), ("Tupia 1200W", 619.00),
+    ("Kit Brocas 15 peças", 59.90), ("Trena Laser 40m", 329.90),
+    ("Nível a Laser 3 Linhas", 899.00), ("Soprador Térmico 2000W", 219.90),
+    ("Martelete 800W SDS", 749.00), ("Compressor 50L 2HP", 1499.00),
+]
+
+
+def precos(dia: int, loja: str):
+    rnd = random.Random(f"{loja}-{dia}")
+    base = random.Random(loja)
+    out = []
+    for i, (nome, p) in enumerate(PRODUTOS):
+        preco = round(p * base.uniform(0.92, 1.08), 2)
+        estoque = True
+        if dia == 2:
+            if i in (1, 5):       # queda forte de preço
+                preco = round(preco * 0.82, 2)
+            elif i == 3:          # esgotou
+                estoque = False
+            else:
+                preco = round(preco * rnd.uniform(0.99, 1.02), 2)
+        out.append((i + 1, nome, preco, estoque))
+    return out
+
+
+def brl(v: float) -> str:
+    return f"R$ {v:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
+
+
+def loja_a(dest: Path, dia: int):
+    """Loja A: grid de cards, preço em <span class='price'>, 6 por página."""
+    itens = precos(dia, "A")
+    paginas = [itens[i:i + 6] for i in range(0, len(itens), 6)]
+    for n, pag in enumerate(paginas, 1):
+        cards = "".join(
+            f'<div class="product-card" data-sku="A-{sku}"><h2 class="title">{nome}</h2>'
+            f'<span class="price">{brl(p)}</span>'
+            f'{"" if est else "<span class=\"badge out\">Esgotado</span>"}</div>'
+            for sku, nome, p, est in pag)
+        nxt = f'<a class="next" href="page{n + 1}.html">Próxima</a>' if n < len(paginas) else ""
+        (dest / f"page{n}.html").write_text(
+            f"<html><body><main class='grid'>{cards}</main><nav>{nxt}</nav></body></html>", encoding="utf-8")
+
+
+def loja_b(dest: Path, dia: int):
+    """Loja B: tabela, preço com 'por' e centavos em <sup>, uma página só."""
+    linhas = "".join(
+        f'<tr class="item" id="B{sku:03d}"><td class="nome">{nome}</td>'
+        f'<td class="valor">por {brl(p).rsplit(",", 1)[0]}<sup>,{brl(p).rsplit(",", 1)[1]}</sup></td>'
+        f'<td class="disp">{"Em estoque" if est else "Indisponível"}</td></tr>'
+        for sku, nome, p, est in precos(dia, "B"))
+    (dest / "page1.html").write_text(
+        f"<html><body><table id='catalogo'>{linhas}</table></body></html>", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--dia", type=int, default=1)
+    ap.add_argument("--dest", default=str(Path(__file__).parent / "www"))
+    a = ap.parse_args()
+    for nome, fn in (("loja_a", loja_a), ("loja_b", loja_b)):
+        d = Path(a.dest) / nome
+        d.mkdir(parents=True, exist_ok=True)
+        fn(d, a.dia)
+    (Path(a.dest) / "robots.txt").write_text("User-agent: *\nDisallow: /admin\n")
+    print(f"Lojas geradas (dia {a.dia}) em {a.dest}")

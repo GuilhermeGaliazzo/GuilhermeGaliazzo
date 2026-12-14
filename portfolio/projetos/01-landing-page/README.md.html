@@ -1,0 +1,238 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>README.md</title>
+<style>body{margin:0;font:16px/1.6 system-ui,-apple-system,Segoe UI,Inter,sans-serif;background:#f7f5f9;color:#1d1622}
+header{background:#1a0f1f;color:#fff;padding:14px max(4vw,16px);display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+header b{margin-right:auto;font-size:15px}header a{color:#ff8fa3;font-weight:600;text-decoration:none;font-size:15px}
+main{max-width:1000px;margin:0 auto;padding:28px max(4vw,16px) 60px}h1{font-size:26px;margin:0 0 4px}.sub{color:#6b5e74;margin:0 0 20px;font-size:14px}
+.box{background:#fff;border:1px solid #e4dcea;border-radius:12px;overflow:auto}pre{margin:0;padding:18px;font:13.5px/1.55 ui-monospace,Menlo,Consolas,monospace}
+.md{padding:8px 26px}.md pre{background:#f4f0f7;border-radius:8px}.md code{background:#f4f0f7;padding:1px 5px;border-radius:4px}.md table{border-collapse:collapse}.md td,.md th{border:1px solid #e4dcea;padding:6px 10px}
+table.csv{border-collapse:collapse;font-size:13.5px;width:100%}table.csv td,table.csv th{border-bottom:1px solid #eee;padding:6px 10px;text-align:left;white-space:nowrap}table.csv th{background:#f4f0f7}
+img,video{max-width:100%;display:block;margin:0 auto;border-radius:10px}pre { line-height: 125%; }
+td.linenos .normal { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.hl .hll { background-color: #ffffcc }
+.hl { background: #f0f0f0; }
+.hl .c { color: #60A0B0; font-style: italic } /* Comment */
+.hl .err { border: 1px solid #F00 } /* Error */
+.hl .k { color: #007020; font-weight: bold } /* Keyword */
+.hl .o { color: #666 } /* Operator */
+.hl .ch { color: #60A0B0; font-style: italic } /* Comment.Hashbang */
+.hl .cm { color: #60A0B0; font-style: italic } /* Comment.Multiline */
+.hl .cp { color: #007020 } /* Comment.Preproc */
+.hl .cpf { color: #60A0B0; font-style: italic } /* Comment.PreprocFile */
+.hl .c1 { color: #60A0B0; font-style: italic } /* Comment.Single */
+.hl .cs { color: #60A0B0; background-color: #FFF0F0 } /* Comment.Special */
+.hl .gd { color: #A00000 } /* Generic.Deleted */
+.hl .ge { font-style: italic } /* Generic.Emph */
+.hl .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.hl .gr { color: #F00 } /* Generic.Error */
+.hl .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.hl .gi { color: #00A000 } /* Generic.Inserted */
+.hl .go { color: #888 } /* Generic.Output */
+.hl .gp { color: #C65D09; font-weight: bold } /* Generic.Prompt */
+.hl .gs { font-weight: bold } /* Generic.Strong */
+.hl .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.hl .gt { color: #04D } /* Generic.Traceback */
+.hl .kc { color: #007020; font-weight: bold } /* Keyword.Constant */
+.hl .kd { color: #007020; font-weight: bold } /* Keyword.Declaration */
+.hl .kn { color: #007020; font-weight: bold } /* Keyword.Namespace */
+.hl .kp { color: #007020 } /* Keyword.Pseudo */
+.hl .kr { color: #007020; font-weight: bold } /* Keyword.Reserved */
+.hl .kt { color: #902000 } /* Keyword.Type */
+.hl .m { color: #40A070 } /* Literal.Number */
+.hl .s { color: #4070A0 } /* Literal.String */
+.hl .na { color: #4070A0 } /* Name.Attribute */
+.hl .nb { color: #007020 } /* Name.Builtin */
+.hl .nc { color: #0E84B5; font-weight: bold } /* Name.Class */
+.hl .no { color: #60ADD5 } /* Name.Constant */
+.hl .nd { color: #555; font-weight: bold } /* Name.Decorator */
+.hl .ni { color: #D55537; font-weight: bold } /* Name.Entity */
+.hl .ne { color: #007020 } /* Name.Exception */
+.hl .nf { color: #06287E } /* Name.Function */
+.hl .nl { color: #002070; font-weight: bold } /* Name.Label */
+.hl .nn { color: #0E84B5; font-weight: bold } /* Name.Namespace */
+.hl .nt { color: #062873; font-weight: bold } /* Name.Tag */
+.hl .nv { color: #BB60D5 } /* Name.Variable */
+.hl .ow { color: #007020; font-weight: bold } /* Operator.Word */
+.hl .w { color: #BBB } /* Text.Whitespace */
+.hl .mb { color: #40A070 } /* Literal.Number.Bin */
+.hl .mf { color: #40A070 } /* Literal.Number.Float */
+.hl .mh { color: #40A070 } /* Literal.Number.Hex */
+.hl .mi { color: #40A070 } /* Literal.Number.Integer */
+.hl .mo { color: #40A070 } /* Literal.Number.Oct */
+.hl .sa { color: #4070A0 } /* Literal.String.Affix */
+.hl .sb { color: #4070A0 } /* Literal.String.Backtick */
+.hl .sc { color: #4070A0 } /* Literal.String.Char */
+.hl .dl { color: #4070A0 } /* Literal.String.Delimiter */
+.hl .sd { color: #4070A0; font-style: italic } /* Literal.String.Doc */
+.hl .s2 { color: #4070A0 } /* Literal.String.Double */
+.hl .se { color: #4070A0; font-weight: bold } /* Literal.String.Escape */
+.hl .sh { color: #4070A0 } /* Literal.String.Heredoc */
+.hl .si { color: #70A0D0; font-style: italic } /* Literal.String.Interpol */
+.hl .sx { color: #C65D09 } /* Literal.String.Other */
+.hl .sr { color: #235388 } /* Literal.String.Regex */
+.hl .s1 { color: #4070A0 } /* Literal.String.Single */
+.hl .ss { color: #517918 } /* Literal.String.Symbol */
+.hl .bp { color: #007020 } /* Name.Builtin.Pseudo */
+.hl .fm { color: #06287E } /* Name.Function.Magic */
+.hl .vc { color: #BB60D5 } /* Name.Variable.Class */
+.hl .vg { color: #BB60D5 } /* Name.Variable.Global */
+.hl .vi { color: #BB60D5 } /* Name.Variable.Instance */
+.hl .vm { color: #BB60D5 } /* Name.Variable.Magic */
+.hl .il { color: #40A070 } /* Literal.Number.Integer.Long */</style></head><body>
+<header><b>Projeto 01 · Landing page</b><a href="doc.html">Documentação técnica</a><a href="../../index.html#projetos">Voltar ao portfólio</a></header>
+<main><h1>README.md</h1><p class="sub">Projeto 01 · Landing page</p><div class="box md"><h1>01 · Landing page de captação: ContaMEI</h1>
+<blockquote>
+<p><strong>Categoria:</strong> Desenvolvimento web / Landing page · <strong>Tipo:</strong> projeto conceitual (spec work) baseado em vagas reais · <strong>Cliente:</strong> fictício</p>
+</blockquote>
+<h2>1. Briefing</h2>
+<p>Inspirado em vagas publicadas na Workana em 2025–2026, como <em>"Criação de Landing Page Responsiva para Contador.AI"</em> (agente virtual de contabilidade para MEIs, página única para captar lista de espera) e <em>"Landing page moderna e responsiva para FinanSmart"</em> (captar e-mails, público jovem). O nome e a marca <strong>ContaMEI</strong> foram inventados para não usar a identidade de nenhum cliente real.</p>
+<p><strong>Requisitos extraídos das vagas:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Requisito do cliente</th>
+<th>Como foi atendido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Página única, moderna e responsiva</td>
+<td>Layout mobile-first com CSS Grid, testado em 390 px e 1366 px</td>
+</tr>
+<tr>
+<td>Apresentar a proposta de valor</td>
+<td>Hero com headline de benefício + mockup de conversa no WhatsApp</td>
+</tr>
+<tr>
+<td>Captar interessados para lista de espera</td>
+<td>Formulário com nome, e-mail, WhatsApp e área de atuação</td>
+</tr>
+<tr>
+<td>Integrar formulário com ferramenta de terceiros</td>
+<td><code>FORM_ENDPOINT</code> configurável (Formspree, webhook do Make/Zapier, RD Station, API própria)</td>
+</tr>
+<tr>
+<td>CTA visível e persuasivo</td>
+<td>3 CTAs (topo, hero e barra fixa no mobile) com rastreamento</td>
+</tr>
+<tr>
+<td>Estar pronta para teste A/B</td>
+<td>Duas headlines (<code>?v=a</code> / <code>?v=b</code>), sorteio 50/50 e evento <code>ab_view</code> no dataLayer</td>
+</tr>
+<tr>
+<td>Configurar Pixel / Google Ads</td>
+<td>Todos os eventos vão para <code>window.dataLayer</code>, pronto para GTM, GA4 e Meta Pixel</td>
+</tr>
+<tr>
+<td>Carregamento rápido</td>
+<td>Zero framework, zero imagem bitmap, ~25 KB no total</td>
+</tr>
+</tbody>
+</table>
+<h2>2. O que foi entregue</h2>
+<pre><code>01-landing-page/
+├── index.html        # estrutura semântica + SEO + dados estruturados
+├── css/styles.css    # tokens de marca, mobile-first, animações respeitando reduced-motion
+├── js/main.js        # A/B, UTMs, contador do DAS, máscara, validação, envio
+└── img/              # favicon e imagem de compartilhamento em SVG
+</code></pre>
+<p><strong>Seções:</strong> hero com prova social → dor do cliente → como funciona (3 passos) → recursos com widget interativo (contagem regressiva até o próximo DAS) → depoimentos → formulário → FAQ → rodapé.</p>
+<h2>3. Tecnologias e por que escolhi cada uma</h2>
+<table>
+<thead>
+<tr>
+<th>Tecnologia</th>
+<th>Por quê</th>
+<th>Alternativa descartada</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>HTML5 semântico</strong></td>
+<td>Uma das vagas pede HTML com estrutura semântica. <code>&lt;section&gt;</code>, <code>&lt;details&gt;</code>, <code>aria-*</code> ajudam SEO e leitores de tela</td>
+<td>Page builders (Elementor) geram HTML pesado e prendem o cliente a um plugin</td>
+</tr>
+<tr>
+<td><strong>CSS puro com custom properties</strong></td>
+<td>Trocar a marca = trocar 6 variáveis no <code>:root</code>. Sem build step, qualquer dev mantém</td>
+<td>Tailwind: ótimo em equipe, mas exige build e deixa o HTML poluído para quem herda</td>
+</tr>
+<tr>
+<td><strong>JavaScript vanilla</strong></td>
+<td>A página só precisa de validação, máscara e alguns eventos. React custaria +40 KB por nada</td>
+<td>jQuery/React</td>
+</tr>
+<tr>
+<td><strong>Fonte do sistema</strong></td>
+<td>Nenhuma requisição externa de fonte = texto aparece na hora (melhor LCP)</td>
+<td>Google Fonts (+1 requisição bloqueante)</td>
+</tr>
+<tr>
+<td><strong>SVG inline</strong></td>
+<td>Logo, favicon e imagem OG nítidos em qualquer tela e com poucos bytes</td>
+<td>PNG/JPG</td>
+</tr>
+<tr>
+<td><strong><code>&lt;details&gt;</code> no FAQ</strong></td>
+<td>Acordeão nativo, acessível por teclado e funciona sem JS</td>
+<td>Acordeão em JS</td>
+</tr>
+<tr>
+<td><strong>JSON-LD (schema.org)</strong></td>
+<td><code>SoftwareApplication</code> + <code>FAQPage</code> podem gerar rich results no Google</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h2>4. Decisões técnicas importantes</h2>
+<ul>
+<li><strong>Teste A/B sem ferramenta paga:</strong> o atributo <code>data-ab</code> guarda as variantes no próprio HTML. O JS escolhe uma, salva no <code>localStorage</code> (com <code>try/catch</code> para modo privado) e envia <code>ab_variant</code> em todos os eventos e no próprio lead, para comparar conversão por variante em qualquer CRM.</li>
+<li><strong>Rastreamento desacoplado:</strong> o código só faz <code>dataLayer.push</code>. Quem decide para onde os dados vão (GA4, Meta, Google Ads) é o GTM do cliente, sem mexer no código.</li>
+<li><strong>Anti-spam sem CAPTCHA:</strong> campo <em>honeypot</em> escondido. CAPTCHA derruba conversão; o honeypot bloqueia a maioria dos bots simples.</li>
+<li><strong>Validação no <code>blur</code> e no envio</strong>, com mensagens em <code>aria-live</code> e foco automático no primeiro campo inválido.</li>
+<li><strong>Barra de CTA fixa no mobile</strong> aparece só depois que o hero sai da tela e some quando o formulário aparece (<code>IntersectionObserver</code>), para não atrapalhar.</li>
+<li><strong>Contador do DAS:</strong> calcula o próximo dia 20 e empurra para segunda-feira se cair em fim de semana. Feriados ficam para a API real (documentado no código).</li>
+<li><strong>Acessibilidade:</strong> link "pular para o conteúdo", foco visível, contraste AA, <code>prefers-reduced-motion</code> desliga animações.</li>
+</ul>
+<h2>5. Como publicar</h2>
+<ol>
+<li>Abrir <code>js/main.js</code> e preencher <code>FORM_ENDPOINT</code> (ex.: <code>https://formspree.io/f/xxxx</code>).</li>
+<li>Subir a pasta em qualquer hospedagem estática: Netlify, Vercel, Cloudflare Pages, GitHub Pages ou a hospedagem do cliente.</li>
+<li>Instalar o GTM e criar gatilhos para os eventos <code>generate_lead</code>, <code>cta_click</code>, <code>ab_view</code>.</li>
+</ol>
+<h2>6. Testes realizados</h2>
+<ul>
+<li>Renderização em Chromium nas larguras 390 px (mobile) e 1366 px (desktop), sem erros no console.</li>
+<li>Variantes A e B conferidas por <code>?v=a</code> e <code>?v=b</code>.</li>
+<li>Validação: envio vazio mostra os 5 erros; e-mail inválido e WhatsApp com menos de 10 dígitos são recusados; envio válido mostra a confirmação.</li>
+</ul>
+<h2>7. Observações honestas</h2>
+<ul>
+<li>Os números de prova social ("2.300+ MEIs na fila") e os depoimentos são <strong>placeholders ilustrativos</strong>, rotulados na página. Num projeto real, o cliente fornece os dados verdadeiros.</li>
+</ul>
+<h2>Tempo e valor</h2>
+<table>
+<thead>
+<tr>
+<th>Medida</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tempo de produção registrado (com IA, relógio do ambiente)</td>
+<td><strong>2,5 min</strong></td>
+</tr>
+<tr>
+<td>Estimativa para um freelancer sem IA <em>(estimativa própria)</em></td>
+<td>12–20 h</td>
+</tr>
+<tr>
+<td>Faixa de mercado no Brasil</td>
+<td>R$ 2.000 – R$ 5.000 por página (<a href="https://www.freelasemcrise.com.br/quanto-cobrar/criar-landing-page">fonte</a>)</td>
+</tr>
+</tbody>
+</table>
+<p>O tempo registrado cobre a construção, os testes e a documentação deste projeto, mas não a pesquisa inicial de vagas, que foi feita uma vez para todos. A estimativa sem IA é uma referência de ordem de grandeza, não uma medição.</p></div></main></body></html>

@@ -1,0 +1,20 @@
+termo_en,termo_pt,observacao
+pump,bomba,
+drive,inversor,"No contexto de motores, 'drive' = inversor de frequência"
+setpoint,setpoint,Mantido em inglês: uso consolidado na automação industrial brasileira
+discharge pressure,pressão de recalque,Termo técnico de hidráulica
+ramp-up,rampa de aceleração,
+ramp-down,rampa de desaceleração,
+dry-run,marcha a seco,
+water hammer,golpe de aríete,
+rated current,corrente nominal,
+overcurrent,sobrecorrente,
+overshoot,sobressinal,Termo de controle (PID)
+steady-state error,erro em regime permanente,
+reset,rearmar|rearme,"'Resetar' evitado: o manual do fabricante usa 'rearmar'"
+lead pump,bomba principal,
+alternation,alternância,
+sleep mode,modo repouso,
+fault,falha,
+alarm,alarme,
+firmware,firmware,

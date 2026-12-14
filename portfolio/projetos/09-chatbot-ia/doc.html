@@ -1,0 +1,178 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chatbot com IA para WhatsApp</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="../../assets/doc.css"></head>
+<body style="--c:var(--l3)"><header class="top"><nav><a href="../../index.html#projetos">← Portfólio</a> · Projeto 09 de 12</nav>
+<span class="tag"><i></i>Dados e automação</span><h1>Chatbot com IA para WhatsApp</h1>
+<p style="max-width:62ch;color:var(--mut);margin:0">Webhook oficial da Meta com assinatura, RAG com BM25, LLM plugável (Claude/OpenAI/offline), agendamento e relatório. Acerto de 12/12 na avaliação.</p><div class="cta"><a href="static/simulador.html">Testar o simulador</a></div></header><main><blockquote>
+<p><strong>Categoria:</strong> Inteligência artificial / Chatbots / Integrações · <strong>Tipo:</strong> projeto conceitual baseado em vagas reais · <strong>Empresa:</strong> fictícia</p>
+</blockquote>
+<h2>1. Briefing</h2>
+<p>É uma das categorias que mais crescem: o relatório 2026 da Upwork aponta <strong>desenvolvimento de chatbot com IA (+71%)</strong> e <strong>integração de IA (+178%)</strong> entre as habilidades de crescimento mais rápido, e a Workana tem dezenas de vagas como <em>"Integrar agente de IA (ChatGPT) no WhatsApp da minha empresa de refrigeração"</em>, <em>"Chatbot com IA no WhatsApp (Z-API + ChatGPT)"</em> e <em>"Chatbot inteligente com relatórios de desempenho"</em>. Requisitos comuns nessas vagas:</p>
+<table>
+<thead>
+<tr>
+<th>Requisito das vagas</th>
+<th>Como foi atendido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Integração com WhatsApp Business API</td>
+<td>Webhook oficial da Meta (Cloud API): verificação, <strong>assinatura HMAC</strong>, resposta 200 rápida e envio em segundo plano</td>
+</tr>
+<tr>
+<td>IA que entende linguagem natural</td>
+<td>Camada de LLM plugável: <strong>Claude, OpenAI ou modo offline</strong> por variável de ambiente</td>
+</tr>
+<tr>
+<td>Treinar com a base da empresa</td>
+<td><strong>RAG</strong>: respostas só a partir da base de conhecimento (<code>kb/base_conhecimento.md</code>), editável por leigos</td>
+</tr>
+<tr>
+<td>Não inventar informação</td>
+<td>Limiar de relevância: se a base não sabe, <strong>passa para um atendente</strong></td>
+</tr>
+<tr>
+<td>Coletar dados para qualificação</td>
+<td>Fluxo de agendamento em 4 etapas (nome, equipamento, problema, bairro) salvo em banco</td>
+</tr>
+<tr>
+<td>Relatórios de desempenho</td>
+<td><code>GET /relatorio</code>: volume, intenções, <strong>taxa de resolução automática</strong>, leads, temas mais perguntados</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Demonstração:</strong> <code>static/simulador.html</code> imita o WhatsApp. Com o backend rodando, usa a API; sem backend (como no site do portfólio), roda o <strong>mesmo algoritmo em JavaScript</strong> no navegador.</p>
+<h2>2. Arquitetura</h2>
+<pre><code>WhatsApp ──▶ Meta Cloud API ──▶ POST /webhook ──▶ valida assinatura ──▶ Bot.responder()
+                                                                           │
+                         ┌──────────── intenção? ──────────────────────────┤
+                         │ saudação / humano / orçamento (máquina de estados)
+                         │ pergunta ──▶ BM25 + sinônimos ──▶ relevante? ──não──▶ atendente
+                         │                                    │sim
+                         │                                    ▼
+                         │                     LLM (Claude/OpenAI) com CONTEXTO
+                         │                     └─ falhou? → resposta direta da base
+                         ▼
+                 SQLite (mensagens, estados, leads) ──▶ GET /relatorio
+</code></pre>
+<pre><code>09-chatbot-ia/
+├── app/main.py        # FastAPI: webhook, simulador, relatório
+├── app/bot.py         # intenções, fluxo de lead, RAG, fallback, relatório
+├── app/kb.py          # BM25 do zero + expansão de sinônimos
+├── app/llm.py         # provedores: Anthropic, OpenAI, Offline
+├── kb/base_conhecimento.md   # o cliente edita aqui (Markdown, uma seção por tema)
+├── static/simulador.html     # demo estilo WhatsApp (gerado por gerar_simulador.py)
+└── tests/test_bot.py         # 6 testes, incluindo avaliação de recuperação e webhook assinado
+</code></pre>
+<h2>3. Tecnologias e por quê</h2>
+<table>
+<thead>
+<tr>
+<th>Escolha</th>
+<th>Motivo</th>
+<th>Alternativa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>FastAPI</strong></td>
+<td>Validação automática (Pydantic), documentação em <code>/docs</code>, tarefas em segundo plano para responder rápido à Meta</td>
+<td>Node/Express, que funciona igual</td>
+</tr>
+<tr>
+<td><strong>WhatsApp Cloud API oficial</strong></td>
+<td>Sem risco de banimento do número; é o que empresas médias exigem</td>
+<td>Z-API / Evolution API (mais baratos e rápidos de configurar; basta trocar <code>enviar_whatsapp</code>)</td>
+</tr>
+<tr>
+<td><strong>BM25 em vez de banco vetorial</strong></td>
+<td>Para uma base de 12 a 100 temas é mais rápido, sem custo por consulta, explicável (dá para ver por que um trecho foi escolhido) e roda offline</td>
+<td>Embeddings + pgvector quando a base passar de milhares de documentos</td>
+</tr>
+<tr>
+<td><strong>LLM plugável</strong></td>
+<td>O cliente escolhe o provedor pelo custo; sem chave, o bot ainda funciona</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>SQLite</strong></td>
+<td>Zero configuração para um MVP</td>
+<td>PostgreSQL / Supabase em produção com vários atendentes</td>
+</tr>
+<tr>
+<td><strong>Markdown como base</strong></td>
+<td>O dono da empresa atualiza preços sem programador</td>
+<td>Painel web (próxima fase)</td>
+</tr>
+</tbody>
+</table>
+<h2>4. Segurança e robustez</h2>
+<ul>
+<li><strong>Assinatura <code>X-Hub-Signature-256</code></strong> validada com <code>hmac.compare_digest</code>, contra requisições falsas.</li>
+<li><strong>Sem segredo no código:</strong> tokens via variáveis de ambiente; sem <code>WA_TOKEN</code>, roda em modo seco.</li>
+<li><strong>Guardrails no prompt:</strong> só responde com o contexto, nunca inventa preço, nunca pede dados de cartão.</li>
+<li><strong>Degradação elegante:</strong> se a API do LLM cair, responde com o trecho da base em vez de travar.</li>
+<li><strong>Limite de 1.000 caracteres</strong> por mensagem; mensagens de áudio e imagem recebem resposta educada.</li>
+<li>O cliente pode <strong>cancelar</strong> o agendamento a qualquer momento.</li>
+</ul>
+<h2>5. Avaliação de qualidade (métrica, não achismo)</h2>
+<p>Montei um conjunto com <strong>12 perguntas como clientes reais escrevem</strong> ("ar ta pingando", "aceita cartão? parcela?") e o tema correto de cada uma.</p>
+<table>
+<thead>
+<tr>
+<th>Versão</th>
+<th>Acerto top-1</th>
+<th>O que mudou</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BM25 puro</td>
+<td>10/12 (83%)</td>
+<td>Errava "consertam câmara fria" e "em quantos dias vêm"; 2 acertos ficavam abaixo do limiar e iam para humano sem necessidade</td>
+</tr>
+<tr>
+<td>+ expansão de sinônimos (conserta→manutenção, custa→preço, dias→prazo…)</td>
+<td><strong>12/12 (100%)</strong></td>
+<td>Todos acima do limiar</td>
+</tr>
+<tr>
+<td>Removido sinônimo ambíguo "quanto→preço"</td>
+<td>12/12</td>
+<td>Corrigiu o desvio de "em <strong>quantos</strong> dias" para preços</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Limitação honesta:</strong> ajustei os sinônimos olhando esse mesmo conjunto, então os 100% são otimistas. Em produção eu separaria um conjunto de teste novo com perguntas reais dos primeiros dias. Uma pergunta como "conserta carro?" ainda casa com "Serviços" pela palavra "conserto": no modo LLM, a regra "use só o contexto" faz o modelo negar; no modo offline, ela é um falso positivo conhecido.</p>
+<h2>6. Como rodar</h2>
+<pre><code class="language-bash">pip install -r requirements.txt
+python3 gerar_simulador.py
+uvicorn app.main:app --reload            # http://localhost:8000 (simulador) · /docs · /relatorio
+python3 -m pytest -q                     # 6 testes
+# Para IA generativa: export ANTHROPIC_API_KEY=...  (ou OPENAI_API_KEY)
+# Para WhatsApp real: WA_VERIFY_TOKEN, WA_APP_SECRET, WA_TOKEN, WA_PHONE_ID e cadastrar /webhook no painel da Meta
+</code></pre>
+<h2>Tempo e valor</h2>
+<table>
+<thead>
+<tr>
+<th>Medida</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tempo de produção registrado (com IA, relógio do ambiente)</td>
+<td><strong>3,2 min</strong></td>
+</tr>
+<tr>
+<td>Estimativa para um freelancer sem IA <em>(estimativa própria)</em></td>
+<td>25–40 h</td>
+</tr>
+<tr>
+<td>Faixa de mercado no Brasil</td>
+<td>R$ 5.000 – R$ 15.000 por projeto (<a href="https://www.freelasemcrise.com.br/quanto-cobrar/criar-chatbot">fonte</a>)</td>
+</tr>
+</tbody>
+</table>
+<p>O tempo registrado cobre a construção, os testes e a documentação deste projeto, mas não a pesquisa inicial de vagas, que foi feita uma vez para todos. A estimativa sem IA é uma referência de ordem de grandeza, não uma medição.</p><div class="files"><b>Arquivos desta pasta</b><ul><li><a href="README.md.html">README.md</a></li><li><a href="gerar_simulador.py.txt.html">gerar_simulador.py</a></li><li><a href="requirements.txt.html">requirements.txt</a></li></ul><p style="margin:10px 0 0;color:var(--mut)">O código completo de todas as pastas está no pacote .zip do portfólio.</p></div></main><section id="arquivos" style="max-width:900px;margin:40px auto;padding:0 20px"><h2>Todos os arquivos do projeto</h2><p>Clique para ver cada arquivo formatado.</p><ul style="columns:2;column-gap:32px;line-height:1.9"><li><a href="README.md.html">README.md</a></li><li><a href="app/__init__.py.txt.html">app/__init__.py</a></li><li><a href="app/bot.py.txt.html">app/bot.py</a></li><li><a href="app/kb.py.txt.html">app/kb.py</a></li><li><a href="app/llm.py.txt.html">app/llm.py</a></li><li><a href="app/main.py.txt.html">app/main.py</a></li><li><a href="gerar_simulador.py.txt.html">gerar_simulador.py</a></li><li><a href="kb/base_conhecimento.md.html">kb/base_conhecimento.md</a></li><li><a href="requirements.txt.html">requirements.txt</a></li><li><a href="static/simulador.html">static/simulador.html</a></li><li><a href="tests/test_bot.py.txt.html">tests/test_bot.py</a></li></ul></section></body></html>

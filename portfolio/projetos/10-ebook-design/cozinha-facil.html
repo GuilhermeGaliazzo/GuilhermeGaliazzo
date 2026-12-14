@@ -1,0 +1,144 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Cozinha Fácil — e-book de receitas</title>
+<style>
+@page{size:A5;margin:0}
+*{box-sizing:border-box}
+body{margin:0;font-family:"DejaVu Sans",Verdana,sans-serif;color:#3A2E26;background:#ddd}
+.page{width:148mm;height:210mm;padding:14mm 13mm;background:#FFFBF5;position:relative;overflow:hidden;page-break-after:always;margin:0 auto 8px}
+h1,h2,h3{font-family:"DejaVu Serif",Georgia,serif;margin:0}
+.titulo{font-size:22pt;color:#B5462B;margin-bottom:6mm}
+.capa{background:#B5462B;color:#FFF3E6;padding:0}
+.capa__in{height:100%;padding:20mm 14mm;display:flex;flex-direction:column;background:radial-gradient(circle at 85% 12%,#D9683F 0,transparent 45%)}
+.capa__tag{text-transform:uppercase;letter-spacing:.2em;font-size:8pt;opacity:.85;margin:0}
+.capa h1{font-size:46pt;line-height:.95;margin:6mm 0}.capa h1 em{color:#FFD27A}
+.capa__sub{font-size:11pt;line-height:1.5}
+.capa__pratos{display:flex;gap:4mm;margin-top:auto}.capa__pratos .ico{width:30mm;height:30mm}
+.capa__autor{font-size:8pt;opacity:.75;margin:8mm 0 0}
+.sumario{list-style:none;padding:0;margin:0;font-size:10.5pt}
+.sumario li{display:flex;align-items:baseline;gap:2mm;padding:2.3mm 0}
+.sumario i{flex:1;border-bottom:1.5px dotted #C9B8A6}.sumario b{color:#B5462B}
+.nota{font-size:8pt;color:#7A6A5E;margin-top:8mm}
+.lead{font-size:10.5pt;line-height:1.55}
+.tips{display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin-top:5mm}
+.tips div{background:#fff;border:1px solid #EFE3D3;border-radius:3mm;padding:3.5mm}
+.tips b{display:inline-grid;place-items:center;width:7mm;height:7mm;border-radius:50%;background:#B5462B;color:#fff;font-size:9pt}
+.tips h3{font-size:10.5pt;margin:2mm 0 1mm}.tips p{font-size:8.5pt;line-height:1.45;margin:0;color:#5C4D42}
+.lista{margin-top:5mm;background:#FFF1D6;border-radius:3mm;padding:4mm}.lista h3{font-size:10pt}.lista p{font-size:8.5pt;line-height:1.6;margin:1.5mm 0 0}
+.receita header{display:flex;justify-content:space-between;gap:4mm;border-bottom:2px solid var(--c);padding-bottom:4mm;margin-bottom:4mm}
+.receita .ico{width:26mm;height:26mm;flex:none}
+.cat{font-size:7.5pt;text-transform:uppercase;letter-spacing:.15em;color:var(--c);font-weight:bold;margin:0 0 1mm}
+.receita h2{font-size:17pt;line-height:1.15}
+.meta{display:flex;gap:4mm;font-size:8.5pt;color:#6B5B4F;margin:3mm 0 0;flex-wrap:wrap}
+.custo{font-weight:bold;color:#2E7D32}.custo .off{color:#D8CFC6}
+.cols{display:grid;grid-template-columns:44% 1fr;gap:5mm}
+.receita h3{font-size:10.5pt;color:var(--c);margin-bottom:2mm}
+.ing ul{padding-left:4mm;margin:0;font-size:9.8pt;line-height:1.5}.ing li{margin-bottom:1.6mm}
+.modo ol{padding-left:5mm;margin:0;font-size:9.8pt;line-height:1.55}.modo li{margin-bottom:3mm}
+.dica{position:absolute;left:13mm;right:13mm;bottom:16mm;background:#fff;border-left:4px solid var(--c);border-radius:2mm;padding:3mm 4mm;font-size:9.3pt;line-height:1.45;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.dica b{display:block;color:var(--c);margin-bottom:1mm}
+.num{position:absolute;bottom:7mm;left:0;right:0;text-align:center;font-size:8pt;color:#A8998C}
+@media print{body{background:none}.page{margin:0}}
+</style></head><body><section class="page capa"><div class="capa__in">
+<p class="capa__tag">E-book de receitas</p><h1>Cozinha<br><em>Fácil</em></h1>
+<p class="capa__sub">10 receitas gostosas e econômicas<br>para o dia a dia da família</p>
+<div class="capa__pratos"><svg viewBox="0 0 120 120" class="ico" aria-hidden="true">
+<circle cx="60" cy="60" r="56" fill="#fff" stroke="#E9DFD3" stroke-width="3"/><circle cx="60" cy="60" r="40" fill="#E8833A" opacity=".9"/>
+<circle cx="48" cy="50" r="7" fill="#fff" opacity=".35"/><circle cx="70" cy="66" r="9" fill="#000" opacity=".08"/><circle cx="66" cy="44" r="4" fill="#fff" opacity=".5"/>
+<path d="M18 104 L36 86" stroke="#B9AFA4" stroke-width="5" stroke-linecap="round"/></svg><svg viewBox="0 0 120 120" class="ico" aria-hidden="true">
+<circle cx="60" cy="60" r="56" fill="#fff" stroke="#E9DFD3" stroke-width="3"/><circle cx="60" cy="60" r="40" fill="#4E9F5B" opacity=".9"/>
+<circle cx="48" cy="50" r="7" fill="#fff" opacity=".35"/><circle cx="70" cy="66" r="9" fill="#000" opacity=".08"/><circle cx="66" cy="44" r="4" fill="#fff" opacity=".5"/>
+<path d="M18 104 L36 86" stroke="#B9AFA4" stroke-width="5" stroke-linecap="round"/></svg><svg viewBox="0 0 120 120" class="ico" aria-hidden="true">
+<circle cx="60" cy="60" r="56" fill="#fff" stroke="#E9DFD3" stroke-width="3"/><circle cx="60" cy="60" r="40" fill="#D9682B" opacity=".9"/>
+<circle cx="48" cy="50" r="7" fill="#fff" opacity=".35"/><circle cx="70" cy="66" r="9" fill="#000" opacity=".08"/><circle cx="66" cy="44" r="4" fill="#fff" opacity=".5"/>
+<path d="M18 104 L36 86" stroke="#B9AFA4" stroke-width="5" stroke-linecap="round"/></svg></div>
+<p class="capa__autor">Edição de demonstração · portfólio</p></div></section><section class="page"><h2 class="titulo">Sumário</h2><ol class="sumario">
+<li><span>Como economizar na cozinha</span><i></i><b>3</b></li><li><span>Arroz de forno com legumes</span><i></i><b>4</b></li><li><span>Omelete de forno com espinafre</span><i></i><b>5</b></li><li><span>Escondidinho de abóbora com carne moída</span><i></i><b>6</b></li><li><span>Sopa de feijão com macarrão</span><i></i><b>7</b></li><li><span>Torta de liquidificador de frango</span><i></i><b>8</b></li><li><span>Panqueca de banana e aveia</span><i></i><b>9</b></li><li><span>Lentilha refogada com cenoura</span><i></i><b>10</b></li><li><span>Bolinho de arroz assado</span><i></i><b>11</b></li><li><span>Macarrão com sardinha e tomate</span><i></i><b>12</b></li><li><span>Bolo simples de cenoura</span><i></i><b>13</b></li></ol>
+<p class="nota">Legenda: <b>R$</b> = custo baixo · <b>R$R$</b> = custo médio, em relação às outras receitas do livro.</p></section><section class="page intro"><h2 class="titulo">Como economizar na cozinha</h2>
+<p class="lead">Comer bem gastando pouco é mais planejamento do que sacrifício. Estes cinco hábitos fazem o orçamento render.</p>
+<div class="tips">
+<div><b>1</b><h3>Planeje a semana</h3><p>Defina os pratos antes de ir ao mercado e compre só o que está na lista.</p></div>
+<div><b>2</b><h3>Compre da estação</h3><p>Frutas e legumes da época são mais baratos e mais saborosos.</p></div>
+<div><b>3</b><h3>Reaproveite</h3><p>Arroz, feijão e frango de ontem viram bolinho, sopa e recheio hoje.</p></div>
+<div><b>4</b><h3>Proteínas espertas</h3><p>Ovos, lentilha e sardinha alimentam muito por pouco.</p></div>
+<div><b>5</b><h3>Congele porções</h3><p>Cozinhe em maior quantidade e congele em potes: economiza gás e tempo.</p></div>
+</div>
+<div class="lista"><h3>Despensa básica deste livro</h3><p>arroz · feijão · lentilha · macarrão · farinha de trigo · aveia · ovos · leite · óleo · cebola · alho · tomate · cenoura · abóbora · banana · sardinha em lata · milho em lata · queijo ralado</p></div></section><section class="page receita" style="--c:#E8833A">
+<header><div><p class="cat">Aproveitamento</p><h2>Arroz de forno com legumes</h2>
+<p class="meta"><span>⏱ 35 min</span><span>🍽 4 porções</span><span class="custo" title="Custo relativo">R$<span class="off">R$R$</span></span></p></div><svg viewBox="0 0 120 120" class="ico" aria-hidden="true">
+<circle cx="60" cy="60" r="56" fill="#fff" stroke="#E9DFD3" stroke-width="3"/><circle cx="60" cy="60" r="40" fill="#E8833A" opacity=".9"/>
+<circle cx="48" cy="50" r="7" fill="#fff" opacity=".35"/><circle cx="70" cy="66" r="9" fill="#000" opacity=".08"/><circle cx="66" cy="44" r="4" fill="#fff" opacity=".5"/>
+<path d="M18 104 L36 86" stroke="#B9AFA4" stroke-width="5" stroke-linecap="round"/></svg></header>
+<div class="cols"><div class="ing"><h3>Ingredientes</h3><ul><li>3 xícaras de arroz cozido (pode ser de ontem)</li><li>1 cenoura ralada</li><li>1/2 xícara de milho</li><li>1/2 xícara de ervilha</li><li>1 tomate picado</li><li>1 xícara de molho de tomate</li><li>100 g de muçarela ralada</li><li>Sal e cheiro-verde a gosto</li></ul></div><div class="modo"><h3>Modo de preparo</h3><ol><li>Preaqueça o forno a 200 °C.</li><li>Misture o arroz com a cenoura, o milho, a ervilha, o tomate e o molho. Acerte o sal.</li><li>Coloque num refratário untado e cubra com a muçarela.</li><li>Asse por 20 minutos, até o queijo dourar. Finalize com cheiro-verde.</li></ol></div></div>
+<aside class="dica"><b>Dica da economia</b> Sobrou frango ou carne? Desfie e misture ao arroz: vira prato completo.</aside>
+<footer class="num">4</footer></section><section class="page receita" style="--c:#4E9F5B">
+<header><div><p class="cat">Proteína barata</p><h2>Omelete de forno com espinafre</h2>
+<p class="meta"><span>⏱ 30 min</span><span>🍽 4 porções</span><span class="custo" title="Custo relativo">R$<span class="off">R$R$</span></span></p></div><svg viewBox="0 0 120 120" class="ico" aria-hidden="true">
+<circle cx="60" cy="60" r="56" fill="#fff" stroke="#E9DFD3" stroke-width="3"/><circle cx="60" cy="60" r="40" fill="#4E9F5B" opacity=".9"/>
+<circle cx="48" cy="50" r="7" fill="#fff" opacity=".35"/><circle cx="70" cy="66" r="9" fill="#000" opacity=".08"/><circle cx="66" cy="44" r="4" fill="#fff" opacity=".5"/>
+<path d="M18 104 L36 86" stroke="#B9AFA4" stroke-width="5" stroke-linecap="round"/></svg></header>
+<div class="cols"><div class="ing"><h3>Ingredientes</h3><ul><li>6 ovos</li><li>1 maço de espinafre (só as folhas, picadas)</li><li>1 cebola picada</li><li>1/2 xícara de leite</li><li>2 colheres (sopa) de farinha de trigo</li><li>1 colher (chá) de fermento químico</li><li>Sal, pimenta e noz-moscada a gosto</li></ul></div><div class="modo"><h3>Modo de preparo</h3><ol><li>Refogue a cebola e o espinafre até murchar. Deixe amornar.</li><li>Bata os ovos com o leite, a farinha e os temperos; junte o fermento por último.</li><li>Misture o refogado e despeje em forma untada.</li><li>Asse a 180 °C por 20 a 25 minutos, até firmar.</li></ol></div></div>
+<aside class="dica"><b>Dica da economia</b> Corte em quadrados e congele: vira lanche de marmita pronto.</aside>
+<footer class="num">5</footer></section><section class="page receita" style="--c:#D9682B">
+<header><div><p class="cat">Prato principal</p><h2>Escondidinho de abóbora com carne moída</h2>
+<p class="meta"><span>⏱ 50 min</span><span>🍽 5 porções</span><span class="custo" title="Custo relativo">R$R$<span class="off">R$</span></span></p></div><svg viewBox="0 0 120 120" class="ico" aria-hidden="true">
+<circle cx="60" cy="60" r="56" fill="#fff" stroke="#E9DFD3" stroke-width="3"/><circle cx="60" cy="60" r="40" fill="#D9682B" opacity=".9"/>
+<circle cx="48" cy="50" r="7" fill="#fff" opacity=".35"/><circle cx="70" cy="66" r="9" fill="#000" opacity=".08"/><circle cx="66" cy="44" r="4" fill="#fff" opacity=".5"/>
+<path d="M18 104 L36 86" stroke="#B9AFA4" stroke-width="5" stroke-linecap="round"/></svg></header>
+<div class="cols"><div class="ing"><h3>Ingredientes</h3><ul><li>1 kg de abóbora cabotiá em cubos</li><li>2 colheres (sopa) de manteiga</li><li>400 g de carne moída</li><li>1 cebola e 2 dentes de alho picados</li><li>1 tomate picado</li><li>50 g de queijo ralado</li><li>Sal e cheiro-verde</li></ul></div><div class="modo"><h3>Modo de preparo</h3><ol><li>Cozinhe a abóbora até ficar macia, escorra e amasse com a manteiga e uma pitada de sal.</li><li>Refogue cebola e alho, junte a carne e deixe dourar. Acrescente o tomate e cozinhe por 10 minutos.</li><li>Monte: carne no fundo do refratário, purê por cima e queijo ralado.</li><li>Leve ao forno a 200 °C por 15 minutos para gratinar.</li></ol></div></div>
+<aside class="dica"><b>Dica da economia</b> Abóbora rende mais que batata e deixa o purê adocicado, as crianças costumam amar.</aside>
+<footer class="num">6</footer></section><section class="page receita" style="--c:#8C5A3C">
+<header><div><p class="cat">Aproveitamento</p><h2>Sopa de feijão com macarrão</h2>
+<p class="meta"><span>⏱ 25 min</span><span>🍽 4 porções</span><span class="custo" title="Custo relativo">R$<span class="off">R$R$</span></span></p></div><svg viewBox="0 0 120 120" class="ico" aria-hidden="true">
+<circle cx="60" cy="60" r="56" fill="#fff" stroke="#E9DFD3" stroke-width="3"/><circle cx="60" cy="60" r="40" fill="#8C5A3C" opacity=".9"/>
+<circle cx="48" cy="50" r="7" fill="#fff" opacity=".35"/><circle cx="70" cy="66" r="9" fill="#000" opacity=".08"/><circle cx="66" cy="44" r="4" fill="#fff" opacity=".5"/>
+<path d="M18 104 L36 86" stroke="#B9AFA4" stroke-width="5" stroke-linecap="round"/></svg></header>
+<div class="cols"><div class="ing"><h3>Ingredientes</h3><ul><li>3 xícaras de feijão cozido com caldo</li><li>1 cebola e 2 dentes de alho</li><li>1 cenoura em cubinhos</li><li>1 xícara de macarrão pequeno (padre-nosso ou ave-maria)</li><li>3 xícaras de água</li><li>Sal e cheiro-verde</li></ul></div><div class="modo"><h3>Modo de preparo</h3><ol><li>Bata metade do feijão no liquidificador com a água.</li><li>Refogue cebola, alho e cenoura; junte o feijão batido e o inteiro.</li><li>Quando ferver, coloque o macarrão e cozinhe por 8 a 10 minutos, mexendo de vez em quando.</li><li>Acerte o sal e sirva com cheiro-verde.</li></ol></div></div>
+<aside class="dica"><b>Dica da economia</b> Um fio de azeite e pimenta-do-reino na hora de servir fazem toda a diferença.</aside>
+<footer class="num">7</footer></section><section class="page receita" style="--c:#E0A526">
+<header><div><p class="cat">Prato principal</p><h2>Torta de liquidificador de frango</h2>
+<p class="meta"><span>⏱ 55 min</span><span>🍽 8 porções</span><span class="custo" title="Custo relativo">R$R$<span class="off">R$</span></span></p></div><svg viewBox="0 0 120 120" class="ico" aria-hidden="true">
+<circle cx="60" cy="60" r="56" fill="#fff" stroke="#E9DFD3" stroke-width="3"/><circle cx="60" cy="60" r="40" fill="#E0A526" opacity=".9"/>
+<circle cx="48" cy="50" r="7" fill="#fff" opacity=".35"/><circle cx="70" cy="66" r="9" fill="#000" opacity=".08"/><circle cx="66" cy="44" r="4" fill="#fff" opacity=".5"/>
+<path d="M18 104 L36 86" stroke="#B9AFA4" stroke-width="5" stroke-linecap="round"/></svg></header>
+<div class="cols"><div class="ing"><h3>Ingredientes</h3><ul><li>Massa: 3 ovos, 1 xícara de óleo, 2 xícaras de leite, 2 xícaras de farinha de trigo, 1 colher (sopa) de fermento, sal</li><li>Recheio: 2 xícaras de frango cozido e desfiado</li><li>1 lata de milho escorrido</li><li>1 tomate e 1 cebola picados</li><li>Orégano e cheiro-verde</li></ul></div><div class="modo"><h3>Modo de preparo</h3><ol><li>Refogue o frango com cebola e tomate; junte o milho e os temperos.</li><li>Bata no liquidificador ovos, óleo, leite, sal e farinha. Misture o fermento com uma colher.</li><li>Em forma untada, coloque metade da massa, o recheio e o resto da massa.</li><li>Asse a 180 °C por 35 a 40 minutos.</li></ol></div></div>
+<aside class="dica"><b>Dica da economia</b> Um peito de frango cozido rende o recheio e ainda deixa caldo para a sopa.</aside>
+<footer class="num">8</footer></section><section class="page receita" style="--c:#C9A227">
+<header><div><p class="cat">Café da manhã</p><h2>Panqueca de banana e aveia</h2>
+<p class="meta"><span>⏱ 15 min</span><span>🍽 2 porções</span><span class="custo" title="Custo relativo">R$<span class="off">R$R$</span></span></p></div><svg viewBox="0 0 120 120" class="ico" aria-hidden="true">
+<circle cx="60" cy="60" r="56" fill="#fff" stroke="#E9DFD3" stroke-width="3"/><circle cx="60" cy="60" r="40" fill="#C9A227" opacity=".9"/>
+<circle cx="48" cy="50" r="7" fill="#fff" opacity=".35"/><circle cx="70" cy="66" r="9" fill="#000" opacity=".08"/><circle cx="66" cy="44" r="4" fill="#fff" opacity=".5"/>
+<path d="M18 104 L36 86" stroke="#B9AFA4" stroke-width="5" stroke-linecap="round"/></svg></header>
+<div class="cols"><div class="ing"><h3>Ingredientes</h3><ul><li>2 bananas bem maduras</li><li>2 ovos</li><li>4 colheres (sopa) de aveia em flocos</li><li>1 pitada de canela</li><li>Óleo ou manteiga para untar</li></ul></div><div class="modo"><h3>Modo de preparo</h3><ol><li>Amasse as bananas com um garfo e misture os ovos, a aveia e a canela.</li><li>Aqueça uma frigideira antiaderente untada em fogo baixo.</li><li>Coloque porções de 2 colheres e doure 2 minutos de cada lado.</li></ol></div></div>
+<aside class="dica"><b>Dica da economia</b> Banana com casca pintada é a ideal: mais doce e mais barata na feira.</aside>
+<footer class="num">9</footer></section><section class="page receita" style="--c:#9C6B3F">
+<header><div><p class="cat">Proteína barata</p><h2>Lentilha refogada com cenoura</h2>
+<p class="meta"><span>⏱ 30 min</span><span>🍽 4 porções</span><span class="custo" title="Custo relativo">R$<span class="off">R$R$</span></span></p></div><svg viewBox="0 0 120 120" class="ico" aria-hidden="true">
+<circle cx="60" cy="60" r="56" fill="#fff" stroke="#E9DFD3" stroke-width="3"/><circle cx="60" cy="60" r="40" fill="#9C6B3F" opacity=".9"/>
+<circle cx="48" cy="50" r="7" fill="#fff" opacity=".35"/><circle cx="70" cy="66" r="9" fill="#000" opacity=".08"/><circle cx="66" cy="44" r="4" fill="#fff" opacity=".5"/>
+<path d="M18 104 L36 86" stroke="#B9AFA4" stroke-width="5" stroke-linecap="round"/></svg></header>
+<div class="cols"><div class="ing"><h3>Ingredientes</h3><ul><li>1 xícara de lentilha</li><li>1 cebola e 2 dentes de alho</li><li>1 cenoura em cubos</li><li>1 colher (chá) de cominho ou páprica</li><li>3 xícaras de água</li><li>Sal e cheiro-verde</li></ul></div><div class="modo"><h3>Modo de preparo</h3><ol><li>Lave a lentilha (não precisa deixar de molho).</li><li>Refogue cebola, alho e cenoura; junte a lentilha e o tempero.</li><li>Cubra com a água e cozinhe por 20 minutos, até macia mas inteira.</li><li>Acerte o sal e finalize com cheiro-verde.</li></ol></div></div>
+<aside class="dica"><b>Dica da economia</b> Com arroz, forma uma proteína completa: ótima opção para dias sem carne.</aside>
+<footer class="num">10</footer></section><section class="page receita" style="--c:#D4A05A">
+<header><div><p class="cat">Aproveitamento</p><h2>Bolinho de arroz assado</h2>
+<p class="meta"><span>⏱ 30 min</span><span>🍽 20 porções</span><span class="custo" title="Custo relativo">R$<span class="off">R$R$</span></span></p></div><svg viewBox="0 0 120 120" class="ico" aria-hidden="true">
+<circle cx="60" cy="60" r="56" fill="#fff" stroke="#E9DFD3" stroke-width="3"/><circle cx="60" cy="60" r="40" fill="#D4A05A" opacity=".9"/>
+<circle cx="48" cy="50" r="7" fill="#fff" opacity=".35"/><circle cx="70" cy="66" r="9" fill="#000" opacity=".08"/><circle cx="66" cy="44" r="4" fill="#fff" opacity=".5"/>
+<path d="M18 104 L36 86" stroke="#B9AFA4" stroke-width="5" stroke-linecap="round"/></svg></header>
+<div class="cols"><div class="ing"><h3>Ingredientes</h3><ul><li>2 xícaras de arroz cozido</li><li>1 ovo</li><li>3 colheres (sopa) de farinha de trigo</li><li>2 colheres (sopa) de queijo ralado</li><li>Cebolinha picada e sal a gosto</li></ul></div><div class="modo"><h3>Modo de preparo</h3><ol><li>Amasse levemente o arroz e misture todos os ingredientes até dar liga.</li><li>Faça bolinhas com uma colher e coloque em assadeira untada.</li><li>Asse a 200 °C por 20 minutos, virando na metade do tempo.</li></ol></div></div>
+<aside class="dica"><b>Dica da economia</b> Assado gasta bem menos óleo que frito e fica crocante do mesmo jeito.</aside>
+<footer class="num">11</footer></section><section class="page receita" style="--c:#C0392B">
+<header><div><p class="cat">Prato principal</p><h2>Macarrão com sardinha e tomate</h2>
+<p class="meta"><span>⏱ 20 min</span><span>🍽 4 porções</span><span class="custo" title="Custo relativo">R$<span class="off">R$R$</span></span></p></div><svg viewBox="0 0 120 120" class="ico" aria-hidden="true">
+<circle cx="60" cy="60" r="56" fill="#fff" stroke="#E9DFD3" stroke-width="3"/><circle cx="60" cy="60" r="40" fill="#C0392B" opacity=".9"/>
+<circle cx="48" cy="50" r="7" fill="#fff" opacity=".35"/><circle cx="70" cy="66" r="9" fill="#000" opacity=".08"/><circle cx="66" cy="44" r="4" fill="#fff" opacity=".5"/>
+<path d="M18 104 L36 86" stroke="#B9AFA4" stroke-width="5" stroke-linecap="round"/></svg></header>
+<div class="cols"><div class="ing"><h3>Ingredientes</h3><ul><li>500 g de macarrão</li><li>1 lata de sardinha em óleo</li><li>3 tomates picados</li><li>1 cebola e 3 dentes de alho</li><li>Azeitonas (opcional)</li><li>Sal e salsinha</li></ul></div><div class="modo"><h3>Modo de preparo</h3><ol><li>Cozinhe o macarrão em água fervente com sal.</li><li>Em outra panela, refogue cebola e alho no óleo da própria sardinha.</li><li>Junte os tomates e cozinhe 5 minutos; acrescente a sardinha em pedaços.</li><li>Misture o macarrão escorrido e finalize com salsinha.</li></ol></div></div>
+<aside class="dica"><b>Dica da economia</b> A sardinha em lata é uma das proteínas mais baratas e ainda é rica em ômega-3.</aside>
+<footer class="num">12</footer></section><section class="page receita" style="--c:#E67E22">
+<header><div><p class="cat">Sobremesa</p><h2>Bolo simples de cenoura</h2>
+<p class="meta"><span>⏱ 50 min</span><span>🍽 12 porções</span><span class="custo" title="Custo relativo">R$<span class="off">R$R$</span></span></p></div><svg viewBox="0 0 120 120" class="ico" aria-hidden="true">
+<circle cx="60" cy="60" r="56" fill="#fff" stroke="#E9DFD3" stroke-width="3"/><circle cx="60" cy="60" r="40" fill="#E67E22" opacity=".9"/>
+<circle cx="48" cy="50" r="7" fill="#fff" opacity=".35"/><circle cx="70" cy="66" r="9" fill="#000" opacity=".08"/><circle cx="66" cy="44" r="4" fill="#fff" opacity=".5"/>
+<path d="M18 104 L36 86" stroke="#B9AFA4" stroke-width="5" stroke-linecap="round"/></svg></header>
+<div class="cols"><div class="ing"><h3>Ingredientes</h3><ul><li>3 cenouras médias</li><li>3 ovos</li><li>1/2 xícara de óleo</li><li>2 xícaras de açúcar</li><li>2 xícaras de farinha de trigo</li><li>1 colher (sopa) de fermento</li><li>Cobertura: 4 colheres (sopa) de chocolate em pó, 2 de açúcar, 2 de leite e 1 de manteiga</li></ul></div><div class="modo"><h3>Modo de preparo</h3><ol><li>Bata cenouras, ovos e óleo no liquidificador.</li><li>Numa tigela, misture com açúcar e farinha; junte o fermento por último.</li><li>Asse em forma untada a 180 °C por 35 a 40 minutos.</li><li>Ferva os ingredientes da cobertura até engrossar e espalhe sobre o bolo ainda quente.</li></ol></div></div>
+<aside class="dica"><b>Dica da economia</b> Faça o teste do palito: espetou e saiu limpo, está pronto.</aside>
+<footer class="num">13</footer></section></body></html>

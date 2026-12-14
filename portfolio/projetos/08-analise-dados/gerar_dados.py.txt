@@ -1,0 +1,78 @@
+"""Gera um dataset SINTÉTICO de pedidos de um e-commerce de cafés especiais (jan/2025–jun/2026).
+
+Os dados são inventados, mas têm padrões realistas embutidos para a análise descobrir:
+sazonalidade (Black Friday e Natal), canais com margens diferentes, recompra que cai com o tempo,
+kits de presente concentrados em dezembro. Também insere "sujeira" típica de base real
+(duplicatas, UF mal digitada, canal vazio, valores negativos) para a etapa de limpeza.
+"""
+import numpy as np
+import pandas as pd
+
+rng = np.random.default_rng(42)
+INICIO, FIM = pd.Timestamp("2025-01-01"), pd.Timestamp("2026-06-30")
+dias = pd.date_range(INICIO, FIM, freq="D")
+
+CANAIS = {  # peso de aquisição, chance de recompra mensal, desconto médio, taxa extra (marketplace)
+    "Orgânico":      (0.22, 0.10, 0.02, 0.00),
+    "Instagram Ads": (0.30, 0.05, 0.10, 0.00),
+    "Google Ads":    (0.18, 0.07, 0.05, 0.00),
+    "E-mail":        (0.05, 0.16, 0.08, 0.00),
+    "Marketplace":   (0.25, 0.03, 0.03, 0.16),
+}
+CATEG = {  # preço médio, margem bruta antes de desconto/taxa
+    "Cafés em grão": (78, 0.48), "Cápsulas": (55, 0.36), "Acessórios": (140, 0.42), "Kits presente": (210, 0.52),
+}
+UFS = ["SP"] * 38 + ["RJ"] * 12 + ["MG"] * 11 + ["PR"] * 7 + ["RS"] * 7 + ["SC"] * 6 + ["BA"] * 5 + ["DF"] * 5 + ["GO"] * 4 + ["PE"] * 5
+
+
+def fator_dia(d):
+    f = 1 + 0.25 * (d.year == 2026)                        # crescimento ano a ano
+    f *= 1 + 0.12 * np.sin((d.dayofyear / 365) * 2 * np.pi - 1.2)
+    if d.month == 11 and 24 <= d.day <= 30: f *= 3.2         # Black Friday
+    if d.month == 12 and d.day <= 22: f *= 1.9               # Natal
+    if d.month == 5 and d.day <= 10: f *= 1.5                # Dia das Mães
+    return f
+
+
+linhas, clientes, cid = [], [], 0
+for d in dias:
+    novos = rng.poisson(17 * fator_dia(d))
+    for _ in range(novos):
+        cid += 1
+        canal = rng.choice(list(CANAIS), p=[v[0] for v in CANAIS.values()])
+        clientes.append((cid, d, canal, rng.choice(UFS)))
+
+for cliente, primeira, canal, uf in clientes:
+    datas = [primeira]
+    p_rec = CANAIS[canal][1]
+    t = primeira
+    while True:  # recompra: chance cai 15% a cada nova compra
+        t = t + pd.Timedelta(days=int(rng.integers(20, 70)))
+        if t > FIM or rng.random() > p_rec * 3.2 * (0.85 ** (len(datas) - 1)):
+            break
+        datas.append(t)
+    for dt in datas:
+        pesos = np.array([0.45, 0.25, 0.18, 0.12])
+        if dt.month == 12 or (dt.month == 11 and dt.day >= 24):
+            pesos = np.array([0.30, 0.15, 0.20, 0.35])
+        cat = rng.choice(list(CATEG), p=pesos / pesos.sum())
+        preco, margem = CATEG[cat]
+        bruto = round(float(rng.gamma(6, preco / 6)) * int(rng.choice([1, 1, 1, 2, 3])), 2)
+        desc = round(bruto * max(0, rng.normal(CANAIS[canal][2], 0.03)) * (1.8 if dt.month == 11 and dt.day >= 24 else 1), 2)
+        custo = round(bruto * (1 - margem) + bruto * CANAIS[canal][3], 2)
+        frete = 0.0 if bruto >= 199 else round(float(rng.uniform(14, 32)), 2)
+        linhas.append([dt.date(), cliente, canal, uf, cat, bruto, desc, frete, custo])
+
+df = pd.DataFrame(linhas, columns=["data", "cliente_id", "canal", "uf", "categoria", "valor_bruto", "desconto", "frete", "custo_produto"])
+df = df.sort_values("data").reset_index(drop=True)
+df.insert(0, "pedido_id", [f"PD{100000 + i}" for i in range(len(df))])
+
+# ---- sujeira de base real ----
+n = len(df)
+idx = rng.choice(n, int(n * 0.015), replace=False); df = pd.concat([df, df.loc[idx]])          # duplicatas
+idx = rng.choice(len(df), 300, replace=False); df.iloc[idx, df.columns.get_loc("uf")] = df.iloc[idx]["uf"].str.lower() + " "
+idx = rng.choice(len(df), 180, replace=False); df.iloc[idx, df.columns.get_loc("canal")] = None
+idx = rng.choice(len(df), 25, replace=False); df.iloc[idx, df.columns.get_loc("valor_bruto")] *= -1  # estornos lançados errado
+df = df.sample(frac=1, random_state=1)
+df.to_csv("pedidos_brutos.csv", index=False)
+print(f"{len(df)} linhas geradas")

@@ -1,0 +1,253 @@
+"""Gera 'Diagnostico_AECR.xlsx' — diagnóstico de marketing pelo método AECR
+(Atração, Engajamento, Conversão, Relacionamento). Tudo calculado por fórmulas nativas
+(sem macro), compatível com Excel Windows/Mac, Google Planilhas e LibreOffice."""
+from openpyxl import Workbook
+from openpyxl.chart import BarChart, RadarChart, Reference
+from openpyxl.comments import Comment
+from openpyxl.formatting.rule import CellIsRule, DataBarRule, FormulaRule
+from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
+from openpyxl.worksheet.datavalidation import DataValidation
+
+F = "Arial"
+NAVY, TEAL, LIGHT, INPUT = "17324D", "1F8A8A", "EEF3F7", "FFF2B3"
+thin = Side(style="thin", color="C9D3DC")
+BOX = Border(left=thin, right=thin, top=thin, bottom=thin)
+
+
+def font(**kw):
+    return Font(name=F, **kw)
+
+
+PILARES = {
+    "Atração": [
+        "A empresa tem perfis ativos e atualizados nas redes sociais onde o cliente está",
+        "Publica conteúdo com frequência definida (calendário editorial)",
+        "Aparece no Google para buscas relacionadas ao negócio (SEO ou Google Meu Negócio)",
+        "Investe em anúncios pagos com público e objetivo definidos",
+        "Mede de onde vêm os visitantes e contatos (origem do tráfego)",
+    ],
+    "Engajamento": [
+        "Responde comentários e mensagens em até 24 horas",
+        "O conteúdo gera interações (comentários, compartilhamentos, salvamentos)",
+        "Tem materiais que educam o cliente (guias, vídeos, posts explicativos)",
+        "Captura contatos (e-mail/WhatsApp) com uma oferta de valor",
+        "Usa provas sociais: depoimentos, avaliações, cases",
+    ],
+    "Conversão": [
+        "Tem página ou canal de vendas claro, com chamada para ação",
+        "O processo de compra/orçamento é simples e rápido",
+        "Faz follow-up com quem pediu orçamento e não comprou",
+        "Conhece a taxa de conversão (contatos que viram clientes)",
+        "Tem roteiro ou script de atendimento comercial",
+    ],
+    "Relacionamento": [
+        "Mantém cadastro organizado de clientes (CRM ou planilha)",
+        "Faz contato pós-venda para medir satisfação",
+        "Tem ações para recompra (cupons, lembretes, programa de fidelidade)",
+        "Pede indicações de forma estruturada",
+        "Acompanha indicadores de retenção (recompra, NPS, churn)",
+    ],
+}
+EXEMPLO = [3, 2, 1, 2, 1,  3, 2, 2, 1, 3,  2, 3, 1, 0, 1,  1, 1, 0, 2, 0]  # empresa fictícia
+NIVEIS = ["Crítico", "Em desenvolvimento", "Maduro"]
+RECOMENDACOES = {
+    "Atração": ["Defina 1–2 canais prioritários, crie o perfil no Google Meu Negócio e um calendário de 3 posts/semana.",
+                "Padronize a frequência, teste 2 anúncios com R$ 10/dia e marque UTMs para medir a origem.",
+                "Escale o que funciona: amplie verba nos canais com menor custo por lead e invista em SEO de conteúdo."],
+    "Engajamento": ["Responda tudo em até 24 h e publique conteúdos que respondam às 5 dúvidas mais comuns.",
+                    "Crie uma isca digital (guia, checklist) para capturar contatos e colete 10 depoimentos.",
+                    "Monte uma comunidade (grupo/lista VIP) e transforme clientes em criadores de conteúdo."],
+    "Conversão": ["Crie uma página ou link único de vendas com CTA claro e reduza os passos da compra.",
+                  "Implante follow-up em 24 h e 72 h para orçamentos e meça a taxa de conversão semanal.",
+                  "Teste ofertas (A/B), scripts de objeções e automação de propostas."],
+    "Relacionamento": ["Organize a base de clientes numa planilha/CRM com data da última compra.",
+                       "Faça pesquisa pós-venda (NPS) e campanha de recompra para quem não compra há 90 dias.",
+                       "Crie programa de indicação com recompensa e régua de relacionamento automatizada."],
+}
+
+wb = Workbook()
+
+# ---------------- Instruções ----------------
+ins = wb.active
+ins.title = "Instruções"
+ins.sheet_view.showGridLines = False
+ins.column_dimensions["A"].width = 3
+ins.column_dimensions["B"].width = 100
+linhas = [
+    ("Diagnóstico de Marketing — Método AECR", font(bold=True, size=18, color=NAVY)),
+    ("Atração · Engajamento · Conversão · Relacionamento", font(size=11, color=TEAL)),
+    ("", None),
+    ("Como usar", font(bold=True, size=12, color=NAVY)),
+    ("1. Na aba Diagnóstico, preencha o nome da empresa e a data (células amarelas no topo).", font(size=11)),
+    ("2. Para cada afirmação, escolha uma nota de 0 a 4 na coluna amarela 'Nota' (lista suspensa).", font(size=11)),
+    ("     0 = não faz · 1 = faz raramente · 2 = faz às vezes · 3 = faz quase sempre · 4 = faz sempre e mede", font(size=10, color="555555")),
+    ("3. A aba Resultado calcula tudo sozinha: nota de cada pilar, nível de maturidade, gráficos e plano de ação.", font(size=11)),
+    ("4. Para gerar o PDF: aba Resultado → Arquivo → Exportar/Salvar como PDF. A página já está configurada (A4, 1 página).", font(size=11)),
+    ("", None),
+    ("Legenda de cores", font(bold=True, size=12, color=NAVY)),
+    ("Células amarelas = você preenche. Demais células = fórmulas (protegidas por padrão; senha em branco).", font(size=11)),
+    ("", None),
+    ("Os dados de exemplo são de uma empresa fictícia. Substitua pelas respostas reais.", font(size=10, italic=True, color="777777")),
+]
+for i, (txt, f) in enumerate(linhas, start=2):
+    c = ins.cell(row=i, column=2, value=txt)
+    if f:
+        c.font = f
+ins["B13"].fill = PatternFill("solid", fgColor=INPUT)
+
+# ---------------- Base (recomendações) ----------------
+base = wb.create_sheet("Base")
+base.append(["Pilar"] + NIVEIS)
+for p, recs in RECOMENDACOES.items():
+    base.append([p] + recs)
+base.append([])
+base.append(["Faixas de classificação", "Limite inferior"])
+base.append(["Crítico", 0])
+base.append(["Em desenvolvimento", 0.4])
+base.append(["Maduro", 0.7])
+for c in base[1] + base[7]:
+    c.font, c.fill = font(bold=True, color="FFFFFF"), PatternFill("solid", fgColor=NAVY)
+for row in base.iter_rows():
+    for c in row:
+        if c.font.name != F:
+            c.font = font()
+        c.alignment = Alignment(wrap_text=True, vertical="top")
+for col, w in zip("ABCD", (22, 45, 45, 45)):
+    base.column_dimensions[col].width = w
+for r in (9, 10):
+    base.cell(row=r, column=2).number_format = "0%"
+    base.cell(row=r, column=2).font = font(color="0000FF")
+base["B9"].comment = Comment("Premissa do método: abaixo de 40% = crítico; 40% a 69% = em desenvolvimento; 70%+ = maduro. Ajuste aqui se quiser.", "Autor")
+
+# ---------------- Diagnóstico ----------------
+d = wb.create_sheet("Diagnóstico", 1)
+d.sheet_view.showGridLines = False
+d.column_dimensions["A"].width = 16
+d.column_dimensions["B"].width = 6
+d.column_dimensions["C"].width = 78
+d.column_dimensions["D"].width = 10
+d["A1"] = "Diagnóstico AECR"; d["A1"].font = font(bold=True, size=16, color=NAVY)
+d["A3"], d["A4"] = "Empresa:", "Data:"
+d["C3"], d["C4"] = "Doces da Vila (exemplo)", "02/12/2026"
+for c in ("A3", "A4"):
+    d[c].font = font(bold=True)
+for c in ("C3", "C4"):
+    d[c].fill, d[c].font, d[c].border = PatternFill("solid", fgColor=INPUT), font(color="0000FF"), BOX
+hdr = ["Pilar", "Nº", "Afirmação", "Nota (0–4)"]
+for j, h in enumerate(hdr, 1):
+    c = d.cell(row=6, column=j, value=h)
+    c.font, c.fill, c.alignment = font(bold=True, color="FFFFFF"), PatternFill("solid", fgColor=NAVY), Alignment(horizontal="center")
+dv = DataValidation(type="whole", operator="between", formula1="0", formula2="4", allow_blank=True,
+                    showErrorMessage=True, errorTitle="Nota inválida", error="Digite um número inteiro de 0 a 4.")
+dv_list = DataValidation(type="list", formula1='"0,1,2,3,4"', allow_blank=True)
+d.add_data_validation(dv_list)
+r, k = 7, 0
+faixas = {}
+for p, perguntas in PILARES.items():
+    ini = r
+    for n, q in enumerate(perguntas, 1):
+        d.cell(row=r, column=1, value=p if n == 1 else None)
+        d.cell(row=r, column=2, value=n)
+        d.cell(row=r, column=3, value=q).alignment = Alignment(wrap_text=True, vertical="center")
+        nota = d.cell(row=r, column=4, value=EXEMPLO[k])
+        nota.fill, nota.font, nota.alignment = PatternFill("solid", fgColor=INPUT), font(color="0000FF", bold=True), Alignment(horizontal="center")
+        dv_list.add(nota)
+        for j in range(1, 5):
+            d.cell(row=r, column=j).border = BOX
+            if j != 4:
+                d.cell(row=r, column=j).font = font(bold=(j == 1), color=NAVY if j == 1 else "000000")
+        d.row_dimensions[r].height = 30
+        r += 1; k += 1
+    d.merge_cells(start_row=ini, start_column=1, end_row=r - 1, end_column=1)
+    d.cell(row=ini, column=1).alignment = Alignment(vertical="center", horizontal="center", wrap_text=True)
+    faixas[p] = (ini, r - 1)
+d.freeze_panes = "A7"
+d.conditional_formatting.add("D7:D26", DataBarRule(start_type="num", start_value=0, end_type="num", end_value=4, color="1F8A8A"))
+d.conditional_formatting.add("D7:D26", FormulaRule(formula=["ISBLANK(D7)"], fill=PatternFill("solid", fgColor="FFC7CE")))
+d["A28"] = "Respondidas:"; d["A28"].font = font(bold=True)
+d["C28"] = '=COUNT(D7:D26)&" de 20 afirmações"'; d["C28"].font = font()
+
+# ---------------- Resultado ----------------
+res = wb.create_sheet("Resultado", 2)
+res.sheet_view.showGridLines = False
+for col, w in zip("ABCDEF", (20, 12, 12, 20, 70, 3)):
+    res.column_dimensions[col].width = w
+res["A1"] = "Resultado do Diagnóstico AECR"; res["A1"].font = font(bold=True, size=16, color=NAVY)
+res["A2"] = "=\"Empresa: \"&'Diagnóstico'!C3&\"   ·   Data: \"&'Diagnóstico'!C4"; res["A2"].font = font(color="555555")
+heads = ["Pilar", "Pontos", "% do máximo", "Nível", "Próximo passo recomendado"]
+for j, h in enumerate(heads, 1):
+    c = res.cell(row=4, column=j, value=h)
+    c.font, c.fill, c.alignment = font(bold=True, color="FFFFFF"), PatternFill("solid", fgColor=NAVY), Alignment(horizontal="center", vertical="center")
+for i, (p, (a, b)) in enumerate(faixas.items()):
+    row = 5 + i
+    res.cell(row=row, column=1, value=p).font = font(bold=True)
+    res.cell(row=row, column=2, value=f"=SUM('Diagnóstico'!D{a}:D{b})").font = font(color="008000")
+    res.cell(row=row, column=3, value=f"=B{row}/20").number_format = "0%"
+    res.cell(row=row, column=4, value=f'=IF(C{row}>=Base!$B$10,"Maduro",IF(C{row}>=Base!$B$9,"Em desenvolvimento","Crítico"))')
+    res.cell(row=row, column=5, value=f"=INDEX(Base!$B$2:$D$5,MATCH(A{row},Base!$A$2:$A$5,0),MATCH(D{row},Base!$B$1:$D$1,0))")
+    res.cell(row=row, column=2).font = font(color="008000", bold=True)  # link para outra aba = verde
+    for j in range(1, 6):
+        c = res.cell(row=row, column=j)
+        c.border = BOX
+        c.alignment = Alignment(wrap_text=True, vertical="center", horizontal="left" if j in (1, 5) else "center")
+        if c.font.name != F:
+            c.font = font()
+    res.row_dimensions[row].height = 48
+res["A9"] = "Total"; res["B9"] = "=SUM(B5:B8)"; res["C9"] = "=B9/80"; res["C9"].number_format = "0%"
+res["D9"] = '=IF(C9>=Base!$B$10,"Maduro",IF(C9>=Base!$B$9,"Em desenvolvimento","Crítico"))'
+for c in ("A9", "B9", "C9", "D9"):
+    res[c].font, res[c].fill, res[c].border = font(bold=True), PatternFill("solid", fgColor=LIGHT), BOX
+    res[c].alignment = Alignment(horizontal="center")
+res["A11"] = "Pilar prioritário:"; res["A11"].font = font(bold=True, color=NAVY)
+res["B11"] = "=INDEX(A5:A8,MATCH(MIN(C5:C8),C5:C8,0))"; res["B11"].font = font(bold=True, size=13, color="C0392B")
+res["A12"] = "Ponto mais forte:"; res["A12"].font = font(bold=True, color=NAVY)
+res["B12"] = "=INDEX(A5:A8,MATCH(MAX(C5:C8),C5:C8,0))"; res["B12"].font = font(bold=True, size=13, color=TEAL)
+res["A13"] = "Respostas:"; res["A13"].font = font(bold=True, color=NAVY)
+res["B13"] = "=IF(COUNT('Diagnóstico'!D7:D26)<20,\"Atenção: diagnóstico incompleto (\"&COUNT('Diagnóstico'!D7:D26)&\"/20)\",\"Completo\")"
+res["B13"].font = font()
+for lvl, color in (("Crítico", "FADBD8"), ("Em desenvolvimento", "FCF3CF"), ("Maduro", "D5F5E3")):
+    res.conditional_formatting.add("D5:D9", CellIsRule(operator="equal", formula=[f'"{lvl}"'], fill=PatternFill("solid", fgColor=color)))
+res.conditional_formatting.add("C5:C8", DataBarRule(start_type="num", start_value=0, end_type="num", end_value=1, color="1F8A8A"))
+
+radar = RadarChart()
+radar.type = "filled"
+radar.title = "Maturidade por pilar"
+radar.style = 26
+radar.add_data(Reference(res, min_col=3, min_row=4, max_row=8), titles_from_data=True)
+radar.set_categories(Reference(res, min_col=1, min_row=5, max_row=8))
+radar.y_axis.delete = False
+radar.y_axis.scaling.min, radar.y_axis.scaling.max = 0, 1
+radar.legend = None
+radar.roundedCorners = False
+radar.title.overlay = False
+radar.height, radar.width = 8.5, 11
+res.add_chart(radar, "A16")
+
+bar = BarChart()
+bar.type = "bar"
+bar.title = "Pontos por pilar (máx. 20)"
+bar.add_data(Reference(res, min_col=2, min_row=4, max_row=8), titles_from_data=True)
+bar.set_categories(Reference(res, min_col=1, min_row=5, max_row=8))
+bar.y_axis.scaling.min, bar.y_axis.scaling.max = 0, 20
+bar.x_axis.delete = False; bar.y_axis.delete = False
+bar.legend = None
+bar.roundedCorners = False
+bar.title.overlay = False
+bar.height, bar.width = 8.5, 13
+bar.series[0].graphicalProperties.solidFill = TEAL
+res.add_chart(bar, "D16")
+
+# Impressão / PDF em uma página A4
+for ws in (res, d, ins):
+    ws.page_setup.paperSize = ws.PAPERSIZE_A4
+    ws.page_setup.fitToWidth, ws.page_setup.fitToHeight = 1, 1
+    ws.sheet_properties.pageSetUpPr.fitToPage = True
+    ws.print_options.horizontalCentered = True
+res.page_setup.orientation = "landscape"
+res.print_area = "A1:E33"
+d.print_area = "A1:D28"
+res.protection.sheet = True  # protege fórmulas (sem senha); entradas ficam na aba Diagnóstico
+
+wb.move_sheet("Base", offset=1)
+wb.save("Diagnostico_AECR.xlsx")
+print("ok")

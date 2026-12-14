@@ -1,0 +1,209 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>README.md</title>
+<style>body{margin:0;font:16px/1.6 system-ui,-apple-system,Segoe UI,Inter,sans-serif;background:#f7f5f9;color:#1d1622}
+header{background:#1a0f1f;color:#fff;padding:14px max(4vw,16px);display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+header b{margin-right:auto;font-size:15px}header a{color:#ff8fa3;font-weight:600;text-decoration:none;font-size:15px}
+main{max-width:1000px;margin:0 auto;padding:28px max(4vw,16px) 60px}h1{font-size:26px;margin:0 0 4px}.sub{color:#6b5e74;margin:0 0 20px;font-size:14px}
+.box{background:#fff;border:1px solid #e4dcea;border-radius:12px;overflow:auto}pre{margin:0;padding:18px;font:13.5px/1.55 ui-monospace,Menlo,Consolas,monospace}
+.md{padding:8px 26px}.md pre{background:#f4f0f7;border-radius:8px}.md code{background:#f4f0f7;padding:1px 5px;border-radius:4px}.md table{border-collapse:collapse}.md td,.md th{border:1px solid #e4dcea;padding:6px 10px}
+table.csv{border-collapse:collapse;font-size:13.5px;width:100%}table.csv td,table.csv th{border-bottom:1px solid #eee;padding:6px 10px;text-align:left;white-space:nowrap}table.csv th{background:#f4f0f7}
+img,video{max-width:100%;display:block;margin:0 auto;border-radius:10px}pre { line-height: 125%; }
+td.linenos .normal { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.hl .hll { background-color: #ffffcc }
+.hl { background: #f0f0f0; }
+.hl .c { color: #60A0B0; font-style: italic } /* Comment */
+.hl .err { border: 1px solid #F00 } /* Error */
+.hl .k { color: #007020; font-weight: bold } /* Keyword */
+.hl .o { color: #666 } /* Operator */
+.hl .ch { color: #60A0B0; font-style: italic } /* Comment.Hashbang */
+.hl .cm { color: #60A0B0; font-style: italic } /* Comment.Multiline */
+.hl .cp { color: #007020 } /* Comment.Preproc */
+.hl .cpf { color: #60A0B0; font-style: italic } /* Comment.PreprocFile */
+.hl .c1 { color: #60A0B0; font-style: italic } /* Comment.Single */
+.hl .cs { color: #60A0B0; background-color: #FFF0F0 } /* Comment.Special */
+.hl .gd { color: #A00000 } /* Generic.Deleted */
+.hl .ge { font-style: italic } /* Generic.Emph */
+.hl .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.hl .gr { color: #F00 } /* Generic.Error */
+.hl .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.hl .gi { color: #00A000 } /* Generic.Inserted */
+.hl .go { color: #888 } /* Generic.Output */
+.hl .gp { color: #C65D09; font-weight: bold } /* Generic.Prompt */
+.hl .gs { font-weight: bold } /* Generic.Strong */
+.hl .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.hl .gt { color: #04D } /* Generic.Traceback */
+.hl .kc { color: #007020; font-weight: bold } /* Keyword.Constant */
+.hl .kd { color: #007020; font-weight: bold } /* Keyword.Declaration */
+.hl .kn { color: #007020; font-weight: bold } /* Keyword.Namespace */
+.hl .kp { color: #007020 } /* Keyword.Pseudo */
+.hl .kr { color: #007020; font-weight: bold } /* Keyword.Reserved */
+.hl .kt { color: #902000 } /* Keyword.Type */
+.hl .m { color: #40A070 } /* Literal.Number */
+.hl .s { color: #4070A0 } /* Literal.String */
+.hl .na { color: #4070A0 } /* Name.Attribute */
+.hl .nb { color: #007020 } /* Name.Builtin */
+.hl .nc { color: #0E84B5; font-weight: bold } /* Name.Class */
+.hl .no { color: #60ADD5 } /* Name.Constant */
+.hl .nd { color: #555; font-weight: bold } /* Name.Decorator */
+.hl .ni { color: #D55537; font-weight: bold } /* Name.Entity */
+.hl .ne { color: #007020 } /* Name.Exception */
+.hl .nf { color: #06287E } /* Name.Function */
+.hl .nl { color: #002070; font-weight: bold } /* Name.Label */
+.hl .nn { color: #0E84B5; font-weight: bold } /* Name.Namespace */
+.hl .nt { color: #062873; font-weight: bold } /* Name.Tag */
+.hl .nv { color: #BB60D5 } /* Name.Variable */
+.hl .ow { color: #007020; font-weight: bold } /* Operator.Word */
+.hl .w { color: #BBB } /* Text.Whitespace */
+.hl .mb { color: #40A070 } /* Literal.Number.Bin */
+.hl .mf { color: #40A070 } /* Literal.Number.Float */
+.hl .mh { color: #40A070 } /* Literal.Number.Hex */
+.hl .mi { color: #40A070 } /* Literal.Number.Integer */
+.hl .mo { color: #40A070 } /* Literal.Number.Oct */
+.hl .sa { color: #4070A0 } /* Literal.String.Affix */
+.hl .sb { color: #4070A0 } /* Literal.String.Backtick */
+.hl .sc { color: #4070A0 } /* Literal.String.Char */
+.hl .dl { color: #4070A0 } /* Literal.String.Delimiter */
+.hl .sd { color: #4070A0; font-style: italic } /* Literal.String.Doc */
+.hl .s2 { color: #4070A0 } /* Literal.String.Double */
+.hl .se { color: #4070A0; font-weight: bold } /* Literal.String.Escape */
+.hl .sh { color: #4070A0 } /* Literal.String.Heredoc */
+.hl .si { color: #70A0D0; font-style: italic } /* Literal.String.Interpol */
+.hl .sx { color: #C65D09 } /* Literal.String.Other */
+.hl .sr { color: #235388 } /* Literal.String.Regex */
+.hl .s1 { color: #4070A0 } /* Literal.String.Single */
+.hl .ss { color: #517918 } /* Literal.String.Symbol */
+.hl .bp { color: #007020 } /* Name.Builtin.Pseudo */
+.hl .fm { color: #06287E } /* Name.Function.Magic */
+.hl .vc { color: #BB60D5 } /* Name.Variable.Class */
+.hl .vg { color: #BB60D5 } /* Name.Variable.Global */
+.hl .vi { color: #BB60D5 } /* Name.Variable.Instance */
+.hl .vm { color: #BB60D5 } /* Name.Variable.Magic */
+.hl .il { color: #40A070 } /* Literal.Number.Integer.Long */</style></head><body>
+<header><b>Projeto 06 · Automação em Python</b><a href="doc.html">Documentação técnica</a><a href="../../index.html#projetos">Voltar ao portfólio</a></header>
+<main><h1>README.md</h1><p class="sub">Projeto 06 · Automação em Python</p><div class="box md"><h1>06 · Automação em Python: monitor de preços com web scraping, Excel e alertas</h1>
+<blockquote>
+<p><strong>Categoria:</strong> Programação / Automação / Web scraping · <strong>Tipo:</strong> projeto conceitual baseado em vaga real</p>
+</blockquote>
+<h2>1. Briefing</h2>
+<p>Vaga da Workana (dez/2025): <em>"Desenvolvimento de script Python para web scraping e automação de dados com alertas"</em>. O script precisa coletar dados, comparar, <strong>salvar em planilha Excel</strong> e ter um <strong>sistema de alerta e entrega de relatórios</strong>. Outras vagas parecidas pedem Playwright/Selenium, integração com planilhas, histórico e logs.</p>
+<p><strong>Cenário simulado:</strong> uma distribuidora de ferramentas quer acompanhar os preços de 2 concorrentes e ser avisada quando um preço cair 10% ou mais, ou quando um produto esgotar.</p>
+<h2>2. Arquitetura</h2>
+<pre><code>           ┌──────────────┐   ┌──────────────────┐   ┌───────────────────┐
+config ──▶ │  coleta.py   │──▶│ armazenamento.py │──▶│  relatorios.py    │
+(.toml)    │ requests+BS4 │   │ SQLite: histórico│   │ Excel (4 abas)    │
+           │ robots, retry│   │ diff entre runs  │   │ e-mail / Telegram │
+           └──────────────┘   └──────────────────┘   └───────────────────┘
+</code></pre>
+<pre><code>06-automacao-python/
+├── monitor/
+│   ├── coleta.py          # scraping educado e configurável
+│   ├── armazenamento.py   # SQLite + detecção de quedas, altas, ruptura e reposição
+│   ├── relatorios.py      # planilha formatada + envio de alertas (modo seco sem credenciais)
+│   └── __main__.py        # orquestração:  python -m monitor
+├── mock_site/gerar_lojas.py   # 2 lojas falsas com HTML diferente, para testar sem tocar em site real
+├── tests/test_monitor.py      # 10 testes, incluindo fim a fim
+├── config.toml                # lojas, seletores CSS, limites de alerta
+├── exemplo_execucao.txt       # log real de 2 execuções
+└── exemplo_relatorio_precos.xlsx
+</code></pre>
+<h2>3. Tecnologias e por quê</h2>
+<table>
+<thead>
+<tr>
+<th>Escolha</th>
+<th>Motivo</th>
+<th>Quando eu trocaria</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>requests + BeautifulSoup (lxml)</strong></td>
+<td>Páginas renderizadas no servidor não precisam de navegador: 10 a 50x mais rápido e leve</td>
+<td><strong>Playwright</strong> se o site montar os preços via JavaScript ou exigir login</td>
+</tr>
+<tr>
+<td><strong>Seletores no <code>config.toml</code></strong></td>
+<td>Adicionar uma loja ou corrigir um seletor não exige mexer no código</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>SQLite</strong></td>
+<td>Histórico completo, consulta SQL, zero instalação, um arquivo</td>
+<td>PostgreSQL se várias máquinas escreverem ao mesmo tempo</td>
+</tr>
+<tr>
+<td><strong>pandas + openpyxl</strong></td>
+<td>Pivot do comparativo entre lojas + formatação de moeda, filtros, painel congelado e cores condicionais</td>
+<td>Google Sheets API se o cliente preferir nuvem</td>
+</tr>
+<tr>
+<td><strong>SMTP / Telegram via variáveis de ambiente</strong></td>
+<td>Nenhuma senha no código. Sem credenciais, roda em <strong>modo seco</strong> (só registra), seguro para testar</td>
+<td>WhatsApp via Z-API / Evolution</td>
+</tr>
+<tr>
+<td><strong>tomllib (stdlib)</strong></td>
+<td>Config legível para leigos, sem dependência extra</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>pytest</strong></td>
+<td>Teste fim a fim sobe um servidor local e simula 2 dias</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h2>4. Boas práticas de scraping implementadas</h2>
+<ul>
+<li><strong>Respeita o <code>robots.txt</code></strong> antes de cada domínio.</li>
+<li><strong>Rate limit</strong> configurável (padrão 1 requisição/s) e <strong>User-Agent identificado</strong> com contato.</li>
+<li><strong>Retry com backoff exponencial</strong> (2 s, 4 s…) para erros 429/5xx e falhas de rede.</li>
+<li><strong>Paginação</strong> seguindo o link "Próxima", com proteção contra loop.</li>
+<li><strong>Isolamento de falhas:</strong> se uma loja cair, as outras continuam e o código de saída avisa o agendador.</li>
+<li><strong>Parser de preço brasileiro robusto:</strong> <code>R$ 1.499,90</code>, <code>por R$ 289&lt;sup&gt;,90&lt;/sup&gt;</code>, espaço não separável. Coberto por 6 testes.</li>
+</ul>
+<h2>5. Bug real encontrado e corrigido</h2>
+<p>Na primeira execução de demonstração, o produto esgotado da <strong>Loja B</strong> não gerou alerta. A investigação mostrou que o servidor não enviava <code>charset</code> no cabeçalho, então o <code>requests</code> assumia ISO-8859-1 e "Indisponível" virava "IndisponÃ­vel", e a comparação de texto falhava. <strong>Correção:</strong> quando não há charset, o coletor detecta a codificação pelo conteúdo (<code>apparent_encoding</code>). Adicionei um <strong>teste de regressão</strong> que exige o alerta nas duas lojas. Esse é o tipo de problema que aparece em sites reais brasileiros.</p>
+<h2>6. Resultado da demonstração (2 execuções)</h2>
+<ul>
+<li>Dia 1: 24 itens coletados (12 por loja, Loja A em 2 páginas), 0 alertas (linha de base).</li>
+<li>Dia 2: <strong>6 alertas</strong>: 4 quedas de 18% e 2 produtos esgotados, um em cada loja.</li>
+<li>Planilha com abas <strong>Resumo</strong> (menor preço e onde comprar), <strong>Alertas</strong> (verde para queda, vermelho para alta), <strong>Preços atuais</strong> e <strong>Histórico</strong>.</li>
+</ul>
+<h2>7. Como rodar</h2>
+<pre><code class="language-bash">pip install -r requirements.txt
+python3 mock_site/gerar_lojas.py --dia 1
+python3 -m http.server 8800 -d mock_site/www &amp;      # lojas de teste
+python3 -m monitor                                  # 1ª execução
+python3 mock_site/gerar_lojas.py --dia 2 &amp;&amp; python3 -m monitor   # vê os alertas
+python3 -m pytest -q                                # 10 testes
+</code></pre>
+<p>Agendamento diário às 7h (Linux): <code>0 7 * * * cd /caminho &amp;&amp; python3 -m monitor</code></p>
+<h2>8. Aviso</h2>
+<p>Antes de monitorar sites reais, confira os termos de uso de cada loja. Prefira API oficial ou feed de produtos quando existirem.</p>
+<h2>Tempo e valor</h2>
+<table>
+<thead>
+<tr>
+<th>Medida</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tempo de produção registrado (com IA, relógio do ambiente)</td>
+<td><strong>2,4 min</strong></td>
+</tr>
+<tr>
+<td>Estimativa para um freelancer sem IA <em>(estimativa própria)</em></td>
+<td>12–20 h</td>
+</tr>
+<tr>
+<td>Faixa de mercado no Brasil</td>
+<td>R$ 500 – R$ 10.000 por projeto (<a href="https://www.freelasemcrise.com.br/quanto-cobrar/scraping-web">fonte</a>)</td>
+</tr>
+</tbody>
+</table>
+<p>O tempo registrado cobre a construção, os testes e a documentação deste projeto, mas não a pesquisa inicial de vagas, que foi feita uma vez para todos. A estimativa sem IA é uma referência de ordem de grandeza, não uma medição.</p></div></main></body></html>

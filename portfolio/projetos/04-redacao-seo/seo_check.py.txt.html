@@ -1,0 +1,174 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>seo_check.py.txt</title>
+<style>body{margin:0;font:16px/1.6 system-ui,-apple-system,Segoe UI,Inter,sans-serif;background:#f7f5f9;color:#1d1622}
+header{background:#1a0f1f;color:#fff;padding:14px max(4vw,16px);display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+header b{margin-right:auto;font-size:15px}header a{color:#ff8fa3;font-weight:600;text-decoration:none;font-size:15px}
+main{max-width:1000px;margin:0 auto;padding:28px max(4vw,16px) 60px}h1{font-size:26px;margin:0 0 4px}.sub{color:#6b5e74;margin:0 0 20px;font-size:14px}
+.box{background:#fff;border:1px solid #e4dcea;border-radius:12px;overflow:auto}pre{margin:0;padding:18px;font:13.5px/1.55 ui-monospace,Menlo,Consolas,monospace}
+.md{padding:8px 26px}.md pre{background:#f4f0f7;border-radius:8px}.md code{background:#f4f0f7;padding:1px 5px;border-radius:4px}.md table{border-collapse:collapse}.md td,.md th{border:1px solid #e4dcea;padding:6px 10px}
+table.csv{border-collapse:collapse;font-size:13.5px;width:100%}table.csv td,table.csv th{border-bottom:1px solid #eee;padding:6px 10px;text-align:left;white-space:nowrap}table.csv th{background:#f4f0f7}
+img,video{max-width:100%;display:block;margin:0 auto;border-radius:10px}pre { line-height: 125%; }
+td.linenos .normal { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.hl .hll { background-color: #ffffcc }
+.hl { background: #f0f0f0; }
+.hl .c { color: #60A0B0; font-style: italic } /* Comment */
+.hl .err { border: 1px solid #F00 } /* Error */
+.hl .k { color: #007020; font-weight: bold } /* Keyword */
+.hl .o { color: #666 } /* Operator */
+.hl .ch { color: #60A0B0; font-style: italic } /* Comment.Hashbang */
+.hl .cm { color: #60A0B0; font-style: italic } /* Comment.Multiline */
+.hl .cp { color: #007020 } /* Comment.Preproc */
+.hl .cpf { color: #60A0B0; font-style: italic } /* Comment.PreprocFile */
+.hl .c1 { color: #60A0B0; font-style: italic } /* Comment.Single */
+.hl .cs { color: #60A0B0; background-color: #FFF0F0 } /* Comment.Special */
+.hl .gd { color: #A00000 } /* Generic.Deleted */
+.hl .ge { font-style: italic } /* Generic.Emph */
+.hl .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.hl .gr { color: #F00 } /* Generic.Error */
+.hl .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.hl .gi { color: #00A000 } /* Generic.Inserted */
+.hl .go { color: #888 } /* Generic.Output */
+.hl .gp { color: #C65D09; font-weight: bold } /* Generic.Prompt */
+.hl .gs { font-weight: bold } /* Generic.Strong */
+.hl .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.hl .gt { color: #04D } /* Generic.Traceback */
+.hl .kc { color: #007020; font-weight: bold } /* Keyword.Constant */
+.hl .kd { color: #007020; font-weight: bold } /* Keyword.Declaration */
+.hl .kn { color: #007020; font-weight: bold } /* Keyword.Namespace */
+.hl .kp { color: #007020 } /* Keyword.Pseudo */
+.hl .kr { color: #007020; font-weight: bold } /* Keyword.Reserved */
+.hl .kt { color: #902000 } /* Keyword.Type */
+.hl .m { color: #40A070 } /* Literal.Number */
+.hl .s { color: #4070A0 } /* Literal.String */
+.hl .na { color: #4070A0 } /* Name.Attribute */
+.hl .nb { color: #007020 } /* Name.Builtin */
+.hl .nc { color: #0E84B5; font-weight: bold } /* Name.Class */
+.hl .no { color: #60ADD5 } /* Name.Constant */
+.hl .nd { color: #555; font-weight: bold } /* Name.Decorator */
+.hl .ni { color: #D55537; font-weight: bold } /* Name.Entity */
+.hl .ne { color: #007020 } /* Name.Exception */
+.hl .nf { color: #06287E } /* Name.Function */
+.hl .nl { color: #002070; font-weight: bold } /* Name.Label */
+.hl .nn { color: #0E84B5; font-weight: bold } /* Name.Namespace */
+.hl .nt { color: #062873; font-weight: bold } /* Name.Tag */
+.hl .nv { color: #BB60D5 } /* Name.Variable */
+.hl .ow { color: #007020; font-weight: bold } /* Operator.Word */
+.hl .w { color: #BBB } /* Text.Whitespace */
+.hl .mb { color: #40A070 } /* Literal.Number.Bin */
+.hl .mf { color: #40A070 } /* Literal.Number.Float */
+.hl .mh { color: #40A070 } /* Literal.Number.Hex */
+.hl .mi { color: #40A070 } /* Literal.Number.Integer */
+.hl .mo { color: #40A070 } /* Literal.Number.Oct */
+.hl .sa { color: #4070A0 } /* Literal.String.Affix */
+.hl .sb { color: #4070A0 } /* Literal.String.Backtick */
+.hl .sc { color: #4070A0 } /* Literal.String.Char */
+.hl .dl { color: #4070A0 } /* Literal.String.Delimiter */
+.hl .sd { color: #4070A0; font-style: italic } /* Literal.String.Doc */
+.hl .s2 { color: #4070A0 } /* Literal.String.Double */
+.hl .se { color: #4070A0; font-weight: bold } /* Literal.String.Escape */
+.hl .sh { color: #4070A0 } /* Literal.String.Heredoc */
+.hl .si { color: #70A0D0; font-style: italic } /* Literal.String.Interpol */
+.hl .sx { color: #C65D09 } /* Literal.String.Other */
+.hl .sr { color: #235388 } /* Literal.String.Regex */
+.hl .s1 { color: #4070A0 } /* Literal.String.Single */
+.hl .ss { color: #517918 } /* Literal.String.Symbol */
+.hl .bp { color: #007020 } /* Name.Builtin.Pseudo */
+.hl .fm { color: #06287E } /* Name.Function.Magic */
+.hl .vc { color: #BB60D5 } /* Name.Variable.Class */
+.hl .vg { color: #BB60D5 } /* Name.Variable.Global */
+.hl .vi { color: #BB60D5 } /* Name.Variable.Instance */
+.hl .vm { color: #BB60D5 } /* Name.Variable.Magic */
+.hl .il { color: #40A070 } /* Literal.Number.Integer.Long */</style></head><body>
+<header><b>Projeto 04 · Artigo SEO</b><a href="doc.html">Documentação técnica</a><a href="../../index.html#projetos">Voltar ao portfólio</a></header>
+<main><h1>seo_check.py</h1><p class="sub">Projeto 04 · Artigo SEO</p><div class="box"><div class="hl"><pre><span></span><span class="ch">#!/usr/bin/env python3</span>
+<span class="sd">"""Checklist de SEO on-page para artigos em Markdown (com front matter).</span>
+
+<span class="sd">Mede: tamanho do title/meta, palavra-chave no H1, no 1º parágrafo, em H2 e no slug,</span>
+<span class="sd">densidade da palavra-chave, contagem de palavras, estrutura de títulos, tamanho médio</span>
+<span class="sd">de frase e o Índice de Legibilidade Flesch adaptado ao português (Martins et al., 1996).</span>
+
+<span class="sd">Uso: python3 seo_check.py artigo.md [--json saida.json]</span>
+<span class="sd">"""</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">unicodedata</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="n">VOGAIS</span> <span class="o">=</span> <span class="s2">"aeiouáéíóúâêôãõàü"</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">norm</span><span class="p">(</span><span class="n">s</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+    <span class="k">return</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">unicodedata</span><span class="o">.</span><span class="n">normalize</span><span class="p">(</span><span class="s2">"NFD"</span><span class="p">,</span> <span class="n">s</span><span class="o">.</span><span class="n">lower</span><span class="p">())</span> <span class="k">if</span> <span class="n">unicodedata</span><span class="o">.</span><span class="n">category</span><span class="p">(</span><span class="n">c</span><span class="p">)</span> <span class="o">!=</span> <span class="s2">"Mn"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">silabas</span><span class="p">(</span><span class="n">palavra</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Aproximação: conta grupos de vogais (bom o bastante para o índice)."""</span>
+    <span class="k">return</span> <span class="nb">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">rf</span><span class="s2">"[</span><span class="si">{</span><span class="n">VOGAIS</span><span class="si">}</span><span class="s2">]+"</span><span class="p">,</span> <span class="n">palavra</span><span class="o">.</span><span class="n">lower</span><span class="p">())))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">analisar</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+    <span class="n">raw</span> <span class="o">=</span> <span class="n">path</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span>
+    <span class="n">fm_txt</span><span class="p">,</span> <span class="n">body</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="sa">r</span><span class="s2">"^---\n(.*?)\n---\n(.*)$"</span><span class="p">,</span> <span class="n">raw</span><span class="p">,</span> <span class="n">re</span><span class="o">.</span><span class="n">S</span><span class="p">)</span><span class="o">.</span><span class="n">groups</span><span class="p">()</span>
+    <span class="n">fm</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">l</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">":"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">l</span> <span class="ow">in</span> <span class="n">fm_txt</span><span class="o">.</span><span class="n">splitlines</span><span class="p">()</span> <span class="k">if</span> <span class="s2">":"</span> <span class="ow">in</span> <span class="n">l</span><span class="p">)</span>
+    <span class="n">fm</span> <span class="o">=</span> <span class="p">{</span><span class="n">k</span><span class="o">.</span><span class="n">strip</span><span class="p">():</span> <span class="n">v</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">fm</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+    <span class="n">kw</span> <span class="o">=</span> <span class="n">fm</span><span class="p">[</span><span class="s2">"keyword"</span><span class="p">]</span>
+
+    <span class="n">h1</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"^# (.+)$"</span><span class="p">,</span> <span class="n">body</span><span class="p">,</span> <span class="n">re</span><span class="o">.</span><span class="n">M</span><span class="p">)</span>
+    <span class="n">h2</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"^## (.+)$"</span><span class="p">,</span> <span class="n">body</span><span class="p">,</span> <span class="n">re</span><span class="o">.</span><span class="n">M</span><span class="p">)</span>
+    <span class="n">h3</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"^### (.+)$"</span><span class="p">,</span> <span class="n">body</span><span class="p">,</span> <span class="n">re</span><span class="o">.</span><span class="n">M</span><span class="p">)</span>
+    <span class="c1"># texto corrido: remove títulos, tabelas, marcações</span>
+    <span class="n">texto</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s2">"^#.*$|^\|.*$|^- \[.\].*$"</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="n">body</span><span class="p">,</span> <span class="n">flags</span><span class="o">=</span><span class="n">re</span><span class="o">.</span><span class="n">M</span><span class="p">)</span>
+    <span class="n">texto</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s2">"[*&gt;_`]"</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="n">texto</span><span class="p">)</span>
+    <span class="n">palavras</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"[A-Za-zÀ-ÿ]+"</span><span class="p">,</span> <span class="n">texto</span><span class="p">)</span>
+    <span class="n">frases</span> <span class="o">=</span> <span class="p">[</span><span class="n">f</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">re</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="sa">r</span><span class="s2">"[.!?]+\s"</span><span class="p">,</span> <span class="n">texto</span><span class="p">)</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">split</span><span class="p">())</span> <span class="o">&gt;</span> <span class="mi">2</span><span class="p">]</span>
+    <span class="n">paragrafos</span> <span class="o">=</span> <span class="p">[</span><span class="n">p</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">texto</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"</span><span class="se">\n\n</span><span class="s2">"</span><span class="p">)</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">split</span><span class="p">())</span> <span class="o">&gt;</span> <span class="mi">8</span><span class="p">]</span>
+
+    <span class="n">n_pal</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">palavras</span><span class="p">)</span>
+    <span class="n">n_sil</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">silabas</span><span class="p">(</span><span class="n">p</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">palavras</span><span class="p">)</span>
+    <span class="n">asl</span> <span class="o">=</span> <span class="n">n_pal</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">frases</span><span class="p">)</span>            <span class="c1"># palavras por frase</span>
+    <span class="n">asw</span> <span class="o">=</span> <span class="n">n_sil</span> <span class="o">/</span> <span class="n">n_pal</span>                  <span class="c1"># sílabas por palavra</span>
+    <span class="n">flesch_pt</span> <span class="o">=</span> <span class="mf">248.835</span> <span class="o">-</span> <span class="mf">1.015</span> <span class="o">*</span> <span class="n">asl</span> <span class="o">-</span> <span class="mf">84.6</span> <span class="o">*</span> <span class="n">asw</span>
+
+    <span class="n">nb</span><span class="p">,</span> <span class="n">nk</span> <span class="o">=</span> <span class="n">norm</span><span class="p">(</span><span class="n">body</span><span class="p">),</span> <span class="n">norm</span><span class="p">(</span><span class="n">kw</span><span class="p">)</span>
+    <span class="n">ocorr</span> <span class="o">=</span> <span class="n">nb</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="n">nk</span><span class="p">)</span>
+    <span class="c1"># variação aceita: palavras da keyword próximas (ex.: "separar as finanças pessoais e as do MEI")</span>
+    <span class="n">termos</span> <span class="o">=</span> <span class="p">[</span><span class="n">t</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">nk</span><span class="o">.</span><span class="n">split</span><span class="p">()</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">t</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">2</span><span class="p">]</span>
+    <span class="n">parcial</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="mi">1</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">paragrafos</span> <span class="k">if</span> <span class="nb">all</span><span class="p">(</span><span class="n">t</span> <span class="ow">in</span> <span class="n">norm</span><span class="p">(</span><span class="n">p</span><span class="p">)</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">termos</span><span class="p">))</span>
+
+    <span class="n">checks</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="p">(</span><span class="s2">"Title entre 30 e 60 caracteres"</span><span class="p">,</span> <span class="mi">30</span> <span class="o">&lt;=</span> <span class="nb">len</span><span class="p">(</span><span class="n">fm</span><span class="p">[</span><span class="s2">"meta_title"</span><span class="p">])</span> <span class="o">&lt;=</span> <span class="mi">60</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">fm</span><span class="p">[</span><span class="s1">'meta_title'</span><span class="p">])</span><span class="si">}</span><span class="s2"> car."</span><span class="p">),</span>
+        <span class="p">(</span><span class="s2">"Meta description entre 120 e 160 caracteres"</span><span class="p">,</span> <span class="mi">120</span> <span class="o">&lt;=</span> <span class="nb">len</span><span class="p">(</span><span class="n">fm</span><span class="p">[</span><span class="s2">"meta_description"</span><span class="p">])</span> <span class="o">&lt;=</span> <span class="mi">160</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">fm</span><span class="p">[</span><span class="s1">'meta_description'</span><span class="p">])</span><span class="si">}</span><span class="s2"> car."</span><span class="p">),</span>
+        <span class="p">(</span><span class="s2">"Exatamente 1 H1"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">h1</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">h1</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">),</span>
+        <span class="p">(</span><span class="s2">"Palavra-chave (termos) no H1"</span><span class="p">,</span> <span class="nb">all</span><span class="p">(</span><span class="n">t</span> <span class="ow">in</span> <span class="n">norm</span><span class="p">(</span><span class="n">h1</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">termos</span><span class="p">),</span> <span class="n">h1</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span>
+        <span class="p">(</span><span class="s2">"Palavra-chave no 1º ou 2º parágrafo"</span><span class="p">,</span> <span class="nb">any</span><span class="p">(</span><span class="nb">all</span><span class="p">(</span><span class="n">t</span> <span class="ow">in</span> <span class="n">norm</span><span class="p">(</span><span class="n">p</span><span class="p">)</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">termos</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">paragrafos</span><span class="p">[:</span><span class="mi">2</span><span class="p">]),</span> <span class="s2">""</span><span class="p">),</span>
+        <span class="p">(</span><span class="s2">"Slug curto com a palavra-chave"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">fm</span><span class="p">[</span><span class="s2">"slug"</span><span class="p">])</span> <span class="o">&lt;=</span> <span class="mi">60</span> <span class="ow">and</span> <span class="s2">"mei"</span> <span class="ow">in</span> <span class="n">fm</span><span class="p">[</span><span class="s2">"slug"</span><span class="p">],</span> <span class="n">fm</span><span class="p">[</span><span class="s2">"slug"</span><span class="p">]),</span>
+        <span class="p">(</span><span class="s2">"Pelo menos 5 H2"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">h2</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mi">5</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">h2</span><span class="p">)</span><span class="si">}</span><span class="s2"> H2, </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">h3</span><span class="p">)</span><span class="si">}</span><span class="s2"> H3"</span><span class="p">),</span>
+        <span class="p">(</span><span class="s2">"Mais de 1.200 palavras"</span><span class="p">,</span> <span class="n">n_pal</span> <span class="o">&gt;=</span> <span class="mi">1200</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">n_pal</span><span class="si">}</span><span class="s2"> palavras"</span><span class="p">),</span>
+        <span class="p">(</span><span class="s2">"Frases com média ≤ 20 palavras"</span><span class="p">,</span> <span class="n">asl</span> <span class="o">&lt;=</span> <span class="mi">20</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">asl</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">"</span><span class="p">),</span>
+        <span class="p">(</span><span class="s2">"Legibilidade Flesch-PT ≥ 50 (fácil/médio)"</span><span class="p">,</span> <span class="n">flesch_pt</span> <span class="o">&gt;=</span> <span class="mi">50</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">flesch_pt</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2">"</span><span class="p">),</span>
+        <span class="p">(</span><span class="s2">"Seção de FAQ (rich results)"</span><span class="p">,</span> <span class="nb">any</span><span class="p">(</span><span class="s2">"pergunta"</span> <span class="ow">in</span> <span class="n">norm</span><span class="p">(</span><span class="n">h</span><span class="p">)</span> <span class="k">for</span> <span class="n">h</span> <span class="ow">in</span> <span class="n">h2</span><span class="p">),</span> <span class="s2">""</span><span class="p">),</span>
+    <span class="p">]</span>
+    <span class="k">return</span> <span class="p">{</span>
+        <span class="s2">"arquivo"</span><span class="p">:</span> <span class="n">path</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="s2">"palavra_chave"</span><span class="p">:</span> <span class="n">kw</span><span class="p">,</span> <span class="s2">"palavras"</span><span class="p">:</span> <span class="n">n_pal</span><span class="p">,</span>
+        <span class="s2">"ocorrencias_exatas"</span><span class="p">:</span> <span class="n">ocorr</span><span class="p">,</span> <span class="s2">"paragrafos_com_todos_os_termos"</span><span class="p">:</span> <span class="n">parcial</span><span class="p">,</span>
+        <span class="s2">"flesch_pt"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">flesch_pt</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">"media_palavras_frase"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">asl</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
+        <span class="s2">"h2"</span><span class="p">:</span> <span class="n">h2</span><span class="p">,</span> <span class="s2">"checks"</span><span class="p">:</span> <span class="p">[{</span><span class="s2">"item"</span><span class="p">:</span> <span class="n">c</span><span class="p">,</span> <span class="s2">"ok"</span><span class="p">:</span> <span class="n">ok</span><span class="p">,</span> <span class="s2">"valor"</span><span class="p">:</span> <span class="n">v</span><span class="p">}</span> <span class="k">for</span> <span class="n">c</span><span class="p">,</span> <span class="n">ok</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">checks</span><span class="p">],</span>
+        <span class="s2">"nota"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="mi">100</span> <span class="o">*</span> <span class="nb">sum</span><span class="p">(</span><span class="n">ok</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">ok</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">checks</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">checks</span><span class="p">)),</span>
+    <span class="p">}</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">r</span> <span class="o">=</span> <span class="n">analisar</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">[</span><span class="mi">1</span><span class="p">]))</span>
+    <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">r</span><span class="p">[</span><span class="s2">"checks"</span><span class="p">]:</span>
+        <span class="nb">print</span><span class="p">((</span><span class="s2">"✔"</span> <span class="k">if</span> <span class="n">c</span><span class="p">[</span><span class="s2">"ok"</span><span class="p">]</span> <span class="k">else</span> <span class="s2">"✘"</span><span class="p">),</span> <span class="n">c</span><span class="p">[</span><span class="s2">"item"</span><span class="p">],</span> <span class="s2">"—"</span><span class="p">,</span> <span class="n">c</span><span class="p">[</span><span class="s2">"valor"</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Palavras: </span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s1">'palavras'</span><span class="p">]</span><span class="si">}</span><span class="s2"> · Flesch-PT: </span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s1">'flesch_pt'</span><span class="p">]</span><span class="si">}</span><span class="s2"> · "</span>
+          <span class="sa">f</span><span class="s2">"parágrafos com a palavra-chave: </span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s1">'paragrafos_com_todos_os_termos'</span><span class="p">]</span><span class="si">}</span><span class="s2"> · NOTA: </span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s1">'nota'</span><span class="p">]</span><span class="si">}</span><span class="s2">/100"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="s2">"--json"</span> <span class="ow">in</span> <span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">:</span>
+        <span class="n">Path</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">[</span><span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="s2">"--json"</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">])</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">),</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span>
+</pre></div>
+</div></main></body></html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>receitas.py.txt</title>
+<style>body{margin:0;font:16px/1.6 system-ui,-apple-system,Segoe UI,Inter,sans-serif;background:#f7f5f9;color:#1d1622}
+header{background:#1a0f1f;color:#fff;padding:14px max(4vw,16px);display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+header b{margin-right:auto;font-size:15px}header a{color:#ff8fa3;font-weight:600;text-decoration:none;font-size:15px}
+main{max-width:1000px;margin:0 auto;padding:28px max(4vw,16px) 60px}h1{font-size:26px;margin:0 0 4px}.sub{color:#6b5e74;margin:0 0 20px;font-size:14px}
+.box{background:#fff;border:1px solid #e4dcea;border-radius:12px;overflow:auto}pre{margin:0;padding:18px;font:13.5px/1.55 ui-monospace,Menlo,Consolas,monospace}
+.md{padding:8px 26px}.md pre{background:#f4f0f7;border-radius:8px}.md code{background:#f4f0f7;padding:1px 5px;border-radius:4px}.md table{border-collapse:collapse}.md td,.md th{border:1px solid #e4dcea;padding:6px 10px}
+table.csv{border-collapse:collapse;font-size:13.5px;width:100%}table.csv td,table.csv th{border-bottom:1px solid #eee;padding:6px 10px;text-align:left;white-space:nowrap}table.csv th{background:#f4f0f7}
+img,video{max-width:100%;display:block;margin:0 auto;border-radius:10px}pre { line-height: 125%; }
+td.linenos .normal { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.hl .hll { background-color: #ffffcc }
+.hl { background: #f0f0f0; }
+.hl .c { color: #60A0B0; font-style: italic } /* Comment */
+.hl .err { border: 1px solid #F00 } /* Error */
+.hl .k { color: #007020; font-weight: bold } /* Keyword */
+.hl .o { color: #666 } /* Operator */
+.hl .ch { color: #60A0B0; font-style: italic } /* Comment.Hashbang */
+.hl .cm { color: #60A0B0; font-style: italic } /* Comment.Multiline */
+.hl .cp { color: #007020 } /* Comment.Preproc */
+.hl .cpf { color: #60A0B0; font-style: italic } /* Comment.PreprocFile */
+.hl .c1 { color: #60A0B0; font-style: italic } /* Comment.Single */
+.hl .cs { color: #60A0B0; background-color: #FFF0F0 } /* Comment.Special */
+.hl .gd { color: #A00000 } /* Generic.Deleted */
+.hl .ge { font-style: italic } /* Generic.Emph */
+.hl .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.hl .gr { color: #F00 } /* Generic.Error */
+.hl .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.hl .gi { color: #00A000 } /* Generic.Inserted */
+.hl .go { color: #888 } /* Generic.Output */
+.hl .gp { color: #C65D09; font-weight: bold } /* Generic.Prompt */
+.hl .gs { font-weight: bold } /* Generic.Strong */
+.hl .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.hl .gt { color: #04D } /* Generic.Traceback */
+.hl .kc { color: #007020; font-weight: bold } /* Keyword.Constant */
+.hl .kd { color: #007020; font-weight: bold } /* Keyword.Declaration */
+.hl .kn { color: #007020; font-weight: bold } /* Keyword.Namespace */
+.hl .kp { color: #007020 } /* Keyword.Pseudo */
+.hl .kr { color: #007020; font-weight: bold } /* Keyword.Reserved */
+.hl .kt { color: #902000 } /* Keyword.Type */
+.hl .m { color: #40A070 } /* Literal.Number */
+.hl .s { color: #4070A0 } /* Literal.String */
+.hl .na { color: #4070A0 } /* Name.Attribute */
+.hl .nb { color: #007020 } /* Name.Builtin */
+.hl .nc { color: #0E84B5; font-weight: bold } /* Name.Class */
+.hl .no { color: #60ADD5 } /* Name.Constant */
+.hl .nd { color: #555; font-weight: bold } /* Name.Decorator */
+.hl .ni { color: #D55537; font-weight: bold } /* Name.Entity */
+.hl .ne { color: #007020 } /* Name.Exception */
+.hl .nf { color: #06287E } /* Name.Function */
+.hl .nl { color: #002070; font-weight: bold } /* Name.Label */
+.hl .nn { color: #0E84B5; font-weight: bold } /* Name.Namespace */
+.hl .nt { color: #062873; font-weight: bold } /* Name.Tag */
+.hl .nv { color: #BB60D5 } /* Name.Variable */
+.hl .ow { color: #007020; font-weight: bold } /* Operator.Word */
+.hl .w { color: #BBB } /* Text.Whitespace */
+.hl .mb { color: #40A070 } /* Literal.Number.Bin */
+.hl .mf { color: #40A070 } /* Literal.Number.Float */
+.hl .mh { color: #40A070 } /* Literal.Number.Hex */
+.hl .mi { color: #40A070 } /* Literal.Number.Integer */
+.hl .mo { color: #40A070 } /* Literal.Number.Oct */
+.hl .sa { color: #4070A0 } /* Literal.String.Affix */
+.hl .sb { color: #4070A0 } /* Literal.String.Backtick */
+.hl .sc { color: #4070A0 } /* Literal.String.Char */
+.hl .dl { color: #4070A0 } /* Literal.String.Delimiter */
+.hl .sd { color: #4070A0; font-style: italic } /* Literal.String.Doc */
+.hl .s2 { color: #4070A0 } /* Literal.String.Double */
+.hl .se { color: #4070A0; font-weight: bold } /* Literal.String.Escape */
+.hl .sh { color: #4070A0 } /* Literal.String.Heredoc */
+.hl .si { color: #70A0D0; font-style: italic } /* Literal.String.Interpol */
+.hl .sx { color: #C65D09 } /* Literal.String.Other */
+.hl .sr { color: #235388 } /* Literal.String.Regex */
+.hl .s1 { color: #4070A0 } /* Literal.String.Single */
+.hl .ss { color: #517918 } /* Literal.String.Symbol */
+.hl .bp { color: #007020 } /* Name.Builtin.Pseudo */
+.hl .fm { color: #06287E } /* Name.Function.Magic */
+.hl .vc { color: #BB60D5 } /* Name.Variable.Class */
+.hl .vg { color: #BB60D5 } /* Name.Variable.Global */
+.hl .vi { color: #BB60D5 } /* Name.Variable.Instance */
+.hl .vm { color: #BB60D5 } /* Name.Variable.Magic */
+.hl .il { color: #40A070 } /* Literal.Number.Integer.Long */</style></head><body>
+<header><b>Projeto 10 · E-book</b><a href="doc.html">Documentação técnica</a><a href="../../index.html#projetos">Voltar ao portfólio</a></header>
+<main><h1>receitas.py</h1><p class="sub">Projeto 10 · E-book</p><div class="box"><div class="hl"><pre><span></span><span class="sd">"""Conteúdo do e-book (separado do layout: o cliente revisa este arquivo sem tocar no design)."""</span>
+
+<span class="n">RECEITAS</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">{</span><span class="s2">"nome"</span><span class="p">:</span> <span class="s2">"Arroz de forno com legumes"</span><span class="p">,</span> <span class="s2">"cat"</span><span class="p">:</span> <span class="s2">"Aproveitamento"</span><span class="p">,</span> <span class="s2">"tempo"</span><span class="p">:</span> <span class="s2">"35 min"</span><span class="p">,</span> <span class="s2">"porcoes"</span><span class="p">:</span> <span class="mi">4</span><span class="p">,</span> <span class="s2">"custo"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"cor"</span><span class="p">:</span> <span class="s2">"#E8833A"</span><span class="p">,</span>
+     <span class="s2">"ing"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"3 xícaras de arroz cozido (pode ser de ontem)"</span><span class="p">,</span> <span class="s2">"1 cenoura ralada"</span><span class="p">,</span> <span class="s2">"1/2 xícara de milho"</span><span class="p">,</span> <span class="s2">"1/2 xícara de ervilha"</span><span class="p">,</span>
+             <span class="s2">"1 tomate picado"</span><span class="p">,</span> <span class="s2">"1 xícara de molho de tomate"</span><span class="p">,</span> <span class="s2">"100 g de muçarela ralada"</span><span class="p">,</span> <span class="s2">"Sal e cheiro-verde a gosto"</span><span class="p">],</span>
+     <span class="s2">"modo"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Preaqueça o forno a 200 °C."</span><span class="p">,</span> <span class="s2">"Misture o arroz com a cenoura, o milho, a ervilha, o tomate e o molho. Acerte o sal."</span><span class="p">,</span>
+              <span class="s2">"Coloque num refratário untado e cubra com a muçarela."</span><span class="p">,</span> <span class="s2">"Asse por 20 minutos, até o queijo dourar. Finalize com cheiro-verde."</span><span class="p">],</span>
+     <span class="s2">"dica"</span><span class="p">:</span> <span class="s2">"Sobrou frango ou carne? Desfie e misture ao arroz: vira prato completo."</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"nome"</span><span class="p">:</span> <span class="s2">"Omelete de forno com espinafre"</span><span class="p">,</span> <span class="s2">"cat"</span><span class="p">:</span> <span class="s2">"Proteína barata"</span><span class="p">,</span> <span class="s2">"tempo"</span><span class="p">:</span> <span class="s2">"30 min"</span><span class="p">,</span> <span class="s2">"porcoes"</span><span class="p">:</span> <span class="mi">4</span><span class="p">,</span> <span class="s2">"custo"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"cor"</span><span class="p">:</span> <span class="s2">"#4E9F5B"</span><span class="p">,</span>
+     <span class="s2">"ing"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"6 ovos"</span><span class="p">,</span> <span class="s2">"1 maço de espinafre (só as folhas, picadas)"</span><span class="p">,</span> <span class="s2">"1 cebola picada"</span><span class="p">,</span> <span class="s2">"1/2 xícara de leite"</span><span class="p">,</span> <span class="s2">"2 colheres (sopa) de farinha de trigo"</span><span class="p">,</span>
+             <span class="s2">"1 colher (chá) de fermento químico"</span><span class="p">,</span> <span class="s2">"Sal, pimenta e noz-moscada a gosto"</span><span class="p">],</span>
+     <span class="s2">"modo"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Refogue a cebola e o espinafre até murchar. Deixe amornar."</span><span class="p">,</span> <span class="s2">"Bata os ovos com o leite, a farinha e os temperos; junte o fermento por último."</span><span class="p">,</span>
+              <span class="s2">"Misture o refogado e despeje em forma untada."</span><span class="p">,</span> <span class="s2">"Asse a 180 °C por 20 a 25 minutos, até firmar."</span><span class="p">],</span>
+     <span class="s2">"dica"</span><span class="p">:</span> <span class="s2">"Corte em quadrados e congele: vira lanche de marmita pronto."</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"nome"</span><span class="p">:</span> <span class="s2">"Escondidinho de abóbora com carne moída"</span><span class="p">,</span> <span class="s2">"cat"</span><span class="p">:</span> <span class="s2">"Prato principal"</span><span class="p">,</span> <span class="s2">"tempo"</span><span class="p">:</span> <span class="s2">"50 min"</span><span class="p">,</span> <span class="s2">"porcoes"</span><span class="p">:</span> <span class="mi">5</span><span class="p">,</span> <span class="s2">"custo"</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"cor"</span><span class="p">:</span> <span class="s2">"#D9682B"</span><span class="p">,</span>
+     <span class="s2">"ing"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"1 kg de abóbora cabotiá em cubos"</span><span class="p">,</span> <span class="s2">"2 colheres (sopa) de manteiga"</span><span class="p">,</span> <span class="s2">"400 g de carne moída"</span><span class="p">,</span> <span class="s2">"1 cebola e 2 dentes de alho picados"</span><span class="p">,</span>
+             <span class="s2">"1 tomate picado"</span><span class="p">,</span> <span class="s2">"50 g de queijo ralado"</span><span class="p">,</span> <span class="s2">"Sal e cheiro-verde"</span><span class="p">],</span>
+     <span class="s2">"modo"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Cozinhe a abóbora até ficar macia, escorra e amasse com a manteiga e uma pitada de sal."</span><span class="p">,</span>
+              <span class="s2">"Refogue cebola e alho, junte a carne e deixe dourar. Acrescente o tomate e cozinhe por 10 minutos."</span><span class="p">,</span>
+              <span class="s2">"Monte: carne no fundo do refratário, purê por cima e queijo ralado."</span><span class="p">,</span> <span class="s2">"Leve ao forno a 200 °C por 15 minutos para gratinar."</span><span class="p">],</span>
+     <span class="s2">"dica"</span><span class="p">:</span> <span class="s2">"Abóbora rende mais que batata e deixa o purê adocicado, as crianças costumam amar."</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"nome"</span><span class="p">:</span> <span class="s2">"Sopa de feijão com macarrão"</span><span class="p">,</span> <span class="s2">"cat"</span><span class="p">:</span> <span class="s2">"Aproveitamento"</span><span class="p">,</span> <span class="s2">"tempo"</span><span class="p">:</span> <span class="s2">"25 min"</span><span class="p">,</span> <span class="s2">"porcoes"</span><span class="p">:</span> <span class="mi">4</span><span class="p">,</span> <span class="s2">"custo"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"cor"</span><span class="p">:</span> <span class="s2">"#8C5A3C"</span><span class="p">,</span>
+     <span class="s2">"ing"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"3 xícaras de feijão cozido com caldo"</span><span class="p">,</span> <span class="s2">"1 cebola e 2 dentes de alho"</span><span class="p">,</span> <span class="s2">"1 cenoura em cubinhos"</span><span class="p">,</span> <span class="s2">"1 xícara de macarrão pequeno (padre-nosso ou ave-maria)"</span><span class="p">,</span>
+             <span class="s2">"3 xícaras de água"</span><span class="p">,</span> <span class="s2">"Sal e cheiro-verde"</span><span class="p">],</span>
+     <span class="s2">"modo"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Bata metade do feijão no liquidificador com a água."</span><span class="p">,</span> <span class="s2">"Refogue cebola, alho e cenoura; junte o feijão batido e o inteiro."</span><span class="p">,</span>
+              <span class="s2">"Quando ferver, coloque o macarrão e cozinhe por 8 a 10 minutos, mexendo de vez em quando."</span><span class="p">,</span> <span class="s2">"Acerte o sal e sirva com cheiro-verde."</span><span class="p">],</span>
+     <span class="s2">"dica"</span><span class="p">:</span> <span class="s2">"Um fio de azeite e pimenta-do-reino na hora de servir fazem toda a diferença."</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"nome"</span><span class="p">:</span> <span class="s2">"Torta de liquidificador de frango"</span><span class="p">,</span> <span class="s2">"cat"</span><span class="p">:</span> <span class="s2">"Prato principal"</span><span class="p">,</span> <span class="s2">"tempo"</span><span class="p">:</span> <span class="s2">"55 min"</span><span class="p">,</span> <span class="s2">"porcoes"</span><span class="p">:</span> <span class="mi">8</span><span class="p">,</span> <span class="s2">"custo"</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"cor"</span><span class="p">:</span> <span class="s2">"#E0A526"</span><span class="p">,</span>
+     <span class="s2">"ing"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Massa: 3 ovos, 1 xícara de óleo, 2 xícaras de leite, 2 xícaras de farinha de trigo, 1 colher (sopa) de fermento, sal"</span><span class="p">,</span>
+             <span class="s2">"Recheio: 2 xícaras de frango cozido e desfiado"</span><span class="p">,</span> <span class="s2">"1 lata de milho escorrido"</span><span class="p">,</span> <span class="s2">"1 tomate e 1 cebola picados"</span><span class="p">,</span> <span class="s2">"Orégano e cheiro-verde"</span><span class="p">],</span>
+     <span class="s2">"modo"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Refogue o frango com cebola e tomate; junte o milho e os temperos."</span><span class="p">,</span> <span class="s2">"Bata no liquidificador ovos, óleo, leite, sal e farinha. Misture o fermento com uma colher."</span><span class="p">,</span>
+              <span class="s2">"Em forma untada, coloque metade da massa, o recheio e o resto da massa."</span><span class="p">,</span> <span class="s2">"Asse a 180 °C por 35 a 40 minutos."</span><span class="p">],</span>
+     <span class="s2">"dica"</span><span class="p">:</span> <span class="s2">"Um peito de frango cozido rende o recheio e ainda deixa caldo para a sopa."</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"nome"</span><span class="p">:</span> <span class="s2">"Panqueca de banana e aveia"</span><span class="p">,</span> <span class="s2">"cat"</span><span class="p">:</span> <span class="s2">"Café da manhã"</span><span class="p">,</span> <span class="s2">"tempo"</span><span class="p">:</span> <span class="s2">"15 min"</span><span class="p">,</span> <span class="s2">"porcoes"</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"custo"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"cor"</span><span class="p">:</span> <span class="s2">"#C9A227"</span><span class="p">,</span>
+     <span class="s2">"ing"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"2 bananas bem maduras"</span><span class="p">,</span> <span class="s2">"2 ovos"</span><span class="p">,</span> <span class="s2">"4 colheres (sopa) de aveia em flocos"</span><span class="p">,</span> <span class="s2">"1 pitada de canela"</span><span class="p">,</span> <span class="s2">"Óleo ou manteiga para untar"</span><span class="p">],</span>
+     <span class="s2">"modo"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Amasse as bananas com um garfo e misture os ovos, a aveia e a canela."</span><span class="p">,</span> <span class="s2">"Aqueça uma frigideira antiaderente untada em fogo baixo."</span><span class="p">,</span>
+              <span class="s2">"Coloque porções de 2 colheres e doure 2 minutos de cada lado."</span><span class="p">],</span>
+     <span class="s2">"dica"</span><span class="p">:</span> <span class="s2">"Banana com casca pintada é a ideal: mais doce e mais barata na feira."</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"nome"</span><span class="p">:</span> <span class="s2">"Lentilha refogada com cenoura"</span><span class="p">,</span> <span class="s2">"cat"</span><span class="p">:</span> <span class="s2">"Proteína barata"</span><span class="p">,</span> <span class="s2">"tempo"</span><span class="p">:</span> <span class="s2">"30 min"</span><span class="p">,</span> <span class="s2">"porcoes"</span><span class="p">:</span> <span class="mi">4</span><span class="p">,</span> <span class="s2">"custo"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"cor"</span><span class="p">:</span> <span class="s2">"#9C6B3F"</span><span class="p">,</span>
+     <span class="s2">"ing"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"1 xícara de lentilha"</span><span class="p">,</span> <span class="s2">"1 cebola e 2 dentes de alho"</span><span class="p">,</span> <span class="s2">"1 cenoura em cubos"</span><span class="p">,</span> <span class="s2">"1 colher (chá) de cominho ou páprica"</span><span class="p">,</span> <span class="s2">"3 xícaras de água"</span><span class="p">,</span> <span class="s2">"Sal e cheiro-verde"</span><span class="p">],</span>
+     <span class="s2">"modo"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Lave a lentilha (não precisa deixar de molho)."</span><span class="p">,</span> <span class="s2">"Refogue cebola, alho e cenoura; junte a lentilha e o tempero."</span><span class="p">,</span>
+              <span class="s2">"Cubra com a água e cozinhe por 20 minutos, até macia mas inteira."</span><span class="p">,</span> <span class="s2">"Acerte o sal e finalize com cheiro-verde."</span><span class="p">],</span>
+     <span class="s2">"dica"</span><span class="p">:</span> <span class="s2">"Com arroz, forma uma proteína completa: ótima opção para dias sem carne."</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"nome"</span><span class="p">:</span> <span class="s2">"Bolinho de arroz assado"</span><span class="p">,</span> <span class="s2">"cat"</span><span class="p">:</span> <span class="s2">"Aproveitamento"</span><span class="p">,</span> <span class="s2">"tempo"</span><span class="p">:</span> <span class="s2">"30 min"</span><span class="p">,</span> <span class="s2">"porcoes"</span><span class="p">:</span> <span class="mi">20</span><span class="p">,</span> <span class="s2">"custo"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"cor"</span><span class="p">:</span> <span class="s2">"#D4A05A"</span><span class="p">,</span>
+     <span class="s2">"ing"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"2 xícaras de arroz cozido"</span><span class="p">,</span> <span class="s2">"1 ovo"</span><span class="p">,</span> <span class="s2">"3 colheres (sopa) de farinha de trigo"</span><span class="p">,</span> <span class="s2">"2 colheres (sopa) de queijo ralado"</span><span class="p">,</span> <span class="s2">"Cebolinha picada e sal a gosto"</span><span class="p">],</span>
+     <span class="s2">"modo"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Amasse levemente o arroz e misture todos os ingredientes até dar liga."</span><span class="p">,</span> <span class="s2">"Faça bolinhas com uma colher e coloque em assadeira untada."</span><span class="p">,</span>
+              <span class="s2">"Asse a 200 °C por 20 minutos, virando na metade do tempo."</span><span class="p">],</span>
+     <span class="s2">"dica"</span><span class="p">:</span> <span class="s2">"Assado gasta bem menos óleo que frito e fica crocante do mesmo jeito."</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"nome"</span><span class="p">:</span> <span class="s2">"Macarrão com sardinha e tomate"</span><span class="p">,</span> <span class="s2">"cat"</span><span class="p">:</span> <span class="s2">"Prato principal"</span><span class="p">,</span> <span class="s2">"tempo"</span><span class="p">:</span> <span class="s2">"20 min"</span><span class="p">,</span> <span class="s2">"porcoes"</span><span class="p">:</span> <span class="mi">4</span><span class="p">,</span> <span class="s2">"custo"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"cor"</span><span class="p">:</span> <span class="s2">"#C0392B"</span><span class="p">,</span>
+     <span class="s2">"ing"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"500 g de macarrão"</span><span class="p">,</span> <span class="s2">"1 lata de sardinha em óleo"</span><span class="p">,</span> <span class="s2">"3 tomates picados"</span><span class="p">,</span> <span class="s2">"1 cebola e 3 dentes de alho"</span><span class="p">,</span> <span class="s2">"Azeitonas (opcional)"</span><span class="p">,</span> <span class="s2">"Sal e salsinha"</span><span class="p">],</span>
+     <span class="s2">"modo"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Cozinhe o macarrão em água fervente com sal."</span><span class="p">,</span> <span class="s2">"Em outra panela, refogue cebola e alho no óleo da própria sardinha."</span><span class="p">,</span>
+              <span class="s2">"Junte os tomates e cozinhe 5 minutos; acrescente a sardinha em pedaços."</span><span class="p">,</span> <span class="s2">"Misture o macarrão escorrido e finalize com salsinha."</span><span class="p">],</span>
+     <span class="s2">"dica"</span><span class="p">:</span> <span class="s2">"A sardinha em lata é uma das proteínas mais baratas e ainda é rica em ômega-3."</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"nome"</span><span class="p">:</span> <span class="s2">"Bolo simples de cenoura"</span><span class="p">,</span> <span class="s2">"cat"</span><span class="p">:</span> <span class="s2">"Sobremesa"</span><span class="p">,</span> <span class="s2">"tempo"</span><span class="p">:</span> <span class="s2">"50 min"</span><span class="p">,</span> <span class="s2">"porcoes"</span><span class="p">:</span> <span class="mi">12</span><span class="p">,</span> <span class="s2">"custo"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"cor"</span><span class="p">:</span> <span class="s2">"#E67E22"</span><span class="p">,</span>
+     <span class="s2">"ing"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"3 cenouras médias"</span><span class="p">,</span> <span class="s2">"3 ovos"</span><span class="p">,</span> <span class="s2">"1/2 xícara de óleo"</span><span class="p">,</span> <span class="s2">"2 xícaras de açúcar"</span><span class="p">,</span> <span class="s2">"2 xícaras de farinha de trigo"</span><span class="p">,</span> <span class="s2">"1 colher (sopa) de fermento"</span><span class="p">,</span>
+             <span class="s2">"Cobertura: 4 colheres (sopa) de chocolate em pó, 2 de açúcar, 2 de leite e 1 de manteiga"</span><span class="p">],</span>
+     <span class="s2">"modo"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Bata cenouras, ovos e óleo no liquidificador."</span><span class="p">,</span> <span class="s2">"Numa tigela, misture com açúcar e farinha; junte o fermento por último."</span><span class="p">,</span>
+              <span class="s2">"Asse em forma untada a 180 °C por 35 a 40 minutos."</span><span class="p">,</span> <span class="s2">"Ferva os ingredientes da cobertura até engrossar e espalhe sobre o bolo ainda quente."</span><span class="p">],</span>
+     <span class="s2">"dica"</span><span class="p">:</span> <span class="s2">"Faça o teste do palito: espetou e saiu limpo, está pronto."</span><span class="p">},</span>
+<span class="p">]</span>
+</pre></div>
+</div></main></body></html>

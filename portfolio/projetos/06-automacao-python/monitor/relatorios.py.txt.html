@@ -1,0 +1,179 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>relatorios.py.txt</title>
+<style>body{margin:0;font:16px/1.6 system-ui,-apple-system,Segoe UI,Inter,sans-serif;background:#f7f5f9;color:#1d1622}
+header{background:#1a0f1f;color:#fff;padding:14px max(4vw,16px);display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+header b{margin-right:auto;font-size:15px}header a{color:#ff8fa3;font-weight:600;text-decoration:none;font-size:15px}
+main{max-width:1000px;margin:0 auto;padding:28px max(4vw,16px) 60px}h1{font-size:26px;margin:0 0 4px}.sub{color:#6b5e74;margin:0 0 20px;font-size:14px}
+.box{background:#fff;border:1px solid #e4dcea;border-radius:12px;overflow:auto}pre{margin:0;padding:18px;font:13.5px/1.55 ui-monospace,Menlo,Consolas,monospace}
+.md{padding:8px 26px}.md pre{background:#f4f0f7;border-radius:8px}.md code{background:#f4f0f7;padding:1px 5px;border-radius:4px}.md table{border-collapse:collapse}.md td,.md th{border:1px solid #e4dcea;padding:6px 10px}
+table.csv{border-collapse:collapse;font-size:13.5px;width:100%}table.csv td,table.csv th{border-bottom:1px solid #eee;padding:6px 10px;text-align:left;white-space:nowrap}table.csv th{background:#f4f0f7}
+img,video{max-width:100%;display:block;margin:0 auto;border-radius:10px}pre { line-height: 125%; }
+td.linenos .normal { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.hl .hll { background-color: #ffffcc }
+.hl { background: #f0f0f0; }
+.hl .c { color: #60A0B0; font-style: italic } /* Comment */
+.hl .err { border: 1px solid #F00 } /* Error */
+.hl .k { color: #007020; font-weight: bold } /* Keyword */
+.hl .o { color: #666 } /* Operator */
+.hl .ch { color: #60A0B0; font-style: italic } /* Comment.Hashbang */
+.hl .cm { color: #60A0B0; font-style: italic } /* Comment.Multiline */
+.hl .cp { color: #007020 } /* Comment.Preproc */
+.hl .cpf { color: #60A0B0; font-style: italic } /* Comment.PreprocFile */
+.hl .c1 { color: #60A0B0; font-style: italic } /* Comment.Single */
+.hl .cs { color: #60A0B0; background-color: #FFF0F0 } /* Comment.Special */
+.hl .gd { color: #A00000 } /* Generic.Deleted */
+.hl .ge { font-style: italic } /* Generic.Emph */
+.hl .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.hl .gr { color: #F00 } /* Generic.Error */
+.hl .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.hl .gi { color: #00A000 } /* Generic.Inserted */
+.hl .go { color: #888 } /* Generic.Output */
+.hl .gp { color: #C65D09; font-weight: bold } /* Generic.Prompt */
+.hl .gs { font-weight: bold } /* Generic.Strong */
+.hl .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.hl .gt { color: #04D } /* Generic.Traceback */
+.hl .kc { color: #007020; font-weight: bold } /* Keyword.Constant */
+.hl .kd { color: #007020; font-weight: bold } /* Keyword.Declaration */
+.hl .kn { color: #007020; font-weight: bold } /* Keyword.Namespace */
+.hl .kp { color: #007020 } /* Keyword.Pseudo */
+.hl .kr { color: #007020; font-weight: bold } /* Keyword.Reserved */
+.hl .kt { color: #902000 } /* Keyword.Type */
+.hl .m { color: #40A070 } /* Literal.Number */
+.hl .s { color: #4070A0 } /* Literal.String */
+.hl .na { color: #4070A0 } /* Name.Attribute */
+.hl .nb { color: #007020 } /* Name.Builtin */
+.hl .nc { color: #0E84B5; font-weight: bold } /* Name.Class */
+.hl .no { color: #60ADD5 } /* Name.Constant */
+.hl .nd { color: #555; font-weight: bold } /* Name.Decorator */
+.hl .ni { color: #D55537; font-weight: bold } /* Name.Entity */
+.hl .ne { color: #007020 } /* Name.Exception */
+.hl .nf { color: #06287E } /* Name.Function */
+.hl .nl { color: #002070; font-weight: bold } /* Name.Label */
+.hl .nn { color: #0E84B5; font-weight: bold } /* Name.Namespace */
+.hl .nt { color: #062873; font-weight: bold } /* Name.Tag */
+.hl .nv { color: #BB60D5 } /* Name.Variable */
+.hl .ow { color: #007020; font-weight: bold } /* Operator.Word */
+.hl .w { color: #BBB } /* Text.Whitespace */
+.hl .mb { color: #40A070 } /* Literal.Number.Bin */
+.hl .mf { color: #40A070 } /* Literal.Number.Float */
+.hl .mh { color: #40A070 } /* Literal.Number.Hex */
+.hl .mi { color: #40A070 } /* Literal.Number.Integer */
+.hl .mo { color: #40A070 } /* Literal.Number.Oct */
+.hl .sa { color: #4070A0 } /* Literal.String.Affix */
+.hl .sb { color: #4070A0 } /* Literal.String.Backtick */
+.hl .sc { color: #4070A0 } /* Literal.String.Char */
+.hl .dl { color: #4070A0 } /* Literal.String.Delimiter */
+.hl .sd { color: #4070A0; font-style: italic } /* Literal.String.Doc */
+.hl .s2 { color: #4070A0 } /* Literal.String.Double */
+.hl .se { color: #4070A0; font-weight: bold } /* Literal.String.Escape */
+.hl .sh { color: #4070A0 } /* Literal.String.Heredoc */
+.hl .si { color: #70A0D0; font-style: italic } /* Literal.String.Interpol */
+.hl .sx { color: #C65D09 } /* Literal.String.Other */
+.hl .sr { color: #235388 } /* Literal.String.Regex */
+.hl .s1 { color: #4070A0 } /* Literal.String.Single */
+.hl .ss { color: #517918 } /* Literal.String.Symbol */
+.hl .bp { color: #007020 } /* Name.Builtin.Pseudo */
+.hl .fm { color: #06287E } /* Name.Function.Magic */
+.hl .vc { color: #BB60D5 } /* Name.Variable.Class */
+.hl .vg { color: #BB60D5 } /* Name.Variable.Global */
+.hl .vi { color: #BB60D5 } /* Name.Variable.Instance */
+.hl .vm { color: #BB60D5 } /* Name.Variable.Magic */
+.hl .il { color: #40A070 } /* Literal.Number.Integer.Long */</style></head><body>
+<header><b>Projeto 06 · Automação em Python</b><a href="../doc.html">Documentação técnica</a><a href="../../../index.html#projetos">Voltar ao portfólio</a></header>
+<main><h1>relatorios.py</h1><p class="sub">Projeto 06 · Automação em Python</p><div class="box"><div class="hl"><pre><span></span><span class="sd">"""Planilha Excel formatada + envio de alertas (e-mail SMTP e Telegram), com modo seco."""</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">smtplib</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">email.message</span><span class="w"> </span><span class="kn">import</span> <span class="n">EmailMessage</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">requests</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">openpyxl.formatting.rule</span><span class="w"> </span><span class="kn">import</span> <span class="n">CellIsRule</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">openpyxl.styles</span><span class="w"> </span><span class="kn">import</span> <span class="n">Alignment</span><span class="p">,</span> <span class="n">Font</span><span class="p">,</span> <span class="n">PatternFill</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">openpyxl.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_column_letter</span>
+
+<span class="n">log</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s2">"monitor.relatorios"</span><span class="p">)</span>
+<span class="n">HEAD</span> <span class="o">=</span> <span class="n">PatternFill</span><span class="p">(</span><span class="s2">"solid"</span><span class="p">,</span> <span class="n">fgColor</span><span class="o">=</span><span class="s2">"1F3A5F"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_formatar</span><span class="p">(</span><span class="n">ws</span><span class="p">,</span> <span class="n">moeda_cols</span><span class="o">=</span><span class="p">(),</span> <span class="n">pct_cols</span><span class="o">=</span><span class="p">()):</span>
+    <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">ws</span><span class="p">[</span><span class="mi">1</span><span class="p">]:</span>
+        <span class="n">c</span><span class="o">.</span><span class="n">font</span><span class="p">,</span> <span class="n">c</span><span class="o">.</span><span class="n">fill</span><span class="p">,</span> <span class="n">c</span><span class="o">.</span><span class="n">alignment</span> <span class="o">=</span> <span class="n">Font</span><span class="p">(</span><span class="n">bold</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"FFFFFF"</span><span class="p">),</span> <span class="n">HEAD</span><span class="p">,</span> <span class="n">Alignment</span><span class="p">(</span><span class="n">horizontal</span><span class="o">=</span><span class="s2">"center"</span><span class="p">)</span>
+    <span class="n">ws</span><span class="o">.</span><span class="n">freeze_panes</span> <span class="o">=</span> <span class="s2">"A2"</span>
+    <span class="n">ws</span><span class="o">.</span><span class="n">auto_filter</span><span class="o">.</span><span class="n">ref</span> <span class="o">=</span> <span class="n">ws</span><span class="o">.</span><span class="n">dimensions</span>
+    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">col</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">ws</span><span class="o">.</span><span class="n">columns</span><span class="p">,</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="n">largura</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">c</span><span class="o">.</span><span class="n">value</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">))</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">col</span><span class="p">)</span>
+        <span class="n">ws</span><span class="o">.</span><span class="n">column_dimensions</span><span class="p">[</span><span class="n">get_column_letter</span><span class="p">(</span><span class="n">i</span><span class="p">)]</span><span class="o">.</span><span class="n">width</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="mi">45</span><span class="p">,</span> <span class="n">largura</span> <span class="o">+</span> <span class="mi">3</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">nome</span> <span class="ow">in</span> <span class="n">moeda_cols</span> <span class="o">+</span> <span class="n">pct_cols</span><span class="p">:</span>
+        <span class="n">idx</span> <span class="o">=</span> <span class="p">[</span><span class="n">c</span><span class="o">.</span><span class="n">value</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">ws</span><span class="p">[</span><span class="mi">1</span><span class="p">]]</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">nome</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span>
+        <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">ws</span><span class="o">.</span><span class="n">iter_rows</span><span class="p">(</span><span class="n">min_row</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">min_col</span><span class="o">=</span><span class="n">idx</span><span class="p">,</span> <span class="n">max_col</span><span class="o">=</span><span class="n">idx</span><span class="p">):</span>
+            <span class="n">row</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">number_format</span> <span class="o">=</span> <span class="s1">'"R$" #,##0.00'</span> <span class="k">if</span> <span class="n">nome</span> <span class="ow">in</span> <span class="n">moeda_cols</span> <span class="k">else</span> <span class="s1">'0.0"%"'</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">gerar_excel</span><span class="p">(</span><span class="n">caminho</span><span class="p">,</span> <span class="n">atual</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">historico</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">alertas</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">]):</span>
+<span class="w">    </span><span class="sd">"""Abas: Resumo (comparativo entre lojas), Alertas, Preços atuais, Histórico."""</span>
+    <span class="c1"># Comparativo: menor preço por produto entre as lojas</span>
+    <span class="n">disp</span> <span class="o">=</span> <span class="n">atual</span><span class="p">[</span><span class="n">atual</span><span class="p">[</span><span class="s2">"disponivel"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span><span class="p">]</span>
+    <span class="n">pivot</span> <span class="o">=</span> <span class="n">disp</span><span class="o">.</span><span class="n">pivot_table</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="s2">"produto"</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="s2">"loja"</span><span class="p">,</span> <span class="n">values</span><span class="o">=</span><span class="s2">"preco"</span><span class="p">,</span> <span class="n">aggfunc</span><span class="o">=</span><span class="s2">"min"</span><span class="p">)</span>
+    <span class="n">pivot</span><span class="p">[</span><span class="s2">"Menor preço"</span><span class="p">]</span> <span class="o">=</span> <span class="n">pivot</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">pivot</span><span class="p">[</span><span class="s2">"Onde comprar"</span><span class="p">]</span> <span class="o">=</span> <span class="n">pivot</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="s2">"Menor preço"</span><span class="p">)</span><span class="o">.</span><span class="n">idxmin</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">resumo</span> <span class="o">=</span> <span class="n">pivot</span><span class="o">.</span><span class="n">reset_index</span><span class="p">()</span>
+
+    <span class="n">df_alertas</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">alertas</span> <span class="ow">or</span> <span class="p">[],</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"tipo"</span><span class="p">,</span> <span class="s2">"loja"</span><span class="p">,</span> <span class="s2">"sku"</span><span class="p">,</span> <span class="s2">"produto"</span><span class="p">,</span> <span class="s2">"antes"</span><span class="p">,</span> <span class="s2">"agora"</span><span class="p">,</span> <span class="s2">"variacao_pct"</span><span class="p">])</span>
+    <span class="k">with</span> <span class="n">pd</span><span class="o">.</span><span class="n">ExcelWriter</span><span class="p">(</span><span class="n">caminho</span><span class="p">,</span> <span class="n">engine</span><span class="o">=</span><span class="s2">"openpyxl"</span><span class="p">)</span> <span class="k">as</span> <span class="n">xw</span><span class="p">:</span>
+        <span class="n">resumo</span><span class="o">.</span><span class="n">to_excel</span><span class="p">(</span><span class="n">xw</span><span class="p">,</span> <span class="n">sheet_name</span><span class="o">=</span><span class="s2">"Resumo"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="n">df_alertas</span><span class="o">.</span><span class="n">to_excel</span><span class="p">(</span><span class="n">xw</span><span class="p">,</span> <span class="n">sheet_name</span><span class="o">=</span><span class="s2">"Alertas"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="n">atual</span><span class="o">.</span><span class="n">to_excel</span><span class="p">(</span><span class="n">xw</span><span class="p">,</span> <span class="n">sheet_name</span><span class="o">=</span><span class="s2">"Preços atuais"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="n">historico</span><span class="o">.</span><span class="n">to_excel</span><span class="p">(</span><span class="n">xw</span><span class="p">,</span> <span class="n">sheet_name</span><span class="o">=</span><span class="s2">"Histórico"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="n">lojas</span> <span class="o">=</span> <span class="p">[</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">resumo</span><span class="o">.</span><span class="n">columns</span> <span class="k">if</span> <span class="n">c</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"produto"</span><span class="p">,</span> <span class="s2">"Onde comprar"</span><span class="p">)]</span>
+        <span class="n">_formatar</span><span class="p">(</span><span class="n">xw</span><span class="o">.</span><span class="n">sheets</span><span class="p">[</span><span class="s2">"Resumo"</span><span class="p">],</span> <span class="n">moeda_cols</span><span class="o">=</span><span class="nb">tuple</span><span class="p">(</span><span class="n">lojas</span><span class="p">))</span>
+        <span class="n">_formatar</span><span class="p">(</span><span class="n">xw</span><span class="o">.</span><span class="n">sheets</span><span class="p">[</span><span class="s2">"Alertas"</span><span class="p">],</span> <span class="n">moeda_cols</span><span class="o">=</span><span class="p">(</span><span class="s2">"antes"</span><span class="p">,</span> <span class="s2">"agora"</span><span class="p">),</span> <span class="n">pct_cols</span><span class="o">=</span><span class="p">(</span><span class="s2">"variacao_pct"</span><span class="p">,))</span>
+        <span class="n">_formatar</span><span class="p">(</span><span class="n">xw</span><span class="o">.</span><span class="n">sheets</span><span class="p">[</span><span class="s2">"Preços atuais"</span><span class="p">],</span> <span class="n">moeda_cols</span><span class="o">=</span><span class="p">(</span><span class="s2">"preco"</span><span class="p">,))</span>
+        <span class="n">_formatar</span><span class="p">(</span><span class="n">xw</span><span class="o">.</span><span class="n">sheets</span><span class="p">[</span><span class="s2">"Histórico"</span><span class="p">],</span> <span class="n">moeda_cols</span><span class="o">=</span><span class="p">(</span><span class="s2">"preco"</span><span class="p">,))</span>
+        <span class="n">ws</span> <span class="o">=</span> <span class="n">xw</span><span class="o">.</span><span class="n">sheets</span><span class="p">[</span><span class="s2">"Alertas"</span><span class="p">]</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">df_alertas</span><span class="p">):</span>
+            <span class="n">rng</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"G2:G</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">df_alertas</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">"</span>
+            <span class="n">ws</span><span class="o">.</span><span class="n">conditional_formatting</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">rng</span><span class="p">,</span> <span class="n">CellIsRule</span><span class="p">(</span><span class="n">operator</span><span class="o">=</span><span class="s2">"lessThan"</span><span class="p">,</span> <span class="n">formula</span><span class="o">=</span><span class="p">[</span><span class="s2">"0"</span><span class="p">],</span> <span class="n">fill</span><span class="o">=</span><span class="n">PatternFill</span><span class="p">(</span><span class="s2">"solid"</span><span class="p">,</span> <span class="n">fgColor</span><span class="o">=</span><span class="s2">"C6EFCE"</span><span class="p">)))</span>
+            <span class="n">ws</span><span class="o">.</span><span class="n">conditional_formatting</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">rng</span><span class="p">,</span> <span class="n">CellIsRule</span><span class="p">(</span><span class="n">operator</span><span class="o">=</span><span class="s2">"greaterThan"</span><span class="p">,</span> <span class="n">formula</span><span class="o">=</span><span class="p">[</span><span class="s2">"0"</span><span class="p">],</span> <span class="n">fill</span><span class="o">=</span><span class="n">PatternFill</span><span class="p">(</span><span class="s2">"solid"</span><span class="p">,</span> <span class="n">fgColor</span><span class="o">=</span><span class="s2">"FFC7CE"</span><span class="p">)))</span>
+    <span class="n">log</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Planilha salva em </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="n">caminho</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">texto_alertas</span><span class="p">(</span><span class="n">alertas</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">alertas</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"Nenhuma mudança relevante desde a última verificação."</span>
+    <span class="n">linhas</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">alertas</span><span class="p">:</span>
+        <span class="n">var</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">" (</span><span class="si">{</span><span class="n">a</span><span class="p">[</span><span class="s1">'variacao_pct'</span><span class="p">]</span><span class="si">:</span><span class="s2">+.1f</span><span class="si">}</span><span class="s2">%)"</span> <span class="k">if</span> <span class="n">a</span><span class="p">[</span><span class="s2">"variacao_pct"</span><span class="p">]</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="s2">""</span>
+        <span class="n">preco</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"R$ </span><span class="si">{</span><span class="n">a</span><span class="p">[</span><span class="s1">'antes'</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> → R$ </span><span class="si">{</span><span class="n">a</span><span class="p">[</span><span class="s1">'agora'</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span> <span class="k">if</span> <span class="n">a</span><span class="p">[</span><span class="s2">"antes"</span><span class="p">]</span> <span class="ow">and</span> <span class="n">a</span><span class="p">[</span><span class="s2">"agora"</span><span class="p">]</span> <span class="k">else</span> <span class="s2">""</span>
+        <span class="n">linhas</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"• [</span><span class="si">{</span><span class="n">a</span><span class="p">[</span><span class="s1">'tipo'</span><span class="p">]</span><span class="si">}</span><span class="s2">] </span><span class="si">{</span><span class="n">a</span><span class="p">[</span><span class="s1">'produto'</span><span class="p">]</span><span class="si">}</span><span class="s2"> — </span><span class="si">{</span><span class="n">a</span><span class="p">[</span><span class="s1">'loja'</span><span class="p">]</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">preco</span><span class="si">}{</span><span class="n">var</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">alertas</span><span class="p">)</span><span class="si">}</span><span class="s2"> alerta(s):</span><span class="se">\n</span><span class="s2">"</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">linhas</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">enviar</span><span class="p">(</span><span class="n">alertas</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">],</span> <span class="n">cfg</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span> <span class="n">anexo</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Envia por e-mail e/ou Telegram. Sem credenciais, roda em modo seco e só registra no log."""</span>
+    <span class="n">msg</span> <span class="o">=</span> <span class="n">texto_alertas</span><span class="p">(</span><span class="n">alertas</span><span class="p">)</span>
+    <span class="n">canais</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">if</span> <span class="n">cfg</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"email_para"</span><span class="p">)</span> <span class="ow">and</span> <span class="n">os</span><span class="o">.</span><span class="n">getenv</span><span class="p">(</span><span class="s2">"SMTP_HOST"</span><span class="p">):</span>
+        <span class="n">em</span> <span class="o">=</span> <span class="n">EmailMessage</span><span class="p">()</span>
+        <span class="n">em</span><span class="p">[</span><span class="s2">"Subject"</span><span class="p">]</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"[Monitor de preços] </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">alertas</span><span class="p">)</span><span class="si">}</span><span class="s2"> alerta(s)"</span>
+        <span class="n">em</span><span class="p">[</span><span class="s2">"From"</span><span class="p">],</span> <span class="n">em</span><span class="p">[</span><span class="s2">"To"</span><span class="p">]</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"SMTP_USER"</span><span class="p">],</span> <span class="n">cfg</span><span class="p">[</span><span class="s2">"email_para"</span><span class="p">]</span>
+        <span class="n">em</span><span class="o">.</span><span class="n">set_content</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">anexo</span><span class="p">:</span>
+            <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">anexo</span><span class="p">,</span> <span class="s2">"rb"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+                <span class="n">em</span><span class="o">.</span><span class="n">add_attachment</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">(),</span> <span class="n">maintype</span><span class="o">=</span><span class="s2">"application"</span><span class="p">,</span> <span class="n">subtype</span><span class="o">=</span><span class="s2">"vnd.openxmlformats-officedocument.spreadsheetml.sheet"</span><span class="p">,</span> <span class="n">filename</span><span class="o">=</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">basename</span><span class="p">(</span><span class="n">anexo</span><span class="p">))</span>
+        <span class="k">with</span> <span class="n">smtplib</span><span class="o">.</span><span class="n">SMTP_SSL</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"SMTP_HOST"</span><span class="p">],</span> <span class="nb">int</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">getenv</span><span class="p">(</span><span class="s2">"SMTP_PORT"</span><span class="p">,</span> <span class="mi">465</span><span class="p">)))</span> <span class="k">as</span> <span class="n">s</span><span class="p">:</span>
+            <span class="n">s</span><span class="o">.</span><span class="n">login</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"SMTP_USER"</span><span class="p">],</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"SMTP_PASS"</span><span class="p">])</span>
+            <span class="n">s</span><span class="o">.</span><span class="n">send_message</span><span class="p">(</span><span class="n">em</span><span class="p">)</span>
+        <span class="n">canais</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"e-mail"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">cfg</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"telegram"</span><span class="p">)</span> <span class="ow">and</span> <span class="n">os</span><span class="o">.</span><span class="n">getenv</span><span class="p">(</span><span class="s2">"TELEGRAM_TOKEN"</span><span class="p">)</span> <span class="ow">and</span> <span class="n">alertas</span><span class="p">:</span>
+        <span class="n">requests</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="sa">f</span><span class="s2">"https://api.telegram.org/bot</span><span class="si">{</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s1">'TELEGRAM_TOKEN'</span><span class="p">]</span><span class="si">}</span><span class="s2">/sendMessage"</span><span class="p">,</span>
+                      <span class="n">json</span><span class="o">=</span><span class="p">{</span><span class="s2">"chat_id"</span><span class="p">:</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"TELEGRAM_CHAT_ID"</span><span class="p">],</span> <span class="s2">"text"</span><span class="p">:</span> <span class="n">msg</span><span class="p">},</span> <span class="n">timeout</span><span class="o">=</span><span class="mi">15</span><span class="p">)</span><span class="o">.</span><span class="n">raise_for_status</span><span class="p">()</span>
+        <span class="n">canais</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"telegram"</span><span class="p">)</span>
+    <span class="n">log</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Alertas </span><span class="si">%s</span><span class="s2">:</span><span class="se">\n</span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"enviados via "</span> <span class="o">+</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">canais</span><span class="p">)</span> <span class="k">if</span> <span class="n">canais</span> <span class="k">else</span> <span class="s2">"(modo seco, nada enviado)"</span><span class="p">,</span> <span class="n">msg</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">msg</span>
+</pre></div>
+</div></main></body></html>

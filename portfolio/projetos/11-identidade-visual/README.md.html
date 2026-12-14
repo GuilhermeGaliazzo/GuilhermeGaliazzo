@@ -1,0 +1,183 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>README.md</title>
+<style>body{margin:0;font:16px/1.6 system-ui,-apple-system,Segoe UI,Inter,sans-serif;background:#f7f5f9;color:#1d1622}
+header{background:#1a0f1f;color:#fff;padding:14px max(4vw,16px);display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+header b{margin-right:auto;font-size:15px}header a{color:#ff8fa3;font-weight:600;text-decoration:none;font-size:15px}
+main{max-width:1000px;margin:0 auto;padding:28px max(4vw,16px) 60px}h1{font-size:26px;margin:0 0 4px}.sub{color:#6b5e74;margin:0 0 20px;font-size:14px}
+.box{background:#fff;border:1px solid #e4dcea;border-radius:12px;overflow:auto}pre{margin:0;padding:18px;font:13.5px/1.55 ui-monospace,Menlo,Consolas,monospace}
+.md{padding:8px 26px}.md pre{background:#f4f0f7;border-radius:8px}.md code{background:#f4f0f7;padding:1px 5px;border-radius:4px}.md table{border-collapse:collapse}.md td,.md th{border:1px solid #e4dcea;padding:6px 10px}
+table.csv{border-collapse:collapse;font-size:13.5px;width:100%}table.csv td,table.csv th{border-bottom:1px solid #eee;padding:6px 10px;text-align:left;white-space:nowrap}table.csv th{background:#f4f0f7}
+img,video{max-width:100%;display:block;margin:0 auto;border-radius:10px}pre { line-height: 125%; }
+td.linenos .normal { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.hl .hll { background-color: #ffffcc }
+.hl { background: #f0f0f0; }
+.hl .c { color: #60A0B0; font-style: italic } /* Comment */
+.hl .err { border: 1px solid #F00 } /* Error */
+.hl .k { color: #007020; font-weight: bold } /* Keyword */
+.hl .o { color: #666 } /* Operator */
+.hl .ch { color: #60A0B0; font-style: italic } /* Comment.Hashbang */
+.hl .cm { color: #60A0B0; font-style: italic } /* Comment.Multiline */
+.hl .cp { color: #007020 } /* Comment.Preproc */
+.hl .cpf { color: #60A0B0; font-style: italic } /* Comment.PreprocFile */
+.hl .c1 { color: #60A0B0; font-style: italic } /* Comment.Single */
+.hl .cs { color: #60A0B0; background-color: #FFF0F0 } /* Comment.Special */
+.hl .gd { color: #A00000 } /* Generic.Deleted */
+.hl .ge { font-style: italic } /* Generic.Emph */
+.hl .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.hl .gr { color: #F00 } /* Generic.Error */
+.hl .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.hl .gi { color: #00A000 } /* Generic.Inserted */
+.hl .go { color: #888 } /* Generic.Output */
+.hl .gp { color: #C65D09; font-weight: bold } /* Generic.Prompt */
+.hl .gs { font-weight: bold } /* Generic.Strong */
+.hl .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.hl .gt { color: #04D } /* Generic.Traceback */
+.hl .kc { color: #007020; font-weight: bold } /* Keyword.Constant */
+.hl .kd { color: #007020; font-weight: bold } /* Keyword.Declaration */
+.hl .kn { color: #007020; font-weight: bold } /* Keyword.Namespace */
+.hl .kp { color: #007020 } /* Keyword.Pseudo */
+.hl .kr { color: #007020; font-weight: bold } /* Keyword.Reserved */
+.hl .kt { color: #902000 } /* Keyword.Type */
+.hl .m { color: #40A070 } /* Literal.Number */
+.hl .s { color: #4070A0 } /* Literal.String */
+.hl .na { color: #4070A0 } /* Name.Attribute */
+.hl .nb { color: #007020 } /* Name.Builtin */
+.hl .nc { color: #0E84B5; font-weight: bold } /* Name.Class */
+.hl .no { color: #60ADD5 } /* Name.Constant */
+.hl .nd { color: #555; font-weight: bold } /* Name.Decorator */
+.hl .ni { color: #D55537; font-weight: bold } /* Name.Entity */
+.hl .ne { color: #007020 } /* Name.Exception */
+.hl .nf { color: #06287E } /* Name.Function */
+.hl .nl { color: #002070; font-weight: bold } /* Name.Label */
+.hl .nn { color: #0E84B5; font-weight: bold } /* Name.Namespace */
+.hl .nt { color: #062873; font-weight: bold } /* Name.Tag */
+.hl .nv { color: #BB60D5 } /* Name.Variable */
+.hl .ow { color: #007020; font-weight: bold } /* Operator.Word */
+.hl .w { color: #BBB } /* Text.Whitespace */
+.hl .mb { color: #40A070 } /* Literal.Number.Bin */
+.hl .mf { color: #40A070 } /* Literal.Number.Float */
+.hl .mh { color: #40A070 } /* Literal.Number.Hex */
+.hl .mi { color: #40A070 } /* Literal.Number.Integer */
+.hl .mo { color: #40A070 } /* Literal.Number.Oct */
+.hl .sa { color: #4070A0 } /* Literal.String.Affix */
+.hl .sb { color: #4070A0 } /* Literal.String.Backtick */
+.hl .sc { color: #4070A0 } /* Literal.String.Char */
+.hl .dl { color: #4070A0 } /* Literal.String.Delimiter */
+.hl .sd { color: #4070A0; font-style: italic } /* Literal.String.Doc */
+.hl .s2 { color: #4070A0 } /* Literal.String.Double */
+.hl .se { color: #4070A0; font-weight: bold } /* Literal.String.Escape */
+.hl .sh { color: #4070A0 } /* Literal.String.Heredoc */
+.hl .si { color: #70A0D0; font-style: italic } /* Literal.String.Interpol */
+.hl .sx { color: #C65D09 } /* Literal.String.Other */
+.hl .sr { color: #235388 } /* Literal.String.Regex */
+.hl .s1 { color: #4070A0 } /* Literal.String.Single */
+.hl .ss { color: #517918 } /* Literal.String.Symbol */
+.hl .bp { color: #007020 } /* Name.Builtin.Pseudo */
+.hl .fm { color: #06287E } /* Name.Function.Magic */
+.hl .vc { color: #BB60D5 } /* Name.Variable.Class */
+.hl .vg { color: #BB60D5 } /* Name.Variable.Global */
+.hl .vi { color: #BB60D5 } /* Name.Variable.Instance */
+.hl .vm { color: #BB60D5 } /* Name.Variable.Magic */
+.hl .il { color: #40A070 } /* Literal.Number.Integer.Long */</style></head><body>
+<header><b>Projeto 11 · Identidade visual</b><a href="doc.html">Documentação técnica</a><a href="../../index.html#projetos">Voltar ao portfólio</a></header>
+<main><h1>README.md</h1><p class="sub">Projeto 11 · Identidade visual</p><div class="box md"><h1>11 · Identidade visual e manual de marca: Doces da Vila</h1>
+<blockquote>
+<p><strong>Categoria:</strong> Design gráfico / Logo / Branding · <strong>Tipo:</strong> projeto conceitual · <strong>Marca:</strong> fictícia</p>
+</blockquote>
+<h2>1. Briefing</h2>
+<p><em>Graphic design</em> e <em>logo design</em> seguem entre as habilidades mais contratadas na Upwork em 2026, e Workana e 99Freelas recebem pedidos diários de "logo + identidade para pequeno negócio". Simulei o pedido de uma <strong>confeitaria artesanal de bairro</strong> que vende por Instagram e iFood e quer parecer "caseira, mas profissional". É a mesma empresa usada como exemplo na planilha AECR (projeto 07).</p>
+<h2>2. Entregáveis</h2>
+<pre><code>11-identidade-visual/
+├── manual-de-marca.html        # manual completo (conceito, variações, cores, contraste, tipografia, aplicações, usos proibidos)
+├── logos/
+│   ├── logo-horizontal.svg     # principal
+│   ├── logo-vertical.svg
+│   ├── logo-negativo.svg       # fundo escuro
+│   ├── logo-monocromatico.svg  # 1 cor: carimbo, gravação a laser
+│   ├── icone.svg               # avatar, favicon
+│   └── mockup-*.svg            # cartão (frente/verso), post 1080×1080, adesivo de embalagem
+└── gerar_marca.py              # gera tudo a partir de um único desenho
+</code></pre>
+<h2>3. Processo criativo</h2>
+<ol>
+<li><strong>Palavras-chave da marca:</strong> afeto, bairro, feito em casa, capricho, alegria.</li>
+<li><strong>Conceito:</strong> juntar "doce" e "vila" num só símbolo: uma <strong>casinha com telhado de glacê escorrendo</strong> e porta em arco com coração.</li>
+<li><strong>Forma:</strong> cantos arredondados e gotas irregulares de cobertura, para soar artesanal e não industrial.</li>
+<li><strong>Cor:</strong> framboesa (apetite e energia), chocolate (base sóbria e legível), creme (fundo de papel de confeitaria), pistache e caramelo como acentos.</li>
+<li><strong>Tipografia:</strong> serifada nos títulos (tradição, receita de família) + Inter nos textos (legibilidade em celular).</li>
+</ol>
+<h2>4. Decisões técnicas</h2>
+<ul>
+<li><strong>Logo desenhado em código (coordenadas SVG):</strong> todas as variações e mockups saem do mesmo desenho, então é impossível uma versão ficar diferente da outra. SVG escala sem perder qualidade, do favicon à fachada.</li>
+<li><strong>Contraste calculado pela fórmula WCAG 2.x</strong> (luminância relativa), não "no olho". Resultado real:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Combinação</th>
+<th>Contraste</th>
+<th>Veredito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chocolate sobre creme</td>
+<td>11,5:1</td>
+<td>AAA: texto corrido</td>
+</tr>
+<tr>
+<td>Framboesa sobre creme (e o inverso)</td>
+<td>4,6:1</td>
+<td>AA: botões e destaques</td>
+</tr>
+<tr>
+<td>Chocolate sobre pistache</td>
+<td>6,0:1</td>
+<td>AA</td>
+</tr>
+<tr>
+<td>Chocolate sobre caramelo</td>
+<td>5,6:1</td>
+<td>AA: selos de preço</td>
+</tr>
+<tr>
+<td><strong>Caramelo sobre creme</strong></td>
+<td><strong>2,1:1</strong></td>
+<td><strong>Evitar</strong>: caramelo só como fundo, nunca como cor de texto</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>CMYK aproximado</strong> de cada cor, para a gráfica. Na produção real, as cores seriam conferidas com prova impressa ou escala Pantone.</li>
+<li><strong>Seção "o que não fazer"</strong> gerada a partir do logo real (distorção, cores trocadas, fundo sem contraste, ordem invertida). É a parte do manual que mais evita erro do cliente.</li>
+</ul>
+<h2>5. Revisão feita</h2>
+<p>Na primeira renderização, o texto do logo horizontal ficava cortado ("Doces da Vi") porque a área do SVG era estreita para a fonte. Aumentei a área de 420 para 490 px e ajustei o tamanho da fonte; conferi todas as variações e mockups de novo.</p>
+<h2>6. Observação</h2>
+<p>No manual, o texto do logo usa fontes do sistema (Georgia/Inter). Na entrega final ao cliente, o texto seria <strong>convertido em curvas</strong> (Inkscape/Illustrator) para aparecer idêntico em qualquer computador, e o pacote incluiria PNG em várias resoluções e PDF vetorial para gráfica.</p>
+<h2>Tempo e valor</h2>
+<table>
+<thead>
+<tr>
+<th>Medida</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tempo de produção registrado (com IA, relógio do ambiente)</td>
+<td><strong>1,7 min</strong></td>
+</tr>
+<tr>
+<td>Estimativa para um freelancer sem IA <em>(estimativa própria)</em></td>
+<td>15–25 h</td>
+</tr>
+<tr>
+<td>Faixa de mercado no Brasil</td>
+<td>R$ 1.500 – R$ 3.500 por projeto (<a href="https://www.freelasemcrise.com.br/quanto-cobrar/criar-identidade-visual">fonte</a>)</td>
+</tr>
+</tbody>
+</table>
+<p>O tempo registrado cobre a construção, os testes e a documentação deste projeto, mas não a pesquisa inicial de vagas, que foi feita uma vez para todos. A estimativa sem IA é uma referência de ordem de grandeza, não uma medição.</p></div></main></body></html>

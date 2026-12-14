@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://prumoseg.example/sitemap.xml

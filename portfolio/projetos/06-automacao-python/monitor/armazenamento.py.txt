@@ -1,0 +1,63 @@
+"""Histórico em SQLite e detecção de mudanças entre execuções."""
+from __future__ import annotations
+
+import sqlite3
+from dataclasses import asdict
+from datetime import datetime
+from pathlib import Path
+
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS execucoes (id INTEGER PRIMARY KEY, inicio TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS precos (
+  execucao_id INTEGER REFERENCES execucoes(id), loja TEXT, sku TEXT, nome TEXT,
+  preco REAL, disponivel INTEGER, url TEXT,
+  PRIMARY KEY (execucao_id, loja, sku));
+CREATE INDEX IF NOT EXISTS ix_precos_sku ON precos(loja, sku);
+"""
+
+
+class Historico:
+    def __init__(self, caminho: str | Path):
+        Path(caminho).parent.mkdir(parents=True, exist_ok=True)
+        self.db = sqlite3.connect(caminho)
+        self.db.row_factory = sqlite3.Row
+        self.db.executescript(SCHEMA)
+
+    def salvar(self, itens, quando: datetime | None = None) -> int:
+        cur = self.db.execute("INSERT INTO execucoes(inicio) VALUES (?)", ((quando or datetime.now()).isoformat(timespec="seconds"),))
+        ex = cur.lastrowid
+        self.db.executemany(
+            "INSERT OR REPLACE INTO precos VALUES (:ex,:loja,:sku,:nome,:preco,:disponivel,:url)",
+            [{"ex": ex, **asdict(i)} for i in itens])
+        self.db.commit()
+        return ex
+
+    def comparar(self, ex_atual: int, alerta_cfg: dict) -> list[dict]:
+        """Compara a execução atual com a anterior e devolve a lista de alertas."""
+        ant = self.db.execute("SELECT max(id) FROM execucoes WHERE id < ?", (ex_atual,)).fetchone()[0]
+        if ant is None:
+            return []
+        rows = self.db.execute("""
+          SELECT a.loja, a.sku, a.nome, b.preco AS antes, a.preco AS agora,
+                 b.disponivel AS disp_antes, a.disponivel AS disp_agora
+          FROM precos a JOIN precos b ON a.loja=b.loja AND a.sku=b.sku
+          WHERE a.execucao_id=? AND b.execucao_id=?""", (ex_atual, ant)).fetchall()
+        alertas = []
+        for r in rows:
+            base = {"loja": r["loja"], "sku": r["sku"], "produto": r["nome"], "antes": r["antes"], "agora": r["agora"]}
+            if r["disp_antes"] and not r["disp_agora"] and alerta_cfg["avisar_esgotado"]:
+                alertas.append({**base, "tipo": "ESGOTOU", "variacao_pct": None})
+            elif not r["disp_antes"] and r["disp_agora"]:
+                alertas.append({**base, "tipo": "VOLTOU AO ESTOQUE", "variacao_pct": None})
+            if r["antes"] and r["agora"]:
+                var = (r["agora"] / r["antes"] - 1) * 100
+                if var <= -alerta_cfg["queda_minima_pct"]:
+                    alertas.append({**base, "tipo": "QUEDA DE PREÇO", "variacao_pct": round(var, 1)})
+                elif var >= alerta_cfg["alta_minima_pct"]:
+                    alertas.append({**base, "tipo": "ALTA DE PREÇO", "variacao_pct": round(var, 1)})
+        return alertas
+
+    def historico_df(self):
+        import pandas as pd
+        return pd.read_sql_query("""SELECT e.inicio AS data, p.loja, p.sku, p.nome AS produto, p.preco, p.disponivel
+                                    FROM precos p JOIN execucoes e ON e.id=p.execucao_id ORDER BY e.id, p.loja, p.sku""", self.db)

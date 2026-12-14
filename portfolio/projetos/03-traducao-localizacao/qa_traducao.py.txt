@@ -1,0 +1,115 @@
+#!/usr/bin/env python3
+"""QA automático de localização (i18n) — compara origem e tradução em JSON.
+
+Verificações:
+  1. Chaves faltando ou sobrando
+  2. Placeholders preservados ({min}, {user}, ICU plural {count, plural, ...})
+  3. Strings não traduzidas (idênticas à origem, exceto lista de exceções)
+  4. Limite de caracteres em rótulos de interface (*.label)
+  5. Consistência terminológica com o glossário (termo EN presente -> termo PT presente)
+  6. Pontuação final e espaços duplicados
+  7. Expansão de texto (PT costuma ser 15–30% maior que EN)
+
+Uso:  python3 qa_traducao.py source/en.json output/pt-BR.json glossario.csv [--html relatorio.html]
+Saída: código 0 se não houver erros (avisos não bloqueiam) — pronto para CI.
+"""
+from __future__ import annotations
+
+import csv
+import html
+import json
+import re
+import sys
+from pathlib import Path
+
+LABEL_LIMIT = 24
+SAME_OK = {"app.title", "units.bar", "units.seconds", "units.hertz"}
+PH = re.compile(r"\{(\w+)(?:,\s*plural)?")
+
+
+def placeholders(s: str) -> list[str]:
+    return sorted(PH.findall(s))
+
+
+def check(src: dict, tgt: dict, glossary: list[dict]) -> list[dict]:
+    issues = []
+    add = lambda key, sev, kind, msg: issues.append({"key": key, "sev": sev, "kind": kind, "msg": msg})
+    src = {k: v for k, v in src.items() if not k.startswith("_")}
+    tgt = {k: v for k, v in tgt.items() if not k.startswith("_")}
+
+    for k in src.keys() - tgt.keys():
+        add(k, "erro", "chave", "Chave ausente na tradução")
+    for k in tgt.keys() - src.keys():
+        add(k, "aviso", "chave", "Chave extra na tradução")
+
+    for k in src.keys() & tgt.keys():
+        s, t = src[k], tgt[k]
+        if placeholders(s) != placeholders(t):
+            add(k, "erro", "placeholder", f"Origem {placeholders(s)} ≠ tradução {placeholders(t)}")
+        if s == t and k not in SAME_OK:
+            add(k, "aviso", "não traduzido", "Texto idêntico à origem")
+        if k.endswith(".label") and len(t) > LABEL_LIMIT:
+            add(k, "erro", "tamanho", f"{len(t)} caracteres (limite {LABEL_LIMIT}): “{t}”")
+        if s.rstrip()[-1:] in ".?!…" and t.rstrip()[-1:] != s.rstrip()[-1:]:
+            add(k, "aviso", "pontuação", f"Origem termina com “{s.rstrip()[-1]}”, tradução não")
+        if "  " in t:
+            add(k, "aviso", "espaço", "Espaço duplo")
+        for g in (glossary if k not in SAME_OK else []):  # nomes de produto/unidades ficam fora
+            if re.search(rf"\b{re.escape(g['termo_en'])}\b", s, re.I):
+                alts = g["termo_pt"].split("|")
+                if not any(a.lower() in t.lower() for a in alts):
+                    add(k, "erro", "glossário", f"“{g['termo_en']}” deveria virar “{g['termo_pt']}”")
+    return sorted(issues, key=lambda i: (i["sev"] != "erro", i["key"]))
+
+
+def stats(src: dict, tgt: dict) -> dict:
+    keys = [k for k in src if not k.startswith("_")]
+    wsrc = sum(len(src[k].split()) for k in keys)
+    csrc = sum(len(src[k]) for k in keys)
+    ctgt = sum(len(tgt.get(k, "")) for k in keys)
+    return {"strings": len(keys), "palavras_origem": wsrc, "expansao_pct": round((ctgt / csrc - 1) * 100, 1)}
+
+
+def html_report(src, tgt, issues, st, out: Path):
+    by_key = {}
+    for i in issues:
+        by_key.setdefault(i["key"], []).append(i)
+    rows = []
+    for k, v in src.items():
+        if k.startswith("_"):
+            continue
+        tags = "".join(f'<span class="b {i["sev"]}">{html.escape(i["kind"])}: {html.escape(i["msg"])}</span>' for i in by_key.get(k, []))
+        rows.append(f"<tr><td class=k>{html.escape(k)}</td><td>{html.escape(v)}</td><td>{html.escape(tgt.get(k, ''))}{tags}</td></tr>")
+    errs = sum(i["sev"] == "erro" for i in issues)
+    out.write_text(f"""<!DOCTYPE html><html lang=pt-BR><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Relatório de QA — tradução EN→PT-BR</title><style>
+body{{font:15px/1.5 system-ui,sans-serif;margin:0;color:#1d2433;background:#f6f7fb}}header{{background:#1d2433;color:#fff;padding:1.5rem 2rem}}
+h1{{margin:0 0 .3rem;font-size:1.4rem}}.kpis{{display:flex;gap:1rem;flex-wrap:wrap;padding:1rem 2rem}}.kpi{{background:#fff;border-radius:10px;padding:.8rem 1.2rem;box-shadow:0 1px 3px #0001}}
+.kpi b{{display:block;font-size:1.5rem}}table{{border-collapse:collapse;width:calc(100% - 4rem);margin:0 2rem 2rem;background:#fff}}
+th,td{{text-align:left;vertical-align:top;padding:.6rem .8rem;border-bottom:1px solid #e6e8ef}}th{{background:#eef0f6;position:sticky;top:0}}
+.k{{font-family:ui-monospace,monospace;font-size:.8rem;color:#6b7280;white-space:nowrap}}.b{{display:block;margin-top:.3rem;font-size:.78rem;padding:.15rem .5rem;border-radius:6px}}
+.erro{{background:#fde2e1;color:#9b1c1c}}.aviso{{background:#fff4d6;color:#8a5a00}}</style>
+<header><h1>Relatório de QA — FlowSense EN → PT-BR</h1><div>Gerado por qa_traducao.py</div></header>
+<div class=kpis><div class=kpi><b>{st['strings']}</b>strings</div><div class=kpi><b>{st['palavras_origem']}</b>palavras na origem</div>
+<div class=kpi><b>{st['expansao_pct']}%</b>expansão de texto</div><div class=kpi><b>{errs}</b>erros</div><div class=kpi><b>{len(issues)-errs}</b>avisos</div></div>
+<table><tr><th>Chave</th><th>Inglês (origem)</th><th>Português (tradução)</th></tr>{''.join(rows)}</table></html>""", encoding="utf-8")
+
+
+def main(argv):
+    src = json.loads(Path(argv[1]).read_text(encoding="utf-8"))
+    tgt = json.loads(Path(argv[2]).read_text(encoding="utf-8"))
+    with open(argv[3], encoding="utf-8") as f:
+        glossary = list(csv.DictReader(f))
+    issues = check(src, tgt, glossary)
+    st = stats(src, tgt)
+    for i in issues:
+        print(f"[{i['sev'].upper():5}] {i['key']:28} {i['kind']:14} {i['msg']}")
+    errs = sum(i["sev"] == "erro" for i in issues)
+    print(f"\n{st['strings']} strings · {st['palavras_origem']} palavras · expansão {st['expansao_pct']}% · {errs} erro(s), {len(issues)-errs} aviso(s)")
+    if "--html" in argv:
+        html_report(src, tgt, issues, st, Path(argv[argv.index("--html") + 1]))
+    return 1 if errs else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

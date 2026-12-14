@@ -1,0 +1,223 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>bot.py.txt</title>
+<style>body{margin:0;font:16px/1.6 system-ui,-apple-system,Segoe UI,Inter,sans-serif;background:#f7f5f9;color:#1d1622}
+header{background:#1a0f1f;color:#fff;padding:14px max(4vw,16px);display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+header b{margin-right:auto;font-size:15px}header a{color:#ff8fa3;font-weight:600;text-decoration:none;font-size:15px}
+main{max-width:1000px;margin:0 auto;padding:28px max(4vw,16px) 60px}h1{font-size:26px;margin:0 0 4px}.sub{color:#6b5e74;margin:0 0 20px;font-size:14px}
+.box{background:#fff;border:1px solid #e4dcea;border-radius:12px;overflow:auto}pre{margin:0;padding:18px;font:13.5px/1.55 ui-monospace,Menlo,Consolas,monospace}
+.md{padding:8px 26px}.md pre{background:#f4f0f7;border-radius:8px}.md code{background:#f4f0f7;padding:1px 5px;border-radius:4px}.md table{border-collapse:collapse}.md td,.md th{border:1px solid #e4dcea;padding:6px 10px}
+table.csv{border-collapse:collapse;font-size:13.5px;width:100%}table.csv td,table.csv th{border-bottom:1px solid #eee;padding:6px 10px;text-align:left;white-space:nowrap}table.csv th{background:#f4f0f7}
+img,video{max-width:100%;display:block;margin:0 auto;border-radius:10px}pre { line-height: 125%; }
+td.linenos .normal { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.hl .hll { background-color: #ffffcc }
+.hl { background: #f0f0f0; }
+.hl .c { color: #60A0B0; font-style: italic } /* Comment */
+.hl .err { border: 1px solid #F00 } /* Error */
+.hl .k { color: #007020; font-weight: bold } /* Keyword */
+.hl .o { color: #666 } /* Operator */
+.hl .ch { color: #60A0B0; font-style: italic } /* Comment.Hashbang */
+.hl .cm { color: #60A0B0; font-style: italic } /* Comment.Multiline */
+.hl .cp { color: #007020 } /* Comment.Preproc */
+.hl .cpf { color: #60A0B0; font-style: italic } /* Comment.PreprocFile */
+.hl .c1 { color: #60A0B0; font-style: italic } /* Comment.Single */
+.hl .cs { color: #60A0B0; background-color: #FFF0F0 } /* Comment.Special */
+.hl .gd { color: #A00000 } /* Generic.Deleted */
+.hl .ge { font-style: italic } /* Generic.Emph */
+.hl .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.hl .gr { color: #F00 } /* Generic.Error */
+.hl .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.hl .gi { color: #00A000 } /* Generic.Inserted */
+.hl .go { color: #888 } /* Generic.Output */
+.hl .gp { color: #C65D09; font-weight: bold } /* Generic.Prompt */
+.hl .gs { font-weight: bold } /* Generic.Strong */
+.hl .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.hl .gt { color: #04D } /* Generic.Traceback */
+.hl .kc { color: #007020; font-weight: bold } /* Keyword.Constant */
+.hl .kd { color: #007020; font-weight: bold } /* Keyword.Declaration */
+.hl .kn { color: #007020; font-weight: bold } /* Keyword.Namespace */
+.hl .kp { color: #007020 } /* Keyword.Pseudo */
+.hl .kr { color: #007020; font-weight: bold } /* Keyword.Reserved */
+.hl .kt { color: #902000 } /* Keyword.Type */
+.hl .m { color: #40A070 } /* Literal.Number */
+.hl .s { color: #4070A0 } /* Literal.String */
+.hl .na { color: #4070A0 } /* Name.Attribute */
+.hl .nb { color: #007020 } /* Name.Builtin */
+.hl .nc { color: #0E84B5; font-weight: bold } /* Name.Class */
+.hl .no { color: #60ADD5 } /* Name.Constant */
+.hl .nd { color: #555; font-weight: bold } /* Name.Decorator */
+.hl .ni { color: #D55537; font-weight: bold } /* Name.Entity */
+.hl .ne { color: #007020 } /* Name.Exception */
+.hl .nf { color: #06287E } /* Name.Function */
+.hl .nl { color: #002070; font-weight: bold } /* Name.Label */
+.hl .nn { color: #0E84B5; font-weight: bold } /* Name.Namespace */
+.hl .nt { color: #062873; font-weight: bold } /* Name.Tag */
+.hl .nv { color: #BB60D5 } /* Name.Variable */
+.hl .ow { color: #007020; font-weight: bold } /* Operator.Word */
+.hl .w { color: #BBB } /* Text.Whitespace */
+.hl .mb { color: #40A070 } /* Literal.Number.Bin */
+.hl .mf { color: #40A070 } /* Literal.Number.Float */
+.hl .mh { color: #40A070 } /* Literal.Number.Hex */
+.hl .mi { color: #40A070 } /* Literal.Number.Integer */
+.hl .mo { color: #40A070 } /* Literal.Number.Oct */
+.hl .sa { color: #4070A0 } /* Literal.String.Affix */
+.hl .sb { color: #4070A0 } /* Literal.String.Backtick */
+.hl .sc { color: #4070A0 } /* Literal.String.Char */
+.hl .dl { color: #4070A0 } /* Literal.String.Delimiter */
+.hl .sd { color: #4070A0; font-style: italic } /* Literal.String.Doc */
+.hl .s2 { color: #4070A0 } /* Literal.String.Double */
+.hl .se { color: #4070A0; font-weight: bold } /* Literal.String.Escape */
+.hl .sh { color: #4070A0 } /* Literal.String.Heredoc */
+.hl .si { color: #70A0D0; font-style: italic } /* Literal.String.Interpol */
+.hl .sx { color: #C65D09 } /* Literal.String.Other */
+.hl .sr { color: #235388 } /* Literal.String.Regex */
+.hl .s1 { color: #4070A0 } /* Literal.String.Single */
+.hl .ss { color: #517918 } /* Literal.String.Symbol */
+.hl .bp { color: #007020 } /* Name.Builtin.Pseudo */
+.hl .fm { color: #06287E } /* Name.Function.Magic */
+.hl .vc { color: #BB60D5 } /* Name.Variable.Class */
+.hl .vg { color: #BB60D5 } /* Name.Variable.Global */
+.hl .vi { color: #BB60D5 } /* Name.Variable.Instance */
+.hl .vm { color: #BB60D5 } /* Name.Variable.Magic */
+.hl .il { color: #40A070 } /* Literal.Number.Integer.Long */</style></head><body>
+<header><b>Projeto 09 · Chatbot com IA</b><a href="../doc.html">Documentação técnica</a><a href="../../../index.html#projetos">Voltar ao portfólio</a></header>
+<main><h1>bot.py</h1><p class="sub">Projeto 09 · Chatbot com IA</p><div class="box"><div class="hl"><pre><span></span><span class="sd">"""Cérebro do bot: roteamento de intenções + fluxo de captura de lead + RAG + passagem para humano."""</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sqlite3</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">.kb</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseConhecimento</span><span class="p">,</span> <span class="n">tokens</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.llm</span><span class="w"> </span><span class="kn">import</span> <span class="n">Provider</span><span class="p">,</span> <span class="n">criar_provider</span>
+
+<span class="n">LIMIAR_RELEVANCIA</span> <span class="o">=</span> <span class="mf">2.0</span>   <span class="c1"># abaixo disso a base não sabe responder -&gt; humano</span>
+
+<span class="n">INTENCOES</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"humano"</span><span class="p">:</span> <span class="sa">r</span><span class="s2">"\b(atendente|humano|pessoa|falar com alguem|falar com alguém|reclama)"</span><span class="p">,</span>
+    <span class="s2">"orcamento"</span><span class="p">:</span> <span class="sa">r</span><span class="s2">"\b(orcamento|orçamento|agendar|agenda|marcar|visita)\b"</span><span class="p">,</span>
+    <span class="s2">"saudacao"</span><span class="p">:</span> <span class="sa">r</span><span class="s2">"^\s*(oi|ola|olá|bom dia|boa tarde|boa noite|e ai|eai|opa)\b[\s!.?]*$"</span><span class="p">,</span>
+    <span class="s2">"cancelar"</span><span class="p">:</span> <span class="sa">r</span><span class="s2">"^\s*(cancelar|sair|parar)\s*$"</span><span class="p">,</span>
+<span class="p">}</span>
+<span class="n">ETAPAS_LEAD</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">(</span><span class="s2">"nome"</span><span class="p">,</span> <span class="s2">"Ótimo! Para agendar, qual é o seu *nome*?"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"equipamento"</span><span class="p">,</span> <span class="s2">"Qual equipamento precisa de atendimento? (ex.: split 12 mil BTUs, geladeira, câmara fria)"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"problema"</span><span class="p">,</span> <span class="s2">"Me conta rapidinho o que está acontecendo com ele."</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"bairro"</span><span class="p">,</span> <span class="s2">"Em qual *bairro* e cidade fica o atendimento?"</span><span class="p">),</span>
+<span class="p">]</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Bot</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">kb_path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">,</span> <span class="n">db_path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span> <span class="o">=</span> <span class="s2">":memory:"</span><span class="p">,</span> <span class="n">provider</span><span class="p">:</span> <span class="n">Provider</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">kb</span> <span class="o">=</span> <span class="n">BaseConhecimento</span><span class="p">(</span><span class="n">kb_path</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">llm</span> <span class="o">=</span> <span class="n">provider</span> <span class="ow">or</span> <span class="n">criar_provider</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">db</span> <span class="o">=</span> <span class="n">sqlite3</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="n">db_path</span><span class="p">,</span> <span class="n">check_same_thread</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">db</span><span class="o">.</span><span class="n">executescript</span><span class="p">(</span><span class="s2">"""</span>
+<span class="s2">          CREATE TABLE IF NOT EXISTS mensagens(ts REAL, usuario TEXT, papel TEXT, texto TEXT, intencao TEXT, score REAL);</span>
+<span class="s2">          CREATE TABLE IF NOT EXISTS estados(usuario TEXT PRIMARY KEY, dados TEXT);</span>
+<span class="s2">          CREATE TABLE IF NOT EXISTS leads(ts REAL, usuario TEXT, dados TEXT);"""</span><span class="p">)</span>
+
+    <span class="c1"># ---------- estado da conversa ----------</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_estado</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">u</span><span class="p">):</span>
+        <span class="n">r</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">db</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"SELECT dados FROM estados WHERE usuario=?"</span><span class="p">,</span> <span class="p">(</span><span class="n">u</span><span class="p">,))</span><span class="o">.</span><span class="n">fetchone</span><span class="p">()</span>
+        <span class="k">return</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="k">if</span> <span class="n">r</span> <span class="k">else</span> <span class="p">{}</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_salvar_estado</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">u</span><span class="p">,</span> <span class="n">e</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">db</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"INSERT OR REPLACE INTO estados VALUES (?,?)"</span><span class="p">,</span> <span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">e</span><span class="p">,</span> <span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">False</span><span class="p">)))</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_log</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">u</span><span class="p">,</span> <span class="n">papel</span><span class="p">,</span> <span class="n">texto</span><span class="p">,</span> <span class="n">intencao</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">score</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">db</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"INSERT INTO mensagens VALUES (?,?,?,?,?,?)"</span><span class="p">,</span> <span class="p">(</span><span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">(),</span> <span class="n">u</span><span class="p">,</span> <span class="n">papel</span><span class="p">,</span> <span class="n">texto</span><span class="p">,</span> <span class="n">intencao</span><span class="p">,</span> <span class="n">score</span><span class="p">))</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_historico</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">u</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="mi">6</span><span class="p">):</span>
+        <span class="n">rows</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">db</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"SELECT papel, texto FROM mensagens WHERE usuario=? ORDER BY ts DESC LIMIT ?"</span><span class="p">,</span> <span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="n">n</span><span class="p">))</span><span class="o">.</span><span class="n">fetchall</span><span class="p">()</span>
+        <span class="k">return</span> <span class="p">[{</span><span class="s2">"role"</span><span class="p">:</span> <span class="s2">"user"</span> <span class="k">if</span> <span class="n">p</span> <span class="o">==</span> <span class="s2">"cliente"</span> <span class="k">else</span> <span class="s2">"assistant"</span><span class="p">,</span> <span class="s2">"content"</span><span class="p">:</span> <span class="n">t</span><span class="p">}</span> <span class="k">for</span> <span class="n">p</span><span class="p">,</span> <span class="n">t</span> <span class="ow">in</span> <span class="nb">reversed</span><span class="p">(</span><span class="n">rows</span><span class="p">)]</span>
+
+    <span class="c1"># ---------- processamento ----------</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">classificar</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">texto</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+        <span class="n">t</span> <span class="o">=</span> <span class="n">texto</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">nome</span><span class="p">,</span> <span class="n">padrao</span> <span class="ow">in</span> <span class="n">INTENCOES</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="k">if</span> <span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="n">padrao</span><span class="p">,</span> <span class="n">t</span><span class="p">):</span>
+                <span class="k">return</span> <span class="n">nome</span>
+        <span class="k">return</span> <span class="s2">"pergunta"</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">responder</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">usuario</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">texto</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+        <span class="n">texto</span> <span class="o">=</span> <span class="n">texto</span><span class="o">.</span><span class="n">strip</span><span class="p">()[:</span><span class="mi">1000</span><span class="p">]</span>                       <span class="c1"># limite contra abuso</span>
+        <span class="n">estado</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_estado</span><span class="p">(</span><span class="n">usuario</span><span class="p">)</span>
+        <span class="n">hist</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_historico</span><span class="p">(</span><span class="n">usuario</span><span class="p">)</span>
+        <span class="n">intencao</span> <span class="o">=</span> <span class="s2">"lead"</span> <span class="k">if</span> <span class="n">estado</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"lead"</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">classificar</span><span class="p">(</span><span class="n">texto</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">estado</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"lead"</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">classificar</span><span class="p">(</span><span class="n">texto</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"cancelar"</span><span class="p">:</span>
+            <span class="n">intencao</span> <span class="o">=</span> <span class="s2">"cancelar"</span>
+        <span class="n">score</span> <span class="o">=</span> <span class="kc">None</span>
+
+        <span class="k">if</span> <span class="n">intencao</span> <span class="o">==</span> <span class="s2">"cancelar"</span><span class="p">:</span>
+            <span class="n">estado</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"lead"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+            <span class="n">resp</span> <span class="o">=</span> <span class="s2">"Tudo bem, cancelei o agendamento. Se precisar, é só chamar! 😊"</span>
+        <span class="k">elif</span> <span class="n">intencao</span> <span class="o">==</span> <span class="s2">"saudacao"</span><span class="p">:</span>
+            <span class="n">resp</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"Olá! 👋 Sou a assistente virtual da *Gelo Norte Refrigeração*.</span><span class="se">\n</span><span class="s2">"</span>
+                    <span class="s2">"Posso tirar dúvidas sobre serviços, preços e horários, ou agendar uma visita (digite *orçamento*)."</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">intencao</span> <span class="o">==</span> <span class="s2">"humano"</span><span class="p">:</span>
+            <span class="n">estado</span><span class="p">[</span><span class="s2">"humano"</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+            <span class="n">resp</span> <span class="o">=</span> <span class="s2">"Certo! Vou chamar um atendente. Em horário comercial, a resposta chega em poucos minutos. 🙋"</span>
+        <span class="k">elif</span> <span class="n">intencao</span> <span class="o">==</span> <span class="s2">"orcamento"</span><span class="p">:</span>
+            <span class="n">estado</span><span class="p">[</span><span class="s2">"lead"</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+            <span class="n">resp</span> <span class="o">=</span> <span class="n">ETAPAS_LEAD</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span>
+        <span class="k">elif</span> <span class="n">intencao</span> <span class="o">==</span> <span class="s2">"lead"</span><span class="p">:</span>
+            <span class="n">lead</span> <span class="o">=</span> <span class="n">estado</span><span class="p">[</span><span class="s2">"lead"</span><span class="p">]</span>
+            <span class="n">campo</span> <span class="o">=</span> <span class="n">ETAPAS_LEAD</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">lead</span><span class="p">)][</span><span class="mi">0</span><span class="p">]</span>
+            <span class="n">lead</span><span class="p">[</span><span class="n">campo</span><span class="p">]</span> <span class="o">=</span> <span class="n">texto</span>
+            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">lead</span><span class="p">)</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">ETAPAS_LEAD</span><span class="p">):</span>
+                <span class="n">resp</span> <span class="o">=</span> <span class="n">ETAPAS_LEAD</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">lead</span><span class="p">)][</span><span class="mi">1</span><span class="p">]</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">db</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"INSERT INTO leads VALUES (?,?,?)"</span><span class="p">,</span> <span class="p">(</span><span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">(),</span> <span class="n">usuario</span><span class="p">,</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">lead</span><span class="p">,</span> <span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">False</span><span class="p">)))</span>
+                <span class="n">estado</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"lead"</span><span class="p">)</span>
+                <span class="n">resp</span> <span class="o">=</span> <span class="p">(</span><span class="sa">f</span><span class="s2">"Prontinho, </span><span class="si">{</span><span class="n">lead</span><span class="p">[</span><span class="s1">'nome'</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2">! ✅ Registrei seu pedido:</span><span class="se">\n</span><span class="s2">"</span>
+                        <span class="sa">f</span><span class="s2">"• </span><span class="si">{</span><span class="n">lead</span><span class="p">[</span><span class="s1">'equipamento'</span><span class="p">]</span><span class="si">}</span><span class="s2"> — </span><span class="si">{</span><span class="n">lead</span><span class="p">[</span><span class="s1">'problema'</span><span class="p">]</span><span class="si">}</span><span class="se">\n</span><span class="s2">• Local: </span><span class="si">{</span><span class="n">lead</span><span class="p">[</span><span class="s1">'bairro'</span><span class="p">]</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span>
+                        <span class="s2">"Nossa equipe confirma o horário da visita por aqui. A visita de diagnóstico custa R$ 90 "</span>
+                        <span class="s2">"e é descontada se você aprovar o serviço."</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">achados</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">kb</span><span class="o">.</span><span class="n">buscar</span><span class="p">(</span><span class="n">texto</span><span class="p">)</span>
+            <span class="n">score</span> <span class="o">=</span> <span class="n">achados</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
+            <span class="k">if</span> <span class="n">score</span> <span class="o">&lt;</span> <span class="n">LIMIAR_RELEVANCIA</span><span class="p">:</span>
+                <span class="n">intencao</span> <span class="o">=</span> <span class="s2">"sem_resposta"</span>
+                <span class="n">estado</span><span class="p">[</span><span class="s2">"humano"</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+                <span class="n">resp</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"Essa eu não sei responder com segurança. 🤔 Vou passar para um atendente humano, "</span>
+                        <span class="s2">"tudo bem? Se preferir, digite *orçamento* para agendar uma visita."</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">contexto</span> <span class="o">=</span> <span class="s2">"</span><span class="se">\n\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">t</span><span class="o">.</span><span class="n">titulo</span><span class="si">}</span><span class="se">\n</span><span class="si">{</span><span class="n">t</span><span class="o">.</span><span class="n">texto</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">s</span><span class="p">,</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">achados</span> <span class="k">if</span> <span class="n">s</span> <span class="o">&gt;=</span> <span class="n">LIMIAR_RELEVANCIA</span><span class="p">)</span>
+                <span class="k">try</span><span class="p">:</span>
+                    <span class="n">resp</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">llm</span><span class="o">.</span><span class="n">responder</span><span class="p">(</span><span class="n">texto</span><span class="p">,</span> <span class="n">contexto</span><span class="p">,</span> <span class="n">hist</span><span class="p">)</span>
+                <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>                              <span class="c1"># API fora do ar: degrada para a base</span>
+                    <span class="kn">from</span><span class="w"> </span><span class="nn">.llm</span><span class="w"> </span><span class="kn">import</span> <span class="n">Offline</span>
+                    <span class="n">resp</span> <span class="o">=</span> <span class="n">Offline</span><span class="p">()</span><span class="o">.</span><span class="n">responder</span><span class="p">(</span><span class="n">texto</span><span class="p">,</span> <span class="n">contexto</span><span class="p">,</span> <span class="n">hist</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">_log</span><span class="p">(</span><span class="n">usuario</span><span class="p">,</span> <span class="s2">"cliente"</span><span class="p">,</span> <span class="n">texto</span><span class="p">,</span> <span class="n">intencao</span><span class="p">,</span> <span class="n">score</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_log</span><span class="p">(</span><span class="n">usuario</span><span class="p">,</span> <span class="s2">"bot"</span><span class="p">,</span> <span class="n">resp</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_salvar_estado</span><span class="p">(</span><span class="n">usuario</span><span class="p">,</span> <span class="n">estado</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">db</span><span class="o">.</span><span class="n">commit</span><span class="p">()</span>
+        <span class="k">return</span> <span class="n">resp</span>
+
+    <span class="c1"># ---------- relatório ----------</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">relatorio</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+        <span class="n">q</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">sql</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">db</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="n">sql</span><span class="p">)</span><span class="o">.</span><span class="n">fetchall</span><span class="p">()</span>
+        <span class="n">total</span> <span class="o">=</span> <span class="n">q</span><span class="p">(</span><span class="s2">"SELECT count(*) FROM mensagens WHERE papel='cliente'"</span><span class="p">)[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">por_int</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">q</span><span class="p">(</span><span class="s2">"SELECT intencao, count(*) FROM mensagens WHERE papel='cliente' GROUP BY intencao"</span><span class="p">))</span>
+        <span class="n">resolvidas</span> <span class="o">=</span> <span class="n">por_int</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"pergunta"</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+        <span class="n">tentativas</span> <span class="o">=</span> <span class="n">resolvidas</span> <span class="o">+</span> <span class="n">por_int</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"sem_resposta"</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+        <span class="n">perguntas</span> <span class="o">=</span> <span class="p">[</span><span class="n">t</span> <span class="k">for</span> <span class="p">(</span><span class="n">t</span><span class="p">,)</span> <span class="ow">in</span> <span class="n">q</span><span class="p">(</span><span class="s2">"SELECT texto FROM mensagens WHERE intencao='pergunta'"</span><span class="p">)]</span>
+        <span class="n">temas</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">perguntas</span><span class="p">:</span>
+            <span class="n">top</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">kb</span><span class="o">.</span><span class="n">buscar</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="mi">1</span><span class="p">)[</span><span class="mi">0</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">titulo</span>
+            <span class="n">temas</span><span class="p">[</span><span class="n">top</span><span class="p">]</span> <span class="o">=</span> <span class="n">temas</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">top</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span>
+        <span class="k">return</span> <span class="p">{</span>
+            <span class="s2">"conversas"</span><span class="p">:</span> <span class="n">q</span><span class="p">(</span><span class="s2">"SELECT count(DISTINCT usuario) FROM mensagens"</span><span class="p">)[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">],</span>
+            <span class="s2">"mensagens_recebidas"</span><span class="p">:</span> <span class="n">total</span><span class="p">,</span> <span class="s2">"por_intencao"</span><span class="p">:</span> <span class="n">por_int</span><span class="p">,</span>
+            <span class="s2">"taxa_resolucao_automatica"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">resolvidas</span> <span class="o">/</span> <span class="n">tentativas</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span> <span class="k">if</span> <span class="n">tentativas</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="s2">"leads_capturados"</span><span class="p">:</span> <span class="n">q</span><span class="p">(</span><span class="s2">"SELECT count(*) FROM leads"</span><span class="p">)[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">],</span>
+            <span class="s2">"temas_mais_perguntados"</span><span class="p">:</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">temas</span><span class="o">.</span><span class="n">items</span><span class="p">(),</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="o">-</span><span class="n">x</span><span class="p">[</span><span class="mi">1</span><span class="p">])[:</span><span class="mi">5</span><span class="p">],</span>
+            <span class="s2">"provedor_ia"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">llm</span><span class="o">.</span><span class="n">nome</span><span class="p">,</span>
+        <span class="p">}</span>
+</pre></div>
+</div></main></body></html>

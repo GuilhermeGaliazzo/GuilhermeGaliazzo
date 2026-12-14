@@ -1,0 +1,113 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Planilha automatizada: diagnóstico de marketing AECR</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="../../assets/doc.css"></head>
+<body style="--c:var(--l3)"><header class="top"><nav><a href="../../index.html#projetos">← Portfólio</a> · Projeto 07 de 12</nav>
+<span class="tag"><i></i>Dados e automação</span><h1>Planilha automatizada: diagnóstico de marketing AECR</h1>
+<p style="max-width:62ch;color:var(--mut);margin:0">Questionário com lista suspensa, resultado com nível, pilar prioritário, plano de ação e gráficos, só com fórmulas nativas e pronto para PDF.</p><div class="cta"><a href="preview_resultado.png.html">Ver a aba Resultado</a>Baixar a planilha (.xlsx) <small>(no pacote .zip)</small></div></header><main><blockquote>
+<p><strong>Categoria:</strong> Excel / Planilhas / Suporte administrativo · <strong>Tipo:</strong> projeto conceitual baseado em vaga real</p>
+</blockquote>
+<h2>1. Briefing</h2>
+<p>Vaga da Workana (mar/2025): <em>"Planilha automatizada no Excel – Diagnóstico e Estratégia de Marketing"</em>. O cliente queria uma planilha <strong>100% automatizada</strong> para fazer o diagnóstico de empresas e classificá-las pelo método <strong>AECR (Atração, Engajamento, Conversão e Relacionamento)</strong>, com <strong>exportação em PDF</strong>, <strong>fórmulas avançadas (SE, SOMA, PROCV…)</strong>, compatibilidade <strong>Windows e Mac</strong> e possibilidade de manutenção futura. Entregáveis pedidos: arquivo funcional + guia rápido.</p>
+<h2>2. Estrutura do arquivo <code>Diagnostico_AECR.xlsx</code></h2>
+<table>
+<thead>
+<tr>
+<th>Aba</th>
+<th>Função</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Instruções</strong></td>
+<td>Guia rápido de uso, escala de notas, legenda de cores, como exportar o PDF</td>
+</tr>
+<tr>
+<td><strong>Diagnóstico</strong></td>
+<td>20 afirmações (5 por pilar) com nota de 0 a 4 em lista suspensa; células vazias ficam vermelhas; contador de respostas</td>
+</tr>
+<tr>
+<td><strong>Resultado</strong></td>
+<td>Pontos e % por pilar, nível de maturidade, próximo passo recomendado, pilar prioritário, ponto forte, gráfico radar e gráfico de barras; pronta para PDF em 1 página A4 paisagem</td>
+</tr>
+<tr>
+<td><strong>Base</strong></td>
+<td>Tabela de recomendações (pilar × nível) e faixas de classificação editáveis, para o consultor personalizar sem mexer em fórmula</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Prévia da aba Resultado" src="preview_resultado.png" /></p>
+<h2>3. Fórmulas usadas (e por quê)</h2>
+<table>
+<thead>
+<tr>
+<th>Fórmula</th>
+<th>Onde</th>
+<th>Por quê</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SOMA('Diagnóstico'!D7:D11)</code></td>
+<td>Pontos do pilar</td>
+<td>Simples e auditável</td>
+</tr>
+<tr>
+<td><code>SE(C5&gt;=Base!B10;"Maduro";SE(C5&gt;=Base!B9;"Em desenvolvimento";"Crítico"))</code></td>
+<td>Nível</td>
+<td>Os limites ficam na aba Base: mudar 40%/70% não exige mexer na fórmula</td>
+</tr>
+<tr>
+<td><code>ÍNDICE(Base!B2:D5;CORRESP(A5;…;0);CORRESP(D5;…;0))</code></td>
+<td>Recomendação</td>
+<td>Busca em <strong>2 dimensões</strong> (pilar e nível). Faz o que o PROCV faz, mas sem depender da posição da coluna</td>
+</tr>
+<tr>
+<td><code>ÍNDICE(A5:A8;CORRESP(MÍNIMO(C5:C8);C5:C8;0))</code></td>
+<td>Pilar prioritário</td>
+<td>Encontra automaticamente o pilar mais fraco</td>
+</tr>
+<tr>
+<td><code>CONT.NÚM(...)</code></td>
+<td>Validação</td>
+<td>Avisa quando o diagnóstico está incompleto</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Decisão importante: sem macros (VBA).</strong> O cliente pediu compatibilidade com Mac. Macros falham no Excel online, geram alerta de segurança e não rodam no Google Planilhas. Tudo foi feito com fórmulas nativas, formatação condicional, validação de dados e gráficos, então funciona em qualquer lugar. A "exportação em PDF" usa a função nativa, com página já configurada (A4, ajustada a 1 página, área de impressão definida).</p>
+<h2>4. Boas práticas de planilha profissional</h2>
+<ul>
+<li><strong>Entradas em amarelo com texto azul</strong>; fórmulas em preto; vínculos entre abas em verde (padrão de modelagem financeira).</li>
+<li><strong>Lista suspensa</strong> (0–4) impede notas inválidas.</li>
+<li><strong>Formatação condicional:</strong> barras de dados nas notas, cores por nível (vermelho, amarelo, verde).</li>
+<li><strong>Aba Resultado protegida</strong> (sem senha), para o usuário não apagar fórmula por engano.</li>
+<li><strong>Premissas documentadas</strong> em comentário de célula (faixas de 40% e 70%).</li>
+<li><strong>Fonte Arial</strong> em todo o arquivo e painéis congelados.</li>
+</ul>
+<h2>5. Como foi construída</h2>
+<p>A planilha é gerada por código (<code>gerar_planilha.py</code>, com openpyxl). Isso garante reprodutibilidade: para fazer uma versão para outro cliente, com outras perguntas ou outro método, basta trocar os dicionários <code>PILARES</code> e <code>RECOMENDACOES</code> e rodar de novo.</p>
+<p><strong>Verificação:</strong> recalculada no LibreOffice, com <strong>24 fórmulas e 0 erros</strong>. Conferi à mão os valores do exemplo: Atração 9 pontos (45%), Engajamento 11 (55%), Conversão 7 (35%), Relacionamento 4 (20%), total 31/80 (39%, "Crítico"), pilar prioritário Relacionamento. Exportei para PDF e conferi o layout de impressão.</p>
+<h2>6. Preço de referência</h2>
+<p>Planilhas com fórmulas avançadas e dashboard costumam sair entre R$ 300 e R$ 1.000 no Brasil.</p>
+<h2>Tempo e valor</h2>
+<table>
+<thead>
+<tr>
+<th>Medida</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tempo de produção registrado (com IA, relógio do ambiente)</td>
+<td><strong>1,7 min</strong></td>
+</tr>
+<tr>
+<td>Estimativa para um freelancer sem IA <em>(estimativa própria)</em></td>
+<td>6–10 h</td>
+</tr>
+<tr>
+<td>Faixa de mercado no Brasil</td>
+<td>R$ 300 – R$ 1.000 por planilha (<a href="https://www.freelasemcrise.com.br/quanto-cobrar/automacao-planilhas">fonte</a>)</td>
+</tr>
+</tbody>
+</table>
+<p>O tempo registrado cobre a construção, os testes e a documentação deste projeto, mas não a pesquisa inicial de vagas, que foi feita uma vez para todos. A estimativa sem IA é uma referência de ordem de grandeza, não uma medição.</p><div class="files"><b>Arquivos desta pasta</b><ul><li>Diagnostico_AECR.xlsx <small>(no pacote .zip)</small></li><li><a href="README.md.html">README.md</a></li><li><a href="gerar_planilha.py.txt.html">gerar_planilha.py</a></li><li><a href="preview_resultado.png.html">preview_resultado.png</a></li></ul><p style="margin:10px 0 0;color:var(--mut)">O código completo de todas as pastas está no pacote .zip do portfólio.</p></div></main><section id="arquivos" style="max-width:900px;margin:40px auto;padding:0 20px"><h2>Todos os arquivos do projeto</h2><p>Clique para ver cada arquivo formatado.</p><ul style="columns:2;column-gap:32px;line-height:1.9"><li><a href="README.md.html">README.md</a></li><li><a href="gerar_planilha.py.txt.html">gerar_planilha.py</a></li><li><a href="preview_resultado.png.html">preview_resultado.png</a></li></ul></section></body></html>

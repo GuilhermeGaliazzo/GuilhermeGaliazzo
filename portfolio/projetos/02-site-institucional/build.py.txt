@@ -1,0 +1,138 @@
+#!/usr/bin/env python3
+"""Gerador de site estático da Prumo Segurança do Trabalho.
+
+Lê os posts em Markdown (content/posts/*.md, com front matter simples),
+renderiza templates Jinja2 e gera em dist/:
+  index.html, servicos.html, contato.html, blog/index.html, blog/<slug>.html,
+  sitemap.xml, feed.xml (RSS) e os arquivos estáticos.
+
+Uso:  python3 build.py            (gera dist/)
+      python3 build.py --serve    (gera e abre servidor em http://localhost:8000)
+"""
+from __future__ import annotations
+
+import datetime as dt
+import html
+import re
+import shutil
+import sys
+from dataclasses import dataclass
+from pathlib import Path
+
+import markdown
+from jinja2 import Environment, FileSystemLoader, select_autoescape
+
+ROOT = Path(__file__).parent
+DIST = ROOT / "dist"
+SITE = {
+    "name": "Prumo Segurança do Trabalho",
+    "url": "https://prumoseg.example",  # domínio do cliente
+    "whatsapp": "5511900000000",
+    "email": "contato@prumoseg.example",
+    "city": "Campinas – SP",
+}
+WORDS_PER_MIN = 200
+
+
+@dataclass
+class Post:
+    slug: str
+    title: str
+    description: str
+    date: dt.date
+    tags: list[str]
+    html: str
+    reading_min: int
+    toc: str
+
+
+def parse_front_matter(text: str) -> tuple[dict, str]:
+    """Front matter no formato `chave: valor` entre linhas `---`."""
+    m = re.match(r"^---\n(.*?)\n---\n(.*)$", text, re.S)
+    if not m:
+        raise ValueError("Post sem front matter")
+    meta = {}
+    for line in m.group(1).splitlines():
+        if ":" in line:
+            k, v = line.split(":", 1)
+            meta[k.strip()] = v.strip()
+    return meta, m.group(2)
+
+
+def load_posts() -> list[Post]:
+    posts = []
+    for f in sorted((ROOT / "content/posts").glob("*.md")):
+        meta, body = parse_front_matter(f.read_text(encoding="utf-8"))
+        md = markdown.Markdown(extensions=["toc", "tables", "attr_list"],
+                               extension_configs={"toc": {"toc_depth": "2-3"}})
+        body_html = md.convert(body)
+        words = len(re.findall(r"\w+", body))
+        posts.append(Post(
+            slug=meta.get("slug", f.stem),
+            title=meta["title"],
+            description=meta["description"],
+            date=dt.date.fromisoformat(meta["date"]),
+            tags=[t.strip() for t in meta.get("tags", "").split(",") if t.strip()],
+            html=body_html,
+            reading_min=max(1, round(words / WORDS_PER_MIN)),
+            toc=md.toc,
+        ))
+    return sorted(posts, key=lambda p: p.date, reverse=True)
+
+
+def build() -> None:
+    if DIST.exists():
+        shutil.rmtree(DIST)
+    (DIST / "blog").mkdir(parents=True)
+    shutil.copytree(ROOT / "static", DIST / "static")
+
+    env = Environment(loader=FileSystemLoader(ROOT / "templates"),
+                      autoescape=select_autoescape(["html"]))
+    env.filters["data_br"] = lambda d: d.strftime("%d/%m/%Y")
+    posts = load_posts()
+    ctx = {"site": SITE, "posts": posts, "year": dt.date.today().year}
+
+    pages = {
+        "index.html": ("home.html", {"page": "home", "root": "", "latest": posts[:3]}),
+        "servicos.html": ("servicos.html", {"page": "servicos", "root": ""}),
+        "contato.html": ("contato.html", {"page": "contato", "root": ""}),
+        "blog/index.html": ("blog_list.html", {"page": "blog", "root": "../"}),
+    }
+    for out, (tpl, extra) in pages.items():
+        (DIST / out).write_text(env.get_template(tpl).render(**ctx, **extra), encoding="utf-8")
+
+    for p in posts:
+        (DIST / "blog" / f"{p.slug}.html").write_text(
+            env.get_template("post.html").render(**ctx, post=p, page="blog", root="../"),
+            encoding="utf-8")
+
+    # sitemap.xml — ajuda o Google a descobrir as páginas
+    urls = ["", "servicos.html", "contato.html", "blog/"] + [f"blog/{p.slug}.html" for p in posts]
+    sm = ['<?xml version="1.0" encoding="UTF-8"?>',
+          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    sm += [f"  <url><loc>{SITE['url']}/{u}</loc></url>" for u in urls]
+    sm.append("</urlset>")
+    (DIST / "sitemap.xml").write_text("\n".join(sm), encoding="utf-8")
+    (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE['url']}/sitemap.xml\n")
+
+    # RSS — permite newsletter automática (Mailchimp/RD) a partir do blog
+    items = "".join(
+        f"<item><title>{html.escape(p.title)}</title><link>{SITE['url']}/blog/{p.slug}.html</link>"
+        f"<description>{html.escape(p.description)}</description>"
+        f"<pubDate>{dt.datetime.combine(p.date, dt.time()).strftime('%a, %d %b %Y 00:00:00 -0300')}</pubDate></item>"
+        for p in posts)
+    (DIST / "feed.xml").write_text(
+        f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>{SITE["name"]} — Blog</title>'
+        f'<link>{SITE["url"]}/blog/</link><description>Artigos sobre segurança do trabalho</description>{items}</channel></rss>',
+        encoding="utf-8")
+
+    print(f"OK: {len(pages) + len(posts)} páginas geradas em {DIST}")
+
+
+if __name__ == "__main__":
+    build()
+    if "--serve" in sys.argv:
+        import functools, http.server
+        handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(DIST))
+        print("Servindo em http://localhost:8000")
+        http.server.ThreadingHTTPServer(("", 8000), handler).serve_forever()

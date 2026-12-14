@@ -1,0 +1,137 @@
+"""Cérebro do bot: roteamento de intenções + fluxo de captura de lead + RAG + passagem para humano."""
+from __future__ import annotations
+
+import json
+import re
+import sqlite3
+import time
+from pathlib import Path
+
+from .kb import BaseConhecimento, tokens
+from .llm import Provider, criar_provider
+
+LIMIAR_RELEVANCIA = 2.0   # abaixo disso a base não sabe responder -> humano
+
+INTENCOES = {
+    "humano": r"\b(atendente|humano|pessoa|falar com alguem|falar com alguém|reclama)",
+    "orcamento": r"\b(orcamento|orçamento|agendar|agenda|marcar|visita)\b",
+    "saudacao": r"^\s*(oi|ola|olá|bom dia|boa tarde|boa noite|e ai|eai|opa)\b[\s!.?]*$",
+    "cancelar": r"^\s*(cancelar|sair|parar)\s*$",
+}
+ETAPAS_LEAD = [
+    ("nome", "Ótimo! Para agendar, qual é o seu *nome*?"),
+    ("equipamento", "Qual equipamento precisa de atendimento? (ex.: split 12 mil BTUs, geladeira, câmara fria)"),
+    ("problema", "Me conta rapidinho o que está acontecendo com ele."),
+    ("bairro", "Em qual *bairro* e cidade fica o atendimento?"),
+]
+
+
+class Bot:
+    def __init__(self, kb_path: str | Path, db_path: str | Path = ":memory:", provider: Provider | None = None):
+        self.kb = BaseConhecimento(kb_path)
+        self.llm = provider or criar_provider()
+        self.db = sqlite3.connect(db_path, check_same_thread=False)
+        self.db.executescript("""
+          CREATE TABLE IF NOT EXISTS mensagens(ts REAL, usuario TEXT, papel TEXT, texto TEXT, intencao TEXT, score REAL);
+          CREATE TABLE IF NOT EXISTS estados(usuario TEXT PRIMARY KEY, dados TEXT);
+          CREATE TABLE IF NOT EXISTS leads(ts REAL, usuario TEXT, dados TEXT);""")
+
+    # ---------- estado da conversa ----------
+    def _estado(self, u):
+        r = self.db.execute("SELECT dados FROM estados WHERE usuario=?", (u,)).fetchone()
+        return json.loads(r[0]) if r else {}
+
+    def _salvar_estado(self, u, e):
+        self.db.execute("INSERT OR REPLACE INTO estados VALUES (?,?)", (u, json.dumps(e, ensure_ascii=False)))
+
+    def _log(self, u, papel, texto, intencao=None, score=None):
+        self.db.execute("INSERT INTO mensagens VALUES (?,?,?,?,?,?)", (time.time(), u, papel, texto, intencao, score))
+
+    def _historico(self, u, n=6):
+        rows = self.db.execute("SELECT papel, texto FROM mensagens WHERE usuario=? ORDER BY ts DESC LIMIT ?", (u, n)).fetchall()
+        return [{"role": "user" if p == "cliente" else "assistant", "content": t} for p, t in reversed(rows)]
+
+    # ---------- processamento ----------
+    def classificar(self, texto: str) -> str:
+        t = texto.lower()
+        for nome, padrao in INTENCOES.items():
+            if re.search(padrao, t):
+                return nome
+        return "pergunta"
+
+    def responder(self, usuario: str, texto: str) -> str:
+        texto = texto.strip()[:1000]                       # limite contra abuso
+        estado = self._estado(usuario)
+        hist = self._historico(usuario)
+        intencao = "lead" if estado.get("lead") is not None else self.classificar(texto)
+        if estado.get("lead") is not None and self.classificar(texto) == "cancelar":
+            intencao = "cancelar"
+        score = None
+
+        if intencao == "cancelar":
+            estado.pop("lead", None)
+            resp = "Tudo bem, cancelei o agendamento. Se precisar, é só chamar! 😊"
+        elif intencao == "saudacao":
+            resp = ("Olá! 👋 Sou a assistente virtual da *Gelo Norte Refrigeração*.\n"
+                    "Posso tirar dúvidas sobre serviços, preços e horários, ou agendar uma visita (digite *orçamento*).")
+        elif intencao == "humano":
+            estado["humano"] = True
+            resp = "Certo! Vou chamar um atendente. Em horário comercial, a resposta chega em poucos minutos. 🙋"
+        elif intencao == "orcamento":
+            estado["lead"] = {}
+            resp = ETAPAS_LEAD[0][1]
+        elif intencao == "lead":
+            lead = estado["lead"]
+            campo = ETAPAS_LEAD[len(lead)][0]
+            lead[campo] = texto
+            if len(lead) < len(ETAPAS_LEAD):
+                resp = ETAPAS_LEAD[len(lead)][1]
+            else:
+                self.db.execute("INSERT INTO leads VALUES (?,?,?)", (time.time(), usuario, json.dumps(lead, ensure_ascii=False)))
+                estado.pop("lead")
+                resp = (f"Prontinho, {lead['nome'].split()[0]}! ✅ Registrei seu pedido:\n"
+                        f"• {lead['equipamento']} — {lead['problema']}\n• Local: {lead['bairro']}\n"
+                        "Nossa equipe confirma o horário da visita por aqui. A visita de diagnóstico custa R$ 90 "
+                        "e é descontada se você aprovar o serviço.")
+        else:
+            achados = self.kb.buscar(texto)
+            score = achados[0][0]
+            if score < LIMIAR_RELEVANCIA:
+                intencao = "sem_resposta"
+                estado["humano"] = True
+                resp = ("Essa eu não sei responder com segurança. 🤔 Vou passar para um atendente humano, "
+                        "tudo bem? Se preferir, digite *orçamento* para agendar uma visita.")
+            else:
+                contexto = "\n\n".join(f"{t.titulo}\n{t.texto}" for s, t in achados if s >= LIMIAR_RELEVANCIA)
+                try:
+                    resp = self.llm.responder(texto, contexto, hist)
+                except Exception:                              # API fora do ar: degrada para a base
+                    from .llm import Offline
+                    resp = Offline().responder(texto, contexto, hist)
+
+        self._log(usuario, "cliente", texto, intencao, score)
+        self._log(usuario, "bot", resp)
+        self._salvar_estado(usuario, estado)
+        self.db.commit()
+        return resp
+
+    # ---------- relatório ----------
+    def relatorio(self) -> dict:
+        q = lambda sql: self.db.execute(sql).fetchall()
+        total = q("SELECT count(*) FROM mensagens WHERE papel='cliente'")[0][0]
+        por_int = dict(q("SELECT intencao, count(*) FROM mensagens WHERE papel='cliente' GROUP BY intencao"))
+        resolvidas = por_int.get("pergunta", 0)
+        tentativas = resolvidas + por_int.get("sem_resposta", 0)
+        perguntas = [t for (t,) in q("SELECT texto FROM mensagens WHERE intencao='pergunta'")]
+        temas: dict[str, int] = {}
+        for p in perguntas:
+            top = self.kb.buscar(p, 1)[0][1].titulo
+            temas[top] = temas.get(top, 0) + 1
+        return {
+            "conversas": q("SELECT count(DISTINCT usuario) FROM mensagens")[0][0],
+            "mensagens_recebidas": total, "por_intencao": por_int,
+            "taxa_resolucao_automatica": round(resolvidas / tentativas, 3) if tentativas else None,
+            "leads_capturados": q("SELECT count(*) FROM leads")[0][0],
+            "temas_mais_perguntados": sorted(temas.items(), key=lambda x: -x[1])[:5],
+            "provedor_ia": self.llm.nome,
+        }

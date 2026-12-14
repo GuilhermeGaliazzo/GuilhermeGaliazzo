@@ -1,0 +1,192 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>README.md</title>
+<style>body{margin:0;font:16px/1.6 system-ui,-apple-system,Segoe UI,Inter,sans-serif;background:#f7f5f9;color:#1d1622}
+header{background:#1a0f1f;color:#fff;padding:14px max(4vw,16px);display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+header b{margin-right:auto;font-size:15px}header a{color:#ff8fa3;font-weight:600;text-decoration:none;font-size:15px}
+main{max-width:1000px;margin:0 auto;padding:28px max(4vw,16px) 60px}h1{font-size:26px;margin:0 0 4px}.sub{color:#6b5e74;margin:0 0 20px;font-size:14px}
+.box{background:#fff;border:1px solid #e4dcea;border-radius:12px;overflow:auto}pre{margin:0;padding:18px;font:13.5px/1.55 ui-monospace,Menlo,Consolas,monospace}
+.md{padding:8px 26px}.md pre{background:#f4f0f7;border-radius:8px}.md code{background:#f4f0f7;padding:1px 5px;border-radius:4px}.md table{border-collapse:collapse}.md td,.md th{border:1px solid #e4dcea;padding:6px 10px}
+table.csv{border-collapse:collapse;font-size:13.5px;width:100%}table.csv td,table.csv th{border-bottom:1px solid #eee;padding:6px 10px;text-align:left;white-space:nowrap}table.csv th{background:#f4f0f7}
+img,video{max-width:100%;display:block;margin:0 auto;border-radius:10px}pre { line-height: 125%; }
+td.linenos .normal { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.hl .hll { background-color: #ffffcc }
+.hl { background: #f0f0f0; }
+.hl .c { color: #60A0B0; font-style: italic } /* Comment */
+.hl .err { border: 1px solid #F00 } /* Error */
+.hl .k { color: #007020; font-weight: bold } /* Keyword */
+.hl .o { color: #666 } /* Operator */
+.hl .ch { color: #60A0B0; font-style: italic } /* Comment.Hashbang */
+.hl .cm { color: #60A0B0; font-style: italic } /* Comment.Multiline */
+.hl .cp { color: #007020 } /* Comment.Preproc */
+.hl .cpf { color: #60A0B0; font-style: italic } /* Comment.PreprocFile */
+.hl .c1 { color: #60A0B0; font-style: italic } /* Comment.Single */
+.hl .cs { color: #60A0B0; background-color: #FFF0F0 } /* Comment.Special */
+.hl .gd { color: #A00000 } /* Generic.Deleted */
+.hl .ge { font-style: italic } /* Generic.Emph */
+.hl .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.hl .gr { color: #F00 } /* Generic.Error */
+.hl .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.hl .gi { color: #00A000 } /* Generic.Inserted */
+.hl .go { color: #888 } /* Generic.Output */
+.hl .gp { color: #C65D09; font-weight: bold } /* Generic.Prompt */
+.hl .gs { font-weight: bold } /* Generic.Strong */
+.hl .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.hl .gt { color: #04D } /* Generic.Traceback */
+.hl .kc { color: #007020; font-weight: bold } /* Keyword.Constant */
+.hl .kd { color: #007020; font-weight: bold } /* Keyword.Declaration */
+.hl .kn { color: #007020; font-weight: bold } /* Keyword.Namespace */
+.hl .kp { color: #007020 } /* Keyword.Pseudo */
+.hl .kr { color: #007020; font-weight: bold } /* Keyword.Reserved */
+.hl .kt { color: #902000 } /* Keyword.Type */
+.hl .m { color: #40A070 } /* Literal.Number */
+.hl .s { color: #4070A0 } /* Literal.String */
+.hl .na { color: #4070A0 } /* Name.Attribute */
+.hl .nb { color: #007020 } /* Name.Builtin */
+.hl .nc { color: #0E84B5; font-weight: bold } /* Name.Class */
+.hl .no { color: #60ADD5 } /* Name.Constant */
+.hl .nd { color: #555; font-weight: bold } /* Name.Decorator */
+.hl .ni { color: #D55537; font-weight: bold } /* Name.Entity */
+.hl .ne { color: #007020 } /* Name.Exception */
+.hl .nf { color: #06287E } /* Name.Function */
+.hl .nl { color: #002070; font-weight: bold } /* Name.Label */
+.hl .nn { color: #0E84B5; font-weight: bold } /* Name.Namespace */
+.hl .nt { color: #062873; font-weight: bold } /* Name.Tag */
+.hl .nv { color: #BB60D5 } /* Name.Variable */
+.hl .ow { color: #007020; font-weight: bold } /* Operator.Word */
+.hl .w { color: #BBB } /* Text.Whitespace */
+.hl .mb { color: #40A070 } /* Literal.Number.Bin */
+.hl .mf { color: #40A070 } /* Literal.Number.Float */
+.hl .mh { color: #40A070 } /* Literal.Number.Hex */
+.hl .mi { color: #40A070 } /* Literal.Number.Integer */
+.hl .mo { color: #40A070 } /* Literal.Number.Oct */
+.hl .sa { color: #4070A0 } /* Literal.String.Affix */
+.hl .sb { color: #4070A0 } /* Literal.String.Backtick */
+.hl .sc { color: #4070A0 } /* Literal.String.Char */
+.hl .dl { color: #4070A0 } /* Literal.String.Delimiter */
+.hl .sd { color: #4070A0; font-style: italic } /* Literal.String.Doc */
+.hl .s2 { color: #4070A0 } /* Literal.String.Double */
+.hl .se { color: #4070A0; font-weight: bold } /* Literal.String.Escape */
+.hl .sh { color: #4070A0 } /* Literal.String.Heredoc */
+.hl .si { color: #70A0D0; font-style: italic } /* Literal.String.Interpol */
+.hl .sx { color: #C65D09 } /* Literal.String.Other */
+.hl .sr { color: #235388 } /* Literal.String.Regex */
+.hl .s1 { color: #4070A0 } /* Literal.String.Single */
+.hl .ss { color: #517918 } /* Literal.String.Symbol */
+.hl .bp { color: #007020 } /* Name.Builtin.Pseudo */
+.hl .fm { color: #06287E } /* Name.Function.Magic */
+.hl .vc { color: #BB60D5 } /* Name.Variable.Class */
+.hl .vg { color: #BB60D5 } /* Name.Variable.Global */
+.hl .vi { color: #BB60D5 } /* Name.Variable.Instance */
+.hl .vm { color: #BB60D5 } /* Name.Variable.Magic */
+.hl .il { color: #40A070 } /* Literal.Number.Integer.Long */</style></head><body>
+<header><b>Projeto 03 · Tradução e localização</b><a href="doc.html">Documentação técnica</a><a href="../../index.html#projetos">Voltar ao portfólio</a></header>
+<main><h1>README.md</h1><p class="sub">Projeto 03 · Tradução e localização</p><div class="box md"><h1>03 · Tradução técnica e localização de software (EN → PT-BR) + tradução acadêmica (PT → EN)</h1>
+<blockquote>
+<p><strong>Categoria:</strong> Tradução e conteúdo · <strong>Tipo:</strong> projeto conceitual baseado em vagas reais · <strong>Cliente:</strong> fictício</p>
+</blockquote>
+<h2>1. Briefing</h2>
+<p>Baseado em projetos do 99Freelas como <em>"Tradução de parâmetros de software – inglês para português"</em> (descrição de parâmetros, tradução e localização) e nos muitos pedidos de tradução de <em>abstract</em> acadêmico. O produto <strong>FlowSense Pump Controller</strong> (controlador de bombas d'água com inversor de frequência) é fictício.</p>
+<p><strong>Amostra 1 (localização):</strong> 47 strings de interface em JSON (rótulos, descrições de parâmetros, alarmes, plurais e mensagens de log), com 323 palavras.
+<strong>Amostra 2 (acadêmica):</strong> resumo de artigo PT → EN com notas do tradutor.</p>
+<h2>2. Entregáveis</h2>
+<pre><code>03-traducao-localizacao/
+├── source/en.json                    # arquivo recebido do cliente
+├── output/pt-BR.json                 # arquivo traduzido, mesma estrutura e chaves
+├── glossario.csv                     # base terminológica (19 termos) com justificativas
+├── qa_traducao.py                    # script de QA automático (pode rodar em CI)
+├── relatorio_qa.html                 # relatório lado a lado com KPIs
+├── qa_rodada1.txt / qa_rodada2.txt   # evidência: erros achados e corrigidos
+└── amostra-2-resumo-academico.md     # tradução PT→EN com notas
+</code></pre>
+<h2>3. Método de trabalho</h2>
+<ol>
+<li><strong>Análise do arquivo:</strong> identificar placeholders (<code>{min}</code>, <code>{user}</code>), plurais ICU (<code>{count, plural, ...}</code>) e restrições de interface (rótulos <code>.label</code> com no máximo 24 caracteres).</li>
+<li><strong>Glossário antes de traduzir:</strong> termos de hidráulica e controle definidos primeiro (<em>water hammer</em> → golpe de aríete, <em>overshoot</em> → sobressinal, <em>drive</em> → inversor). Consistência é o que separa localização profissional de tradução automática.</li>
+<li><strong>Tradução</strong> com foco no usuário final (operador de bombas): imperativo direto em alertas ("Verifique…", "Só rearme…"), termos que aparecem no painel físico do equipamento.</li>
+<li><strong>QA automatizado</strong> com o script próprio.</li>
+<li><strong>Correção e nova rodada</strong> até zero erros.</li>
+</ol>
+<h2>4. O script de QA</h2>
+<p>Python puro, sem dependências. Ele faz 7 verificações:</p>
+<table>
+<thead>
+<tr>
+<th>Verificação</th>
+<th>Por que importa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chaves faltando ou sobrando</td>
+<td>Chave ausente faz o app exibir o texto em inglês ou quebrar</td>
+</tr>
+<tr>
+<td>Placeholders preservados</td>
+<td><code>{user}</code> traduzido como <code>{usuário}</code> quebra o software</td>
+</tr>
+<tr>
+<td>Strings não traduzidas</td>
+<td>Detecta esquecimentos</td>
+</tr>
+<tr>
+<td>Limite de 24 caracteres em <code>.label</code></td>
+<td>Texto maior estoura o botão ou o menu</td>
+</tr>
+<tr>
+<td>Glossário</td>
+<td>Garante o mesmo termo em todas as telas</td>
+</tr>
+<tr>
+<td>Pontuação final e espaço duplo</td>
+<td>Acabamento</td>
+</tr>
+<tr>
+<td>Expansão de texto</td>
+<td>Português costuma ocupar mais espaço que o inglês; o designer precisa saber</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Resultado real das rodadas:</strong></p>
+<ul>
+<li><strong>Rodada 1:</strong> 2 erros. O rótulo "Proteção contra marcha a seco" tinha 29 caracteres (limite 24), e havia um falso positivo do glossário no nome do produto.</li>
+<li><strong>Correção:</strong> rótulo encurtado para "Proteção marcha a seco" (22) e nomes de produto e unidades isentados da checagem de glossário.</li>
+<li><strong>Rodada 2:</strong> 0 erros, 0 avisos, expansão de texto de <strong>10,4%</strong>.</li>
+</ul>
+<pre><code class="language-bash">python3 qa_traducao.py source/en.json output/pt-BR.json glossario.csv --html relatorio_qa.html
+</code></pre>
+<p>O script devolve código de saída 1 se houver erro, então pode bloquear um <em>merge</em> no GitHub Actions.</p>
+<h2>5. Decisões de tradução que valem destacar</h2>
+<ul>
+<li><strong>"Setpoint" mantido em inglês:</strong> é o termo usado por técnicos brasileiros de automação. Traduzir para "ponto de ajuste" deixaria a interface estranha para o público real.</li>
+<li><strong>"Reset" → "rearmar":</strong> em painéis elétricos brasileiros, o botão de falha é "rearme". "Resetar" soaria informal.</li>
+<li><strong>Plural ICU:</strong> só o texto dentro das chaves foi traduzido (<code># alarme ativo</code> / <code># alarmes ativos</code>); a sintaxe ficou intacta.</li>
+<li><strong>"Downstream pressure will drop" → "A pressão na rede vai cair":</strong> tradução pelo sentido, não palavra a palavra.</li>
+</ul>
+<h2>6. Preço de mercado de referência</h2>
+<p>Tradução técnica EN → PT costuma ficar entre R$ 0,12 e R$ 0,25 por palavra no Brasil. As 323 palavras da amostra 1 dariam cerca de <strong>R$ 40 a R$ 80</strong>. Em projetos reais de localização cobra-se também o QA e o glossário (por hora ou taxa fixa).</p>
+<h2>Tempo e valor</h2>
+<table>
+<thead>
+<tr>
+<th>Medida</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tempo de produção registrado (com IA, relógio do ambiente)</td>
+<td><strong>1,6 min</strong></td>
+</tr>
+<tr>
+<td>Estimativa para um freelancer sem IA <em>(estimativa própria)</em></td>
+<td>3–5 h</td>
+</tr>
+<tr>
+<td>Faixa de mercado no Brasil</td>
+<td>R$ 750 – R$ 1.500 por 5 mil palavras técnicas (<a href="https://www.freelasemcrise.com.br/quanto-cobrar/traducao-texto">fonte</a>)</td>
+</tr>
+</tbody>
+</table>
+<p>O tempo registrado cobre a construção, os testes e a documentação deste projeto, mas não a pesquisa inicial de vagas, que foi feita uma vez para todos. A estimativa sem IA é uma referência de ordem de grandeza, não uma medição.</p></div></main></body></html>

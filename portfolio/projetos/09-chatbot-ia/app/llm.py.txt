@@ -1,0 +1,72 @@
+"""Camada de modelo de linguagem com troca de provedor por variável de ambiente.
+
+LLM_PROVIDER = anthropic | openai | offline (padrão: offline se não houver chave)
+O modo offline responde com o trecho mais relevante da base — o bot funciona e é testável sem custo.
+"""
+from __future__ import annotations
+
+import os
+
+import httpx
+
+SYSTEM = """Você é a assistente virtual da Gelo Norte Refrigeração, no WhatsApp.
+Regras:
+- Responda em português do Brasil, de forma curta (até 3 frases), simpática e direta.
+- Use SOMENTE as informações do CONTEXTO. Se a resposta não estiver lá, diga que vai chamar um atendente.
+- Nunca invente preços, prazos ou diagnósticos. Nunca peça dados de cartão.
+- Quando fizer sentido, ofereça agendar uma visita (o cliente pode digitar "orçamento")."""
+
+
+class Provider:
+    nome = "base"
+
+    def responder(self, pergunta: str, contexto: str, historico: list[dict]) -> str:  # pragma: no cover
+        raise NotImplementedError
+
+
+class Offline(Provider):
+    nome = "offline"
+
+    def responder(self, pergunta, contexto, historico):
+        primeiro = contexto.split("\n\n")[0]
+        texto = primeiro.split("\n", 1)[1] if "\n" in primeiro else primeiro
+        return texto.strip() + "\n\nPosso ajudar em mais alguma coisa? Para agendar, digite *orçamento*."
+
+
+class Anthropic(Provider):
+    nome = "anthropic"
+
+    def __init__(self):
+        self.key = os.environ["ANTHROPIC_API_KEY"]
+        self.model = os.getenv("LLM_MODEL", "claude-haiku-5-5")
+
+    def responder(self, pergunta, contexto, historico):
+        msgs = historico[-6:] + [{"role": "user", "content": f"CONTEXTO:\n{contexto}\n\nCLIENTE: {pergunta}"}]
+        r = httpx.post("https://api.anthropic.com/v1/messages", timeout=30, headers={
+            "x-api-key": self.key, "anthropic-version": "2023-06-01", "content-type": "application/json"},
+            json={"model": self.model, "max_tokens": 300, "system": SYSTEM, "messages": msgs})
+        r.raise_for_status()
+        return "".join(b["text"] for b in r.json()["content"] if b["type"] == "text").strip()
+
+
+class OpenAI(Provider):
+    nome = "openai"
+
+    def __init__(self):
+        self.key = os.environ["OPENAI_API_KEY"]
+        self.model = os.getenv("LLM_MODEL", "gpt-4o-mini")
+
+    def responder(self, pergunta, contexto, historico):
+        msgs = [{"role": "system", "content": SYSTEM}] + historico[-6:] + [
+            {"role": "user", "content": f"CONTEXTO:\n{contexto}\n\nCLIENTE: {pergunta}"}]
+        r = httpx.post("https://api.openai.com/v1/chat/completions", timeout=30,
+                       headers={"Authorization": f"Bearer {self.key}"},
+                       json={"model": self.model, "messages": msgs, "max_tokens": 300, "temperature": 0.3})
+        r.raise_for_status()
+        return r.json()["choices"][0]["message"]["content"].strip()
+
+
+def criar_provider() -> Provider:
+    p = os.getenv("LLM_PROVIDER") or ("anthropic" if os.getenv("ANTHROPIC_API_KEY") else
+                                     "openai" if os.getenv("OPENAI_API_KEY") else "offline")
+    return {"anthropic": Anthropic, "openai": OpenAI}.get(p, Offline)()

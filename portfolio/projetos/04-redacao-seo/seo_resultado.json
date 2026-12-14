@@ -1,0 +1,80 @@
+{
+  "arquivo": "artigo.md",
+  "palavra_chave": "separar finanças pessoais e do MEI",
+  "palavras": 1249,
+  "ocorrencias_exatas": 1,
+  "paragrafos_com_todos_os_termos": 2,
+  "flesch_pt": 74.8,
+  "media_palavras_frase": 14.9,
+  "h2": [
+    "Por que misturar as contas é tão perigoso",
+    "Passo 1: abra uma conta PJ só para o negócio",
+    "Passo 2: defina o seu pró-labore",
+    "Passo 3: registre todas as entradas e saídas",
+    "Passo 4: crie um fluxo de caixa simples",
+    "Passo 5: monte uma reserva para o negócio",
+    "Exemplo prático: a confeitaria da Carla",
+    "Ferramentas gratuitas que ajudam",
+    "Erros comuns depois de separar as contas",
+    "Resumo: seu checklist",
+    "Perguntas frequentes"
+  ],
+  "checks": [
+    {
+      "item": "Title entre 30 e 60 caracteres",
+      "ok": true,
+      "valor": "57 car."
+    },
+    {
+      "item": "Meta description entre 120 e 160 caracteres",
+      "ok": true,
+      "valor": "145 car."
+    },
+    {
+      "item": "Exatamente 1 H1",
+      "ok": true,
+      "valor": "1"
+    },
+    {
+      "item": "Palavra-chave (termos) no H1",
+      "ok": true,
+      "valor": "Como separar as finanças pessoais e as do MEI em 5 passos"
+    },
+    {
+      "item": "Palavra-chave no 1º ou 2º parágrafo",
+      "ok": true,
+      "valor": ""
+    },
+    {
+      "item": "Slug curto com a palavra-chave",
+      "ok": true,
+      "valor": "como-separar-financas-pessoais-e-do-mei"
+    },
+    {
+      "item": "Pelo menos 5 H2",
+      "ok": true,
+      "valor": "11 H2, 4 H3"
+    },
+    {
+      "item": "Mais de 1.200 palavras",
+      "ok": true,
+      "valor": "1249 palavras"
+    },
+    {
+      "item": "Frases com média ≤ 20 palavras",
+      "ok": true,
+      "valor": "14.9"
+    },
+    {
+      "item": "Legibilidade Flesch-PT ≥ 50 (fácil/médio)",
+      "ok": true,
+      "valor": "75"
+    },
+    {
+      "item": "Seção de FAQ (rich results)",
+      "ok": true,
+      "valor": ""
+    }
+  ],
+  "nota": 100
+}

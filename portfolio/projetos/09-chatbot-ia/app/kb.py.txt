@@ -1,0 +1,77 @@
+"""Recuperação (o "R" do RAG) com BM25 implementado do zero — sem banco vetorial.
+
+Para uma base de dezenas de tópicos, BM25 é rápido, explicável e não custa nada por consulta.
+Se a base crescer para milhares de documentos, troca-se por embeddings + pgvector sem mudar a interface.
+"""
+from __future__ import annotations
+
+import math
+import re
+import unicodedata
+from dataclasses import dataclass
+from pathlib import Path
+
+STOP = set("a o as os de da do das dos e em um uma para por com no na nos nas que se qual quanto quanta "
+           "é eu meu minha voces vocês voce você tem ter sao são ao à como".split())
+
+
+# Expansão de consulta: como o cliente fala -> como a base escreve (radicais de 6 letras)
+SINONIMOS = {
+    "conser": ["manute", "corret"], "arruma": ["manute", "corret"], "reparo": ["manute"],
+    "custa": ["preco", "valor"], "cobram": ["preco", "valor"], "valor": ["preco"],
+    "dias": ["prazo"], "demora": ["prazo"], "quando": ["prazo", "agenda"], "vir": ["visita"],
+    "limpar": ["limpez", "higien"], "lavar": ["limpez", "higien"], "parcel": ["pagame"],
+    "cartao": ["pagame"], "pix": ["pagame"], "abrem": ["horari"], "fecham": ["horari"],
+}
+
+
+def expandir(toks: list[str]) -> list[str]:
+    out = list(toks)
+    for t in toks:
+        out += SINONIMOS.get(t, [])
+    return out
+
+
+def tokens(t: str) -> list[str]:
+    t = "".join(c for c in unicodedata.normalize("NFD", t.lower()) if unicodedata.category(c) != "Mn")
+    out = []
+    for w in re.findall(r"[a-z0-9]+", t):
+        if w in STOP or len(w) < 2:
+            continue
+        out.append(w[:6])  # "stemming" leve: geladeira/geladeiras, instalar/instalação -> mesmo radical
+    return out
+
+
+@dataclass
+class Trecho:
+    titulo: str
+    texto: str
+
+
+class BaseConhecimento:
+    def __init__(self, caminho: str | Path, k1: float = 1.5, b: float = 0.75):
+        md = Path(caminho).read_text(encoding="utf-8")
+        partes = re.split(r"^## ", md, flags=re.M)[1:]
+        self.trechos = [Trecho(p.split("\n", 1)[0].strip(), p.split("\n", 1)[1].strip()) for p in partes]
+        # título pesa em dobro: é o "assunto" do trecho
+        self.docs = [tokens(t.titulo) * 2 + tokens(t.texto) for t in self.trechos]
+        self.avg = sum(map(len, self.docs)) / len(self.docs)
+        n = len(self.docs)
+        df: dict[str, int] = {}
+        for d in self.docs:
+            for w in set(d):
+                df[w] = df.get(w, 0) + 1
+        self.idf = {w: math.log(1 + (n - f + .5) / (f + .5)) for w, f in df.items()}
+        self.k1, self.b = k1, b
+
+    def buscar(self, pergunta: str, k: int = 3) -> list[tuple[float, Trecho]]:
+        q = expandir(tokens(pergunta))
+        res = []
+        for doc, tr in zip(self.docs, self.trechos):
+            s = 0.0
+            for w in q:
+                f = doc.count(w)
+                if f:
+                    s += self.idf.get(w, 0) * f * (self.k1 + 1) / (f + self.k1 * (1 - self.b + self.b * len(doc) / self.avg))
+            res.append((s, tr))
+        return sorted(res, key=lambda x: -x[0])[:k]

@@ -1,0 +1,52 @@
+"""Ponto de entrada:  python -m monitor [--config config.toml]
+
+Fluxo: coleta todas as lojas -> salva no SQLite -> compara com a execução anterior
+-> gera planilha Excel -> envia alertas. Agende com cron (Linux) ou Agendador de Tarefas (Windows).
+"""
+import argparse
+import logging
+import sys
+import tomllib
+from pathlib import Path
+
+import pandas as pd
+
+from .armazenamento import Historico
+from .coleta import Coletor
+from .relatorios import enviar, gerar_excel
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description="Monitor de preços com alertas")
+    ap.add_argument("--config", default="config.toml")
+    a = ap.parse_args(argv)
+    cfg = tomllib.loads(Path(a.config).read_text(encoding="utf-8"))
+    g = cfg["geral"]
+    Path(g["banco"]).parent.mkdir(parents=True, exist_ok=True)
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s",
+                        handlers=[logging.StreamHandler(sys.stdout), logging.FileHandler(Path(g["banco"]).parent / "monitor.log", encoding="utf-8")])
+    log = logging.getLogger("monitor")
+
+    col, itens, falhas = Coletor(g), [], []
+    for loja in cfg["lojas"]:
+        try:
+            itens += col.coletar_loja(loja)
+        except Exception as e:  # uma loja fora do ar não derruba as outras
+            log.error("Loja %s falhou: %s", loja["nome"], e)
+            falhas.append(loja["nome"])
+    if not itens:
+        log.error("Nenhum item coletado. Abortando.")
+        return 2
+
+    h = Historico(g["banco"])
+    ex = h.salvar(itens)
+    alertas = h.comparar(ex, cfg["alertas"])
+    atual = pd.DataFrame([i.__dict__ for i in itens]).rename(columns={"nome": "produto"})
+    gerar_excel(g["planilha"], atual, h.historico_df(), alertas)
+    enviar(alertas, cfg["alertas"], anexo=g["planilha"])
+    log.info("Execução %d concluída: %d itens, %d alertas, lojas com falha: %s", ex, len(itens), len(alertas), falhas or "nenhuma")
+    return 1 if falhas else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,36 @@
+# Configuração do monitor de preços. Para adicionar uma loja, copie um bloco [[lojas]].
+
+[geral]
+banco = "dados/historico.sqlite"
+planilha = "dados/relatorio_precos.xlsx"
+intervalo_entre_requisicoes_s = 1.0   # educação com o site: no máximo 1 req/s
+timeout_s = 15
+tentativas = 3
+user_agent = "MonitorPrecosBot/1.0 (+contato@seudominio.example)"
+
+[alertas]
+queda_minima_pct = 10        # alerta se o preço cair 10% ou mais
+alta_minima_pct = 15         # alerta se subir 15% ou mais
+avisar_esgotado = true
+email_para = ""              # vazio = só registra (modo seco). SMTP via variáveis de ambiente
+telegram = false             # usa TELEGRAM_TOKEN e TELEGRAM_CHAT_ID do ambiente
+
+[[lojas]]
+nome = "Loja A"
+url_inicial = "http://localhost:8800/loja_a/page1.html"
+item = ".product-card"
+nome_produto = ".title"
+preco = ".price"
+sku_attr = "data-sku"
+esgotado = ".badge.out"
+proxima_pagina = "a.next"
+
+[[lojas]]
+nome = "Loja B"
+url_inicial = "http://localhost:8800/loja_b/page1.html"
+item = "tr.item"
+nome_produto = "td.nome"
+preco = "td.valor"
+sku_attr = "id"
+disponibilidade = "td.disp"
+texto_indisponivel = "Indisponível"

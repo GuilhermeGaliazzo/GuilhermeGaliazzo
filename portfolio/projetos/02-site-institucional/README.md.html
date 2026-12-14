@@ -1,0 +1,207 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>README.md</title>
+<style>body{margin:0;font:16px/1.6 system-ui,-apple-system,Segoe UI,Inter,sans-serif;background:#f7f5f9;color:#1d1622}
+header{background:#1a0f1f;color:#fff;padding:14px max(4vw,16px);display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+header b{margin-right:auto;font-size:15px}header a{color:#ff8fa3;font-weight:600;text-decoration:none;font-size:15px}
+main{max-width:1000px;margin:0 auto;padding:28px max(4vw,16px) 60px}h1{font-size:26px;margin:0 0 4px}.sub{color:#6b5e74;margin:0 0 20px;font-size:14px}
+.box{background:#fff;border:1px solid #e4dcea;border-radius:12px;overflow:auto}pre{margin:0;padding:18px;font:13.5px/1.55 ui-monospace,Menlo,Consolas,monospace}
+.md{padding:8px 26px}.md pre{background:#f4f0f7;border-radius:8px}.md code{background:#f4f0f7;padding:1px 5px;border-radius:4px}.md table{border-collapse:collapse}.md td,.md th{border:1px solid #e4dcea;padding:6px 10px}
+table.csv{border-collapse:collapse;font-size:13.5px;width:100%}table.csv td,table.csv th{border-bottom:1px solid #eee;padding:6px 10px;text-align:left;white-space:nowrap}table.csv th{background:#f4f0f7}
+img,video{max-width:100%;display:block;margin:0 auto;border-radius:10px}pre { line-height: 125%; }
+td.linenos .normal { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.hl .hll { background-color: #ffffcc }
+.hl { background: #f0f0f0; }
+.hl .c { color: #60A0B0; font-style: italic } /* Comment */
+.hl .err { border: 1px solid #F00 } /* Error */
+.hl .k { color: #007020; font-weight: bold } /* Keyword */
+.hl .o { color: #666 } /* Operator */
+.hl .ch { color: #60A0B0; font-style: italic } /* Comment.Hashbang */
+.hl .cm { color: #60A0B0; font-style: italic } /* Comment.Multiline */
+.hl .cp { color: #007020 } /* Comment.Preproc */
+.hl .cpf { color: #60A0B0; font-style: italic } /* Comment.PreprocFile */
+.hl .c1 { color: #60A0B0; font-style: italic } /* Comment.Single */
+.hl .cs { color: #60A0B0; background-color: #FFF0F0 } /* Comment.Special */
+.hl .gd { color: #A00000 } /* Generic.Deleted */
+.hl .ge { font-style: italic } /* Generic.Emph */
+.hl .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.hl .gr { color: #F00 } /* Generic.Error */
+.hl .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.hl .gi { color: #00A000 } /* Generic.Inserted */
+.hl .go { color: #888 } /* Generic.Output */
+.hl .gp { color: #C65D09; font-weight: bold } /* Generic.Prompt */
+.hl .gs { font-weight: bold } /* Generic.Strong */
+.hl .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.hl .gt { color: #04D } /* Generic.Traceback */
+.hl .kc { color: #007020; font-weight: bold } /* Keyword.Constant */
+.hl .kd { color: #007020; font-weight: bold } /* Keyword.Declaration */
+.hl .kn { color: #007020; font-weight: bold } /* Keyword.Namespace */
+.hl .kp { color: #007020 } /* Keyword.Pseudo */
+.hl .kr { color: #007020; font-weight: bold } /* Keyword.Reserved */
+.hl .kt { color: #902000 } /* Keyword.Type */
+.hl .m { color: #40A070 } /* Literal.Number */
+.hl .s { color: #4070A0 } /* Literal.String */
+.hl .na { color: #4070A0 } /* Name.Attribute */
+.hl .nb { color: #007020 } /* Name.Builtin */
+.hl .nc { color: #0E84B5; font-weight: bold } /* Name.Class */
+.hl .no { color: #60ADD5 } /* Name.Constant */
+.hl .nd { color: #555; font-weight: bold } /* Name.Decorator */
+.hl .ni { color: #D55537; font-weight: bold } /* Name.Entity */
+.hl .ne { color: #007020 } /* Name.Exception */
+.hl .nf { color: #06287E } /* Name.Function */
+.hl .nl { color: #002070; font-weight: bold } /* Name.Label */
+.hl .nn { color: #0E84B5; font-weight: bold } /* Name.Namespace */
+.hl .nt { color: #062873; font-weight: bold } /* Name.Tag */
+.hl .nv { color: #BB60D5 } /* Name.Variable */
+.hl .ow { color: #007020; font-weight: bold } /* Operator.Word */
+.hl .w { color: #BBB } /* Text.Whitespace */
+.hl .mb { color: #40A070 } /* Literal.Number.Bin */
+.hl .mf { color: #40A070 } /* Literal.Number.Float */
+.hl .mh { color: #40A070 } /* Literal.Number.Hex */
+.hl .mi { color: #40A070 } /* Literal.Number.Integer */
+.hl .mo { color: #40A070 } /* Literal.Number.Oct */
+.hl .sa { color: #4070A0 } /* Literal.String.Affix */
+.hl .sb { color: #4070A0 } /* Literal.String.Backtick */
+.hl .sc { color: #4070A0 } /* Literal.String.Char */
+.hl .dl { color: #4070A0 } /* Literal.String.Delimiter */
+.hl .sd { color: #4070A0; font-style: italic } /* Literal.String.Doc */
+.hl .s2 { color: #4070A0 } /* Literal.String.Double */
+.hl .se { color: #4070A0; font-weight: bold } /* Literal.String.Escape */
+.hl .sh { color: #4070A0 } /* Literal.String.Heredoc */
+.hl .si { color: #70A0D0; font-style: italic } /* Literal.String.Interpol */
+.hl .sx { color: #C65D09 } /* Literal.String.Other */
+.hl .sr { color: #235388 } /* Literal.String.Regex */
+.hl .s1 { color: #4070A0 } /* Literal.String.Single */
+.hl .ss { color: #517918 } /* Literal.String.Symbol */
+.hl .bp { color: #007020 } /* Name.Builtin.Pseudo */
+.hl .fm { color: #06287E } /* Name.Function.Magic */
+.hl .vc { color: #BB60D5 } /* Name.Variable.Class */
+.hl .vg { color: #BB60D5 } /* Name.Variable.Global */
+.hl .vi { color: #BB60D5 } /* Name.Variable.Instance */
+.hl .vm { color: #BB60D5 } /* Name.Variable.Magic */
+.hl .il { color: #40A070 } /* Literal.Number.Integer.Long */</style></head><body>
+<header><b>Projeto 02 · Site institucional</b><a href="doc.html">Documentação técnica</a><a href="../../index.html#projetos">Voltar ao portfólio</a></header>
+<main><h1>README.md</h1><p class="sub">Projeto 02 · Site institucional</p><div class="box md"><h1>02 · Site institucional com blog integrado: Prumo Segurança do Trabalho</h1>
+<blockquote>
+<p><strong>Categoria:</strong> Desenvolvimento web / Site institucional · <strong>Tipo:</strong> projeto conceitual baseado em vaga real · <strong>Cliente:</strong> fictício</p>
+</blockquote>
+<h2>1. Briefing</h2>
+<p>Baseado numa vaga da Workana: <em>"site profissional no formato landing page focado em Segurança do Trabalho, otimizado para captação de leads"</em>, com <strong>blog integrado</strong> para artigos. A empresa <strong>Prumo</strong> é fictícia.</p>
+<table>
+<thead>
+<tr>
+<th>Requisito</th>
+<th>Solução</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Página profissional focada em conversão</td>
+<td>Home com proposta clara, prova de autoridade (NRs atendidas) e 3 CTAs</td>
+</tr>
+<tr>
+<td>Captação de leads</td>
+<td>Formulário de orçamento em <strong>2 etapas</strong> + botão flutuante de WhatsApp com mensagem pronta</td>
+</tr>
+<tr>
+<td>Blog integrado</td>
+<td>Gerador estático: o cliente escreve um arquivo <code>.md</code> e roda <code>build.py</code></td>
+</tr>
+<tr>
+<td>Conteúdo estratégico / SEO</td>
+<td>3 artigos escritos, sitemap.xml, robots.txt, RSS, JSON-LD <code>LocalBusiness</code> e <code>BlogPosting</code></td>
+</tr>
+</tbody>
+</table>
+<h2>2. Estrutura</h2>
+<pre><code>02-site-institucional/
+├── build.py                 # gerador do site (Python + Jinja2 + Markdown)
+├── content/posts/*.md       # artigos do blog com front matter
+├── templates/               # base, home, serviços, contato, lista do blog, post
+├── static/css/site.css      # identidade visual &quot;sinalização de segurança&quot;
+├── static/js/site.js        # menu mobile, busca, barra de leitura, formulário em etapas
+└── dist/                    # site pronto (gerado), é isso que vai para a hospedagem
+</code></pre>
+<h2>3. Tecnologias e por quê</h2>
+<table>
+<thead>
+<tr>
+<th>Tecnologia</th>
+<th>Por quê</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Gerador estático próprio (≈150 linhas de Python)</strong></td>
+<td>Blog sem banco de dados, sem painel para hackear, sem plugin para atualizar. Hospedagem grátis em Netlify/Cloudflare Pages. Mostra domínio técnico além de "instalei o WordPress"</td>
+</tr>
+<tr>
+<td><strong>Jinja2</strong></td>
+<td>Herança de templates: header e footer escritos uma vez (<code>base.html</code>)</td>
+</tr>
+<tr>
+<td><strong>Markdown</strong></td>
+<td>O cliente (ou um redator) escreve posts sem saber HTML; tabelas e citações funcionam</td>
+</tr>
+<tr>
+<td><strong>Extensão <code>toc</code></strong></td>
+<td>Sumário automático em cada artigo, com âncoras, bom para SEO e leitura</td>
+</tr>
+<tr>
+<td><strong>RSS (<code>feed.xml</code>)</strong></td>
+<td>Permite newsletter automática (Mailchimp, RD Station) a partir do blog</td>
+</tr>
+<tr>
+<td><strong>CSS puro</strong></td>
+<td>Identidade forte (amarelo/grafite de sinalização, botões com sombra sólida) sem framework</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Por que não WordPress?</strong> A vaga não exigia CMS específico. Para uma consultoria que posta 2 a 4 artigos por mês, um site estático é mais rápido, mais seguro e não tem custo de manutenção. Se o cliente quiser editar pelo navegador, dá para plugar um CMS headless (Decap CMS) no mesmo repositório, sem reescrever nada.</p>
+<h2>4. Decisões de UX e conversão</h2>
+<ul>
+<li><strong>Formulário em 2 etapas:</strong> começa por perguntas fáceis sobre a empresa e só depois pede contato. Esse padrão reduz a sensação de esforço; a pergunta "nº de funcionários" já qualifica o lead.</li>
+<li><strong>Pré-preenchimento:</strong> o botão "Pedir orçamento" de cada serviço leva <code>?servico=NR-35</code> e o formulário já chega preenchido.</li>
+<li><strong>WhatsApp flutuante</strong> com texto pronto (<code>wa.me/?text=</code>): para serviços B2B locais, é o canal de maior resposta no Brasil.</li>
+<li><strong>Busca no blog</strong> sem servidor, ignorando acentos (<code>normalize('NFD')</code>).</li>
+<li><strong>Barra de progresso</strong> e sumário fixo nos artigos para aumentar o tempo de leitura.</li>
+<li><strong>CTA no fim de cada post</strong> transforma leitor em lead.</li>
+</ul>
+<h2>5. Conteúdo</h2>
+<p>Três artigos originais (PGR / NR-1, erros na NR-35, gestão de EPI / NR-6), escritos em linguagem simples para gestores e RH, com tabela, citação e checklist. As informações seguem o texto das normas em termos gerais. Num projeto real, um técnico de segurança do cliente revisaria antes de publicar.</p>
+<h2>6. Como usar</h2>
+<pre><code class="language-bash">pip install markdown jinja2
+python3 build.py           # gera dist/
+python3 build.py --serve   # gera e abre em http://localhost:8000
+</code></pre>
+<p>Novo post: criar <code>content/posts/AAAA-MM-DD-titulo.md</code> com <code>title</code>, <code>slug</code>, <code>description</code>, <code>date</code> e <code>tags</code> e rodar o build. Com GitHub + Netlify, cada commit publica sozinho.</p>
+<h2>7. Testes</h2>
+<ul>
+<li>Build gera 7 páginas + sitemap + RSS sem avisos.</li>
+<li>Home e artigo renderizados em 1366 px sem erros no console. Menu colapsa em &lt; 760 px.</li>
+</ul>
+<h2>Tempo e valor</h2>
+<table>
+<thead>
+<tr>
+<th>Medida</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tempo de produção registrado (com IA, relógio do ambiente)</td>
+<td><strong>2,9 min</strong></td>
+</tr>
+<tr>
+<td>Estimativa para um freelancer sem IA <em>(estimativa própria)</em></td>
+<td>20–35 h</td>
+</tr>
+<tr>
+<td>Faixa de mercado no Brasil</td>
+<td>R$ 3.000 – R$ 8.000 por site (<a href="https://www.freelasemcrise.com.br/quanto-cobrar/criar-site-wordpress">fonte</a>)</td>
+</tr>
+</tbody>
+</table>
+<p>O tempo registrado cobre a construção, os testes e a documentação deste projeto, mas não a pesquisa inicial de vagas, que foi feita uma vez para todos. A estimativa sem IA é uma referência de ordem de grandeza, não uma medição.</p></div></main></body></html>

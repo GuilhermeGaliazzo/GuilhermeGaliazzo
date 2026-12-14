@@ -1,0 +1,117 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E-book diagramado: Cozinha Fácil</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="../../assets/doc.css"></head>
+<body style="--c:var(--l2)"><header class="top"><nav><a href="../../index.html#projetos">← Portfólio</a> · Projeto 10 de 12</nav>
+<span class="tag"><i></i>Conteúdo</span><h1>E-book diagramado: Cozinha Fácil</h1>
+<p style="max-width:62ch;color:var(--mut);margin:0">13 páginas A5 com capa, sumário, guia de economia e 10 receitas originais, geradas de HTML/CSS para PDF.</p><div class="cta"><a href="cozinha-facil.html">Ver o e-book</a><a href="cozinha-facil.pdf.html">PDF (A5)</a></div></header><main><blockquote>
+<p><strong>Categoria:</strong> Redação / Design editorial / Infoprodutos · <strong>Tipo:</strong> projeto conceitual baseado em vaga real</p>
+</blockquote>
+<h2>1. Briefing</h2>
+<p>Projeto do 99Freelas (nov/2026, nível iniciante, 21 propostas): <em>"Criação de e-book de receitas deliciosas e econômicas para o dia a dia"</em>, intitulado <strong>"Cozinha Fácil"</strong>, entregue em <strong>PDF com design profissional</strong>. É um pedido muito comum de quem vende infoprodutos na Hotmart e na Kiwify.</p>
+<h2>2. Entregáveis</h2>
+<table>
+<thead>
+<tr>
+<th>Arquivo</th>
+<th>O que é</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cozinha-facil.pdf</code></td>
+<td>E-book final, 13 páginas A5 (formato que lê bem no celular e imprime em A4 dobrado)</td>
+</tr>
+<tr>
+<td><code>cozinha-facil.html</code></td>
+<td>Versão web do mesmo conteúdo</td>
+</tr>
+<tr>
+<td><code>receitas.py</code></td>
+<td>Todo o texto separado do layout: o cliente revisa as receitas sem mexer no design</td>
+</tr>
+<tr>
+<td><code>gerar_ebook.py</code></td>
+<td>Gera HTML e PDF com um comando</td>
+</tr>
+<tr>
+<td><code>previews/</code></td>
+<td>Imagens das páginas para divulgação</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Conteúdo:</strong> capa · sumário com paginação · página "Como economizar na cozinha" (5 hábitos + despensa básica) · 10 receitas originais, cada uma com categoria, tempo, porções, indicador de custo relativo, ingredientes, modo de preparo e "dica da economia".</p>
+<h2>3. Por que HTML/CSS → PDF e não Canva ou InDesign</h2>
+<table>
+<thead>
+<tr>
+<th>Critério</th>
+<th>HTML/CSS + Chromium</th>
+<th>Canva / InDesign</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Trocar 1 ingrediente em 10 páginas</td>
+<td>Edita <code>receitas.py</code> e roda de novo</td>
+<td>Página por página</td>
+</tr>
+<tr>
+<td>Consistência</td>
+<td>Um template para todas as receitas: impossível sair desalinhado</td>
+<td>Depende de atenção manual</td>
+</tr>
+<tr>
+<td>Versões (outro título, outra cor, edição 2)</td>
+<td>Minutos</td>
+<td>Horas</td>
+</tr>
+<tr>
+<td>Licença</td>
+<td>Gratuita</td>
+<td>Paga</td>
+</tr>
+<tr>
+<td>Quando usar a outra</td>
+<td>Se o cliente quiser editar sozinho visualmente, entrego também no Canva</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>Detalhes técnicos: <code>@page { size: A5 }</code>, unidades em milímetros, cada receita numa página fixa (<code>page-break-after</code>), cor por receita via variável CSS <code>--c</code>, ilustrações vetoriais próprias em SVG (sem foto de banco de imagens, então sem problema de direitos autorais), exportação com <code>page.pdf(prefer_css_page_size=True)</code> do Playwright.</p>
+<h2>4. Decisões de design</h2>
+<ul>
+<li><strong>Paleta terracota e creme:</strong> remete a cozinha caseira e comida quente; amarelo de destaque na capa.</li>
+<li><strong>Serifa nos títulos, sem serifa no corpo:</strong> aconchego + legibilidade em tela pequena.</li>
+<li><strong>Ingredientes à esquerda, preparo à direita:</strong> o leitor confere o que tem antes de começar.</li>
+<li><strong>Indicador de custo (R$ / R$R$) relativo</strong>, e não em reais: preço muda todo mês e por região; um valor fixo deixaria o e-book desatualizado rápido.</li>
+<li><strong>Corpo de 9,8 pt</strong> nas receitas: a primeira versão usava 8,7 pt e deixava espaço vazio; aumentei para ler melhor no celular.</li>
+</ul>
+<h2>5. Revisão</h2>
+<ul>
+<li>Conferi a paginação do sumário contra o PDF gerado (13 páginas).</li>
+<li>Corrigi uma instrução ambígua no macarrão com sardinha ("na mesma panela usada depois" → "em outra panela").</li>
+<li>As receitas são clássicas da cozinha brasileira caseira, com tempos e temperaturas usuais. Num trabalho real, cada receita seria testada na cozinha e fotografada.</li>
+</ul>
+<h2>Tempo e valor</h2>
+<table>
+<thead>
+<tr>
+<th>Medida</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tempo de produção registrado (com IA, relógio do ambiente)</td>
+<td><strong>1,7 min</strong></td>
+</tr>
+<tr>
+<td>Estimativa para um freelancer sem IA <em>(estimativa própria)</em></td>
+<td>12–20 h</td>
+</tr>
+<tr>
+<td>Faixa de mercado no Brasil</td>
+<td>R$ 800 – R$ 2.000 por e-book de ~10 páginas (<a href="https://www.freelasemcrise.com.br/quanto-cobrar/producao-ebook">fonte</a>)</td>
+</tr>
+</tbody>
+</table>
+<p>O tempo registrado cobre a construção, os testes e a documentação deste projeto, mas não a pesquisa inicial de vagas, que foi feita uma vez para todos. A estimativa sem IA é uma referência de ordem de grandeza, não uma medição.</p><div class="files"><b>Arquivos desta pasta</b><ul><li><a href="README.md.html">README.md</a></li><li><a href="cozinha-facil.html">cozinha-facil.html</a></li><li><a href="cozinha-facil.pdf.html">cozinha-facil.pdf</a></li><li><a href="gerar_ebook.py.txt.html">gerar_ebook.py</a></li><li><a href="receitas.py.txt.html">receitas.py</a></li></ul><p style="margin:10px 0 0;color:var(--mut)">O código completo de todas as pastas está no pacote .zip do portfólio.</p></div></main><section id="arquivos" style="max-width:900px;margin:40px auto;padding:0 20px"><h2>Todos os arquivos do projeto</h2><p>Clique para ver cada arquivo formatado.</p><ul style="columns:2;column-gap:32px;line-height:1.9"><li><a href="README.md.html">README.md</a></li><li><a href="cozinha-facil.html">cozinha-facil.html</a></li><li><a href="cozinha-facil.pdf.html">cozinha-facil.pdf</a></li><li><a href="gerar_ebook.py.txt.html">gerar_ebook.py</a></li><li><a href="previews/p-01.png.html">previews/p-01.png</a></li><li><a href="previews/p-02.png.html">previews/p-02.png</a></li><li><a href="previews/p-03.png.html">previews/p-03.png</a></li><li><a href="previews/p-04.png.html">previews/p-04.png</a></li><li><a href="previews/p-05.png.html">previews/p-05.png</a></li><li><a href="previews/p-06.png.html">previews/p-06.png</a></li><li><a href="previews/p-07.png.html">previews/p-07.png</a></li><li><a href="previews/p-08.png.html">previews/p-08.png</a></li><li><a href="previews/p-09.png.html">previews/p-09.png</a></li><li><a href="previews/p-10.png.html">previews/p-10.png</a></li><li><a href="previews/p-11.png.html">previews/p-11.png</a></li><li><a href="previews/p-12.png.html">previews/p-12.png</a></li><li><a href="previews/p-13.png.html">previews/p-13.png</a></li><li><a href="receitas.py.txt.html">receitas.py</a></li></ul></section></body></html>

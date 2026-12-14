@@ -1,0 +1,88 @@
+#!/usr/bin/env python3
+"""Checklist de SEO on-page para artigos em Markdown (com front matter).
+
+Mede: tamanho do title/meta, palavra-chave no H1, no 1º parágrafo, em H2 e no slug,
+densidade da palavra-chave, contagem de palavras, estrutura de títulos, tamanho médio
+de frase e o Índice de Legibilidade Flesch adaptado ao português (Martins et al., 1996).
+
+Uso: python3 seo_check.py artigo.md [--json saida.json]
+"""
+from __future__ import annotations
+
+import json
+import re
+import sys
+import unicodedata
+from pathlib import Path
+
+VOGAIS = "aeiouáéíóúâêôãõàü"
+
+
+def norm(s: str) -> str:
+    return "".join(c for c in unicodedata.normalize("NFD", s.lower()) if unicodedata.category(c) != "Mn")
+
+
+def silabas(palavra: str) -> int:
+    """Aproximação: conta grupos de vogais (bom o bastante para o índice)."""
+    return max(1, len(re.findall(rf"[{VOGAIS}]+", palavra.lower())))
+
+
+def analisar(path: Path) -> dict:
+    raw = path.read_text(encoding="utf-8")
+    fm_txt, body = re.match(r"^---\n(.*?)\n---\n(.*)$", raw, re.S).groups()
+    fm = dict(l.split(":", 1) for l in fm_txt.splitlines() if ":" in l)
+    fm = {k.strip(): v.strip() for k, v in fm.items()}
+    kw = fm["keyword"]
+
+    h1 = re.findall(r"^# (.+)$", body, re.M)
+    h2 = re.findall(r"^## (.+)$", body, re.M)
+    h3 = re.findall(r"^### (.+)$", body, re.M)
+    # texto corrido: remove títulos, tabelas, marcações
+    texto = re.sub(r"^#.*$|^\|.*$|^- \[.\].*$", "", body, flags=re.M)
+    texto = re.sub(r"[*>_`]", "", texto)
+    palavras = re.findall(r"[A-Za-zÀ-ÿ]+", texto)
+    frases = [f for f in re.split(r"[.!?]+\s", texto) if len(f.split()) > 2]
+    paragrafos = [p.strip() for p in texto.split("\n\n") if len(p.split()) > 8]
+
+    n_pal = len(palavras)
+    n_sil = sum(silabas(p) for p in palavras)
+    asl = n_pal / len(frases)            # palavras por frase
+    asw = n_sil / n_pal                  # sílabas por palavra
+    flesch_pt = 248.835 - 1.015 * asl - 84.6 * asw
+
+    nb, nk = norm(body), norm(kw)
+    ocorr = nb.count(nk)
+    # variação aceita: palavras da keyword próximas (ex.: "separar as finanças pessoais e as do MEI")
+    termos = [t for t in nk.split() if len(t) > 2]
+    parcial = sum(1 for p in paragrafos if all(t in norm(p) for t in termos))
+
+    checks = [
+        ("Title entre 30 e 60 caracteres", 30 <= len(fm["meta_title"]) <= 60, f"{len(fm['meta_title'])} car."),
+        ("Meta description entre 120 e 160 caracteres", 120 <= len(fm["meta_description"]) <= 160, f"{len(fm['meta_description'])} car."),
+        ("Exatamente 1 H1", len(h1) == 1, f"{len(h1)}"),
+        ("Palavra-chave (termos) no H1", all(t in norm(h1[0]) for t in termos), h1[0]),
+        ("Palavra-chave no 1º ou 2º parágrafo", any(all(t in norm(p) for t in termos) for p in paragrafos[:2]), ""),
+        ("Slug curto com a palavra-chave", len(fm["slug"]) <= 60 and "mei" in fm["slug"], fm["slug"]),
+        ("Pelo menos 5 H2", len(h2) >= 5, f"{len(h2)} H2, {len(h3)} H3"),
+        ("Mais de 1.200 palavras", n_pal >= 1200, f"{n_pal} palavras"),
+        ("Frases com média ≤ 20 palavras", asl <= 20, f"{asl:.1f}"),
+        ("Legibilidade Flesch-PT ≥ 50 (fácil/médio)", flesch_pt >= 50, f"{flesch_pt:.0f}"),
+        ("Seção de FAQ (rich results)", any("pergunta" in norm(h) for h in h2), ""),
+    ]
+    return {
+        "arquivo": path.name, "palavra_chave": kw, "palavras": n_pal,
+        "ocorrencias_exatas": ocorr, "paragrafos_com_todos_os_termos": parcial,
+        "flesch_pt": round(flesch_pt, 1), "media_palavras_frase": round(asl, 1),
+        "h2": h2, "checks": [{"item": c, "ok": ok, "valor": v} for c, ok, v in checks],
+        "nota": round(100 * sum(ok for _, ok, _ in checks) / len(checks)),
+    }
+
+
+if __name__ == "__main__":
+    r = analisar(Path(sys.argv[1]))
+    for c in r["checks"]:
+        print(("✔" if c["ok"] else "✘"), c["item"], "—", c["valor"])
+    print(f"\nPalavras: {r['palavras']} · Flesch-PT: {r['flesch_pt']} · "
+          f"parágrafos com a palavra-chave: {r['paragrafos_com_todos_os_termos']} · NOTA: {r['nota']}/100")
+    if "--json" in sys.argv:
+        Path(sys.argv[sys.argv.index("--json") + 1]).write_text(json.dumps(r, ensure_ascii=False, indent=2), encoding="utf-8")

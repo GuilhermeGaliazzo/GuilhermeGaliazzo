@@ -1,0 +1,12 @@
+"""Embute a base de conhecimento e os sinônimos no simulador, mantendo Python e JS sincronizados."""
+import json
+from pathlib import Path
+
+from app.kb import SINONIMOS
+
+raiz = Path(__file__).parent
+tpl = (raiz / "static/simulador.template.html").read_text(encoding="utf-8")
+kb = (raiz / "kb/base_conhecimento.md").read_text(encoding="utf-8")
+html = tpl.replace('/*KB*/""', json.dumps(kb, ensure_ascii=False)).replace("/*SIN*/{}", json.dumps(SINONIMOS))
+(raiz / "static/simulador.html").write_text(html, encoding="utf-8")
+print("static/simulador.html gerado")

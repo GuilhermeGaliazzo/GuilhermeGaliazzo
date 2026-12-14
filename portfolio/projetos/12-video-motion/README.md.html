@@ -1,0 +1,187 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>README.md</title>
+<style>body{margin:0;font:16px/1.6 system-ui,-apple-system,Segoe UI,Inter,sans-serif;background:#f7f5f9;color:#1d1622}
+header{background:#1a0f1f;color:#fff;padding:14px max(4vw,16px);display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+header b{margin-right:auto;font-size:15px}header a{color:#ff8fa3;font-weight:600;text-decoration:none;font-size:15px}
+main{max-width:1000px;margin:0 auto;padding:28px max(4vw,16px) 60px}h1{font-size:26px;margin:0 0 4px}.sub{color:#6b5e74;margin:0 0 20px;font-size:14px}
+.box{background:#fff;border:1px solid #e4dcea;border-radius:12px;overflow:auto}pre{margin:0;padding:18px;font:13.5px/1.55 ui-monospace,Menlo,Consolas,monospace}
+.md{padding:8px 26px}.md pre{background:#f4f0f7;border-radius:8px}.md code{background:#f4f0f7;padding:1px 5px;border-radius:4px}.md table{border-collapse:collapse}.md td,.md th{border:1px solid #e4dcea;padding:6px 10px}
+table.csv{border-collapse:collapse;font-size:13.5px;width:100%}table.csv td,table.csv th{border-bottom:1px solid #eee;padding:6px 10px;text-align:left;white-space:nowrap}table.csv th{background:#f4f0f7}
+img,video{max-width:100%;display:block;margin:0 auto;border-radius:10px}pre { line-height: 125%; }
+td.linenos .normal { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.hl .hll { background-color: #ffffcc }
+.hl { background: #f0f0f0; }
+.hl .c { color: #60A0B0; font-style: italic } /* Comment */
+.hl .err { border: 1px solid #F00 } /* Error */
+.hl .k { color: #007020; font-weight: bold } /* Keyword */
+.hl .o { color: #666 } /* Operator */
+.hl .ch { color: #60A0B0; font-style: italic } /* Comment.Hashbang */
+.hl .cm { color: #60A0B0; font-style: italic } /* Comment.Multiline */
+.hl .cp { color: #007020 } /* Comment.Preproc */
+.hl .cpf { color: #60A0B0; font-style: italic } /* Comment.PreprocFile */
+.hl .c1 { color: #60A0B0; font-style: italic } /* Comment.Single */
+.hl .cs { color: #60A0B0; background-color: #FFF0F0 } /* Comment.Special */
+.hl .gd { color: #A00000 } /* Generic.Deleted */
+.hl .ge { font-style: italic } /* Generic.Emph */
+.hl .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.hl .gr { color: #F00 } /* Generic.Error */
+.hl .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.hl .gi { color: #00A000 } /* Generic.Inserted */
+.hl .go { color: #888 } /* Generic.Output */
+.hl .gp { color: #C65D09; font-weight: bold } /* Generic.Prompt */
+.hl .gs { font-weight: bold } /* Generic.Strong */
+.hl .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.hl .gt { color: #04D } /* Generic.Traceback */
+.hl .kc { color: #007020; font-weight: bold } /* Keyword.Constant */
+.hl .kd { color: #007020; font-weight: bold } /* Keyword.Declaration */
+.hl .kn { color: #007020; font-weight: bold } /* Keyword.Namespace */
+.hl .kp { color: #007020 } /* Keyword.Pseudo */
+.hl .kr { color: #007020; font-weight: bold } /* Keyword.Reserved */
+.hl .kt { color: #902000 } /* Keyword.Type */
+.hl .m { color: #40A070 } /* Literal.Number */
+.hl .s { color: #4070A0 } /* Literal.String */
+.hl .na { color: #4070A0 } /* Name.Attribute */
+.hl .nb { color: #007020 } /* Name.Builtin */
+.hl .nc { color: #0E84B5; font-weight: bold } /* Name.Class */
+.hl .no { color: #60ADD5 } /* Name.Constant */
+.hl .nd { color: #555; font-weight: bold } /* Name.Decorator */
+.hl .ni { color: #D55537; font-weight: bold } /* Name.Entity */
+.hl .ne { color: #007020 } /* Name.Exception */
+.hl .nf { color: #06287E } /* Name.Function */
+.hl .nl { color: #002070; font-weight: bold } /* Name.Label */
+.hl .nn { color: #0E84B5; font-weight: bold } /* Name.Namespace */
+.hl .nt { color: #062873; font-weight: bold } /* Name.Tag */
+.hl .nv { color: #BB60D5 } /* Name.Variable */
+.hl .ow { color: #007020; font-weight: bold } /* Operator.Word */
+.hl .w { color: #BBB } /* Text.Whitespace */
+.hl .mb { color: #40A070 } /* Literal.Number.Bin */
+.hl .mf { color: #40A070 } /* Literal.Number.Float */
+.hl .mh { color: #40A070 } /* Literal.Number.Hex */
+.hl .mi { color: #40A070 } /* Literal.Number.Integer */
+.hl .mo { color: #40A070 } /* Literal.Number.Oct */
+.hl .sa { color: #4070A0 } /* Literal.String.Affix */
+.hl .sb { color: #4070A0 } /* Literal.String.Backtick */
+.hl .sc { color: #4070A0 } /* Literal.String.Char */
+.hl .dl { color: #4070A0 } /* Literal.String.Delimiter */
+.hl .sd { color: #4070A0; font-style: italic } /* Literal.String.Doc */
+.hl .s2 { color: #4070A0 } /* Literal.String.Double */
+.hl .se { color: #4070A0; font-weight: bold } /* Literal.String.Escape */
+.hl .sh { color: #4070A0 } /* Literal.String.Heredoc */
+.hl .si { color: #70A0D0; font-style: italic } /* Literal.String.Interpol */
+.hl .sx { color: #C65D09 } /* Literal.String.Other */
+.hl .sr { color: #235388 } /* Literal.String.Regex */
+.hl .s1 { color: #4070A0 } /* Literal.String.Single */
+.hl .ss { color: #517918 } /* Literal.String.Symbol */
+.hl .bp { color: #007020 } /* Name.Builtin.Pseudo */
+.hl .fm { color: #06287E } /* Name.Function.Magic */
+.hl .vc { color: #BB60D5 } /* Name.Variable.Class */
+.hl .vg { color: #BB60D5 } /* Name.Variable.Global */
+.hl .vi { color: #BB60D5 } /* Name.Variable.Instance */
+.hl .vm { color: #BB60D5 } /* Name.Variable.Magic */
+.hl .il { color: #40A070 } /* Literal.Number.Integer.Long */</style></head><body>
+<header><b>Projeto 12 · Vídeo motion</b><a href="doc.html">Documentação técnica</a><a href="../../index.html#projetos">Voltar ao portfólio</a></header>
+<main><h1>README.md</h1><p class="sub">Projeto 12 · Vídeo motion</p><div class="box md"><h1>12 · Vídeo curto de anúncio em motion graphics (9:16, 15 s)</h1>
+<blockquote>
+<p><strong>Categoria:</strong> Vídeo / Motion graphics / Criativos para anúncios · <strong>Tipo:</strong> projeto conceitual</p>
+</blockquote>
+<h2>1. Briefing</h2>
+<p>O relatório 2026 da Upwork aponta <strong>geração e edição de vídeo com IA (+329%)</strong> como a habilidade que mais cresce, e o 99Freelas tem pedidos como <em>"Edição de lote de vídeos (15–30 s) e teaser para Facebook Ads"</em>. Para fechar o ciclo do portfólio, fiz o <strong>anúncio vertical da ContaMEI</strong> (a mesma marca da landing page do projeto 01), pronto para Reels, TikTok e Shorts.</p>
+<h2>2. Roteiro (estrutura de anúncio de resposta direta)</h2>
+<table>
+<thead>
+<tr>
+<th>Tempo</th>
+<th>Cena</th>
+<th>Objetivo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–3 s</td>
+<td>Alerta vermelho tremendo + "Esqueceu o DAS de novo?"</td>
+<td><strong>Gancho</strong>: parar a rolagem nos primeiros 3 segundos</td>
+</tr>
+<tr>
+<td>3–6 s</td>
+<td>"Multa." "Juros." "Dor de cabeça." surgindo no ritmo da batida</td>
+<td><strong>Dor</strong>: agitação</td>
+</tr>
+<tr>
+<td>6–11 s</td>
+<td>Celular sobe; conversa no WhatsApp resolve o DAS com PIX</td>
+<td><strong>Solução</strong> demonstrada, não só prometida</td>
+</tr>
+<tr>
+<td>11–15 s</td>
+<td>Logo + "Entre na lista de espera" pulsando</td>
+<td><strong>CTA</strong> claro</td>
+</tr>
+</tbody>
+</table>
+<p>Feito para funcionar <strong>sem som</strong> (85%+ do feed roda mudo): toda a mensagem está em texto grande, com contraste alto e dentro da área segura do 9:16 (longe das bordas onde ficam os botões do app). Uma barra de progresso discreta no rodapé ajuda a reter até o fim.</p>
+<h2>3. Como foi produzido (100% código, sem banco de imagens)</h2>
+<table>
+<thead>
+<tr>
+<th>Etapa</th>
+<th>Ferramenta</th>
+<th>Por quê</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Quadros 1080×1920 a 30 fps (450 quadros)</td>
+<td><strong>Python + Pillow</strong></td>
+<td>Controle total de tempo e posição; versões novas (outro texto, outra marca, outro tamanho) saem com um comando</td>
+</tr>
+<tr>
+<td>Animação</td>
+<td>Funções de <em>easing</em> (<code>ease_out</code>, <code>ease_back</code>)</td>
+<td>Movimento com aceleração natural, o "pulo" elástico dá energia</td>
+</tr>
+<tr>
+<td>Trilha</td>
+<td><strong>NumPy</strong> sintetizando pad de acordes, batida a 128 BPM e "pops"</td>
+<td>Sem risco de direitos autorais; os pops estão <strong>sincronizados</strong> com cada elemento que aparece</td>
+</tr>
+<tr>
+<td>Codificação</td>
+<td><strong>FFmpeg</strong> H.264 (CRF 20, preset veryfast) + AAC 160 kbps, <code>faststart</code></td>
+<td>Formato aceito por todas as plataformas; arquivo final de <strong>800 KB</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Renderização completa em cerca de <strong>19 segundos</strong>. Fazer 10 variações para teste A/B de criativos (outras headlines, outras cores) é só trocar os textos e rodar de novo, e é exatamente o que gestores de tráfego pedem.</p>
+<h2>4. Verificação</h2>
+<ul>
+<li><code>ffprobe</code>: 1080×1920, 30 fps, H.264 + AAC, duração exata de 15,0 s.</li>
+<li>Conferi quadros em 1,5 s, 4,8 s, 9,5 s, 10,8 s e 14 s. Corrigi um espaço duplo que sobrou depois de tirar um emoji que a fonte não desenhava ("Oi, Ana!  Seu" → "Oi, Ana! Seu").</li>
+</ul>
+<h2>5. Limites honestos</h2>
+<p>Isto é <strong>motion graphics</strong>, não edição de filmagem. Para um pedido de edição de vídeos gravados (cortes, legendas, color), o fluxo seria FFmpeg/DaVinci com o material do cliente; o roteiro e a estrutura de gancho → dor → solução → CTA continuam os mesmos.</p>
+<h2>Tempo e valor</h2>
+<table>
+<thead>
+<tr>
+<th>Medida</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tempo de produção registrado (com IA, relógio do ambiente)</td>
+<td><strong>1,7 min</strong></td>
+</tr>
+<tr>
+<td>Estimativa para um freelancer sem IA <em>(estimativa própria)</em></td>
+<td>6–10 h</td>
+</tr>
+<tr>
+<td>Faixa de mercado no Brasil</td>
+<td>R$ 600 – R$ 2.000 por vídeo (<a href="https://www.freelasemcrise.com.br/quanto-cobrar/edicao-video">fonte</a>)</td>
+</tr>
+</tbody>
+</table>
+<p>O tempo registrado cobre a construção, os testes e a documentação deste projeto, mas não a pesquisa inicial de vagas, que foi feita uma vez para todos. A estimativa sem IA é uma referência de ordem de grandeza, não uma medição.</p></div></main></body></html>

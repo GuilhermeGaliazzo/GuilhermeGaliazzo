@@ -1,0 +1,83 @@
+import hashlib
+import hmac
+import json
+import os
+import sys
+from pathlib import Path
+
+RAIZ = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(RAIZ))
+os.environ["DB_PATH"] = ":memory:"
+for k in ("ANTHROPIC_API_KEY", "OPENAI_API_KEY", "LLM_PROVIDER", "WA_TOKEN"):
+    os.environ.pop(k, None)
+
+from fastapi.testclient import TestClient  # noqa: E402
+
+from app.bot import Bot  # noqa: E402
+from app.main import app  # noqa: E402
+
+KB = RAIZ / "kb/base_conhecimento.md"
+
+# Conjunto de avaliação: pergunta real de cliente -> tópico que deveria ser recuperado
+AVALIACAO = [
+    ("que horas vcs abrem no sabado?", "Horário de atendimento"),
+    ("vocês atendem em manacapuru?", "Área atendida"),
+    ("quanto custa pra vir ver meu ar?", "Preço da visita técnica"),
+    ("qual o valor pra instalar um split de 9000 btus", "Instalação de ar-condicionado"),
+    ("meu ar ta pingando agua dentro de casa", "Ar-condicionado pingando água"),
+    ("o ar liga mas não gela nada", "Ar-condicionado não gela"),
+    ("minha geladeira parou de gelar", "Geladeira não gela"),
+    ("de quanto em quanto tempo devo limpar o split?", "Limpeza e higienização"),
+    ("aceita cartão? parcela?", "Formas de pagamento"),
+    ("o serviço tem garantia?", "Garantia"),
+    ("vocês consertam câmara fria de restaurante?", "Serviços"),
+    ("em quantos dias vocês conseguem vir?", "Prazo de atendimento"),
+]
+
+
+def test_recuperacao_top1():
+    b = Bot(KB)
+    acertos = sum(b.kb.buscar(q, 1)[0][1].titulo == esperado for q, esperado in AVALIACAO)
+    assert acertos / len(AVALIACAO) >= 0.9, f"acurácia top-1 {acertos}/{len(AVALIACAO)}"
+
+
+def test_fora_do_escopo_vai_para_humano():
+    b = Bot(KB)
+    r = b.responder("u1", "vocês vendem pizza?")
+    assert "atendente" in r
+    assert b.relatorio()["por_intencao"] == {"sem_resposta": 1}
+
+
+def test_fluxo_de_lead_completo():
+    b = Bot(KB)
+    b.responder("u2", "quero um orçamento")
+    for t in ("Maria Souza", "split 12 mil", "não liga", "Adrianópolis, Manaus"):
+        r = b.responder("u2", t)
+    assert "Prontinho, Maria" in r and "Adrianópolis" in r
+    assert b.relatorio()["leads_capturados"] == 1
+
+
+def test_cancelar_no_meio_do_lead():
+    b = Bot(KB)
+    b.responder("u3", "agendar visita")
+    assert "cancelei" in b.responder("u3", "cancelar")
+    assert "Sou a assistente" in b.responder("u3", "oi")
+
+
+def test_api_simular_e_relatorio():
+    c = TestClient(app)
+    assert c.post("/simular", json={"usuario": "t", "texto": "oi"}).status_code == 200
+    assert c.get("/relatorio").json()["provedor_ia"] == "offline"
+
+
+def test_webhook_verificacao_e_assinatura(monkeypatch):
+    c = TestClient(app)
+    monkeypatch.setenv("WA_VERIFY_TOKEN", "segredo")
+    assert c.get("/webhook", params={"hub.mode": "subscribe", "hub.verify_token": "segredo", "hub.challenge": "42"}).text == "42"
+    assert c.get("/webhook", params={"hub.mode": "subscribe", "hub.verify_token": "errado"}).status_code == 403
+    monkeypatch.setenv("WA_APP_SECRET", "app-secret")
+    corpo = json.dumps({"entry": [{"changes": [{"value": {"messages": [
+        {"from": "5592999999999", "type": "text", "text": {"body": "qual o horário?"}}]}}]}]}).encode()
+    sig = "sha256=" + hmac.new(b"app-secret", corpo, hashlib.sha256).hexdigest()
+    assert c.post("/webhook", content=corpo, headers={"x-hub-signature-256": sig, "content-type": "application/json"}).status_code == 200
+    assert c.post("/webhook", content=corpo, headers={"x-hub-signature-256": "sha256=falso", "content-type": "application/json"}).status_code == 401

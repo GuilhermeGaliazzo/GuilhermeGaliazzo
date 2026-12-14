@@ -1,0 +1,202 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>gerar_ebook.py.txt</title>
+<style>body{margin:0;font:16px/1.6 system-ui,-apple-system,Segoe UI,Inter,sans-serif;background:#f7f5f9;color:#1d1622}
+header{background:#1a0f1f;color:#fff;padding:14px max(4vw,16px);display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+header b{margin-right:auto;font-size:15px}header a{color:#ff8fa3;font-weight:600;text-decoration:none;font-size:15px}
+main{max-width:1000px;margin:0 auto;padding:28px max(4vw,16px) 60px}h1{font-size:26px;margin:0 0 4px}.sub{color:#6b5e74;margin:0 0 20px;font-size:14px}
+.box{background:#fff;border:1px solid #e4dcea;border-radius:12px;overflow:auto}pre{margin:0;padding:18px;font:13.5px/1.55 ui-monospace,Menlo,Consolas,monospace}
+.md{padding:8px 26px}.md pre{background:#f4f0f7;border-radius:8px}.md code{background:#f4f0f7;padding:1px 5px;border-radius:4px}.md table{border-collapse:collapse}.md td,.md th{border:1px solid #e4dcea;padding:6px 10px}
+table.csv{border-collapse:collapse;font-size:13.5px;width:100%}table.csv td,table.csv th{border-bottom:1px solid #eee;padding:6px 10px;text-align:left;white-space:nowrap}table.csv th{background:#f4f0f7}
+img,video{max-width:100%;display:block;margin:0 auto;border-radius:10px}pre { line-height: 125%; }
+td.linenos .normal { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.hl .hll { background-color: #ffffcc }
+.hl { background: #f0f0f0; }
+.hl .c { color: #60A0B0; font-style: italic } /* Comment */
+.hl .err { border: 1px solid #F00 } /* Error */
+.hl .k { color: #007020; font-weight: bold } /* Keyword */
+.hl .o { color: #666 } /* Operator */
+.hl .ch { color: #60A0B0; font-style: italic } /* Comment.Hashbang */
+.hl .cm { color: #60A0B0; font-style: italic } /* Comment.Multiline */
+.hl .cp { color: #007020 } /* Comment.Preproc */
+.hl .cpf { color: #60A0B0; font-style: italic } /* Comment.PreprocFile */
+.hl .c1 { color: #60A0B0; font-style: italic } /* Comment.Single */
+.hl .cs { color: #60A0B0; background-color: #FFF0F0 } /* Comment.Special */
+.hl .gd { color: #A00000 } /* Generic.Deleted */
+.hl .ge { font-style: italic } /* Generic.Emph */
+.hl .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.hl .gr { color: #F00 } /* Generic.Error */
+.hl .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.hl .gi { color: #00A000 } /* Generic.Inserted */
+.hl .go { color: #888 } /* Generic.Output */
+.hl .gp { color: #C65D09; font-weight: bold } /* Generic.Prompt */
+.hl .gs { font-weight: bold } /* Generic.Strong */
+.hl .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.hl .gt { color: #04D } /* Generic.Traceback */
+.hl .kc { color: #007020; font-weight: bold } /* Keyword.Constant */
+.hl .kd { color: #007020; font-weight: bold } /* Keyword.Declaration */
+.hl .kn { color: #007020; font-weight: bold } /* Keyword.Namespace */
+.hl .kp { color: #007020 } /* Keyword.Pseudo */
+.hl .kr { color: #007020; font-weight: bold } /* Keyword.Reserved */
+.hl .kt { color: #902000 } /* Keyword.Type */
+.hl .m { color: #40A070 } /* Literal.Number */
+.hl .s { color: #4070A0 } /* Literal.String */
+.hl .na { color: #4070A0 } /* Name.Attribute */
+.hl .nb { color: #007020 } /* Name.Builtin */
+.hl .nc { color: #0E84B5; font-weight: bold } /* Name.Class */
+.hl .no { color: #60ADD5 } /* Name.Constant */
+.hl .nd { color: #555; font-weight: bold } /* Name.Decorator */
+.hl .ni { color: #D55537; font-weight: bold } /* Name.Entity */
+.hl .ne { color: #007020 } /* Name.Exception */
+.hl .nf { color: #06287E } /* Name.Function */
+.hl .nl { color: #002070; font-weight: bold } /* Name.Label */
+.hl .nn { color: #0E84B5; font-weight: bold } /* Name.Namespace */
+.hl .nt { color: #062873; font-weight: bold } /* Name.Tag */
+.hl .nv { color: #BB60D5 } /* Name.Variable */
+.hl .ow { color: #007020; font-weight: bold } /* Operator.Word */
+.hl .w { color: #BBB } /* Text.Whitespace */
+.hl .mb { color: #40A070 } /* Literal.Number.Bin */
+.hl .mf { color: #40A070 } /* Literal.Number.Float */
+.hl .mh { color: #40A070 } /* Literal.Number.Hex */
+.hl .mi { color: #40A070 } /* Literal.Number.Integer */
+.hl .mo { color: #40A070 } /* Literal.Number.Oct */
+.hl .sa { color: #4070A0 } /* Literal.String.Affix */
+.hl .sb { color: #4070A0 } /* Literal.String.Backtick */
+.hl .sc { color: #4070A0 } /* Literal.String.Char */
+.hl .dl { color: #4070A0 } /* Literal.String.Delimiter */
+.hl .sd { color: #4070A0; font-style: italic } /* Literal.String.Doc */
+.hl .s2 { color: #4070A0 } /* Literal.String.Double */
+.hl .se { color: #4070A0; font-weight: bold } /* Literal.String.Escape */
+.hl .sh { color: #4070A0 } /* Literal.String.Heredoc */
+.hl .si { color: #70A0D0; font-style: italic } /* Literal.String.Interpol */
+.hl .sx { color: #C65D09 } /* Literal.String.Other */
+.hl .sr { color: #235388 } /* Literal.String.Regex */
+.hl .s1 { color: #4070A0 } /* Literal.String.Single */
+.hl .ss { color: #517918 } /* Literal.String.Symbol */
+.hl .bp { color: #007020 } /* Name.Builtin.Pseudo */
+.hl .fm { color: #06287E } /* Name.Function.Magic */
+.hl .vc { color: #BB60D5 } /* Name.Variable.Class */
+.hl .vg { color: #BB60D5 } /* Name.Variable.Global */
+.hl .vi { color: #BB60D5 } /* Name.Variable.Instance */
+.hl .vm { color: #BB60D5 } /* Name.Variable.Magic */
+.hl .il { color: #40A070 } /* Literal.Number.Integer.Long */</style></head><body>
+<header><b>Projeto 10 · E-book</b><a href="doc.html">Documentação técnica</a><a href="../../index.html#projetos">Voltar ao portfólio</a></header>
+<main><h1>gerar_ebook.py</h1><p class="sub">Projeto 10 · E-book</p><div class="box"><div class="hl"><pre><span></span><span class="sd">"""Monta o e-book 'Cozinha Fácil' em HTML/CSS de impressão (A5) e exporta PDF pelo Chromium.</span>
+
+<span class="sd">Uso: python3 gerar_ebook.py   -&gt; cozinha-facil.html, cozinha-facil.pdf, previews/pagina-NN.png</span>
+<span class="sd">"""</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">html</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">playwright.async_api</span><span class="w"> </span><span class="kn">import</span> <span class="n">async_playwright</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">receitas</span><span class="w"> </span><span class="kn">import</span> <span class="n">RECEITAS</span>
+
+<span class="n">RAIZ</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)</span><span class="o">.</span><span class="n">parent</span>
+<span class="n">e</span> <span class="o">=</span> <span class="n">html</span><span class="o">.</span><span class="n">escape</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">icone_prato</span><span class="p">(</span><span class="n">cor</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Ilustração vetorial simples: prato visto de cima com a cor da receita (sem fotos de banco)."""</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">"""&lt;svg viewBox="0 0 120 120" class="ico" aria-hidden="true"&gt;</span>
+<span class="s2">&lt;circle cx="60" cy="60" r="56" fill="#fff" stroke="#E9DFD3" stroke-width="3"/&gt;&lt;circle cx="60" cy="60" r="40" fill="</span><span class="si">{</span><span class="n">cor</span><span class="si">}</span><span class="s2">" opacity=".9"/&gt;</span>
+<span class="s2">&lt;circle cx="48" cy="50" r="7" fill="#fff" opacity=".35"/&gt;&lt;circle cx="70" cy="66" r="9" fill="#000" opacity=".08"/&gt;&lt;circle cx="66" cy="44" r="4" fill="#fff" opacity=".5"/&gt;</span>
+<span class="s2">&lt;path d="M18 104 L36 86" stroke="#B9AFA4" stroke-width="5" stroke-linecap="round"/&gt;&lt;/svg&gt;"""</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">custo</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s1">'&lt;span class="custo" title="Custo relativo"&gt;</span><span class="si">{</span><span class="s2">"R$"</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">n</span><span class="si">}</span><span class="s1">&lt;span class="off"&gt;</span><span class="si">{</span><span class="s2">"R$"</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="mi">3</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="si">}</span><span class="s1">&lt;/span&gt;&lt;/span&gt;'</span>
+
+
+<span class="n">paginas</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="c1"># capa</span>
+<span class="n">paginas</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"""&lt;section class="page capa"&gt;&lt;div class="capa__in"&gt;</span>
+<span class="s2">&lt;p class="capa__tag"&gt;E-book de receitas&lt;/p&gt;&lt;h1&gt;Cozinha&lt;br&gt;&lt;em&gt;Fácil&lt;/em&gt;&lt;/h1&gt;</span>
+<span class="s2">&lt;p class="capa__sub"&gt;10 receitas gostosas e econômicas&lt;br&gt;para o dia a dia da família&lt;/p&gt;</span>
+<span class="s2">&lt;div class="capa__pratos"&gt;</span><span class="si">{</span><span class="s1">''</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">icone_prato</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s1">'cor'</span><span class="p">])</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">RECEITAS</span><span class="p">[:</span><span class="mi">3</span><span class="p">])</span><span class="si">}</span><span class="s2">&lt;/div&gt;</span>
+<span class="s2">&lt;p class="capa__autor"&gt;Edição de demonstração · portfólio&lt;/p&gt;&lt;/div&gt;&lt;/section&gt;"""</span><span class="p">)</span>
+<span class="c1"># sumário</span>
+<span class="n">itens</span> <span class="o">=</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s1">'&lt;li&gt;&lt;span&gt;</span><span class="si">{</span><span class="n">e</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"nome"</span><span class="p">])</span><span class="si">}</span><span class="s1">&lt;/span&gt;&lt;i&gt;&lt;/i&gt;&lt;b&gt;</span><span class="si">{</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">4</span><span class="si">}</span><span class="s1">&lt;/b&gt;&lt;/li&gt;'</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">r</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">RECEITAS</span><span class="p">))</span>
+<span class="n">paginas</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"""&lt;section class="page"&gt;&lt;h2 class="titulo"&gt;Sumário&lt;/h2&gt;&lt;ol class="sumario"&gt;</span>
+<span class="s2">&lt;li&gt;&lt;span&gt;Como economizar na cozinha&lt;/span&gt;&lt;i&gt;&lt;/i&gt;&lt;b&gt;3&lt;/b&gt;&lt;/li&gt;</span><span class="si">{</span><span class="n">itens</span><span class="si">}</span><span class="s2">&lt;/ol&gt;</span>
+<span class="s2">&lt;p class="nota"&gt;Legenda: &lt;b&gt;R$&lt;/b&gt; = custo baixo · &lt;b&gt;R$R$&lt;/b&gt; = custo médio, em relação às outras receitas do livro.&lt;/p&gt;&lt;/section&gt;"""</span><span class="p">)</span>
+<span class="c1"># introdução</span>
+<span class="n">paginas</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"""&lt;section class="page intro"&gt;&lt;h2 class="titulo"&gt;Como economizar na cozinha&lt;/h2&gt;</span>
+<span class="s2">&lt;p class="lead"&gt;Comer bem gastando pouco é mais planejamento do que sacrifício. Estes cinco hábitos fazem o orçamento render.&lt;/p&gt;</span>
+<span class="s2">&lt;div class="tips"&gt;</span>
+<span class="s2">&lt;div&gt;&lt;b&gt;1&lt;/b&gt;&lt;h3&gt;Planeje a semana&lt;/h3&gt;&lt;p&gt;Defina os pratos antes de ir ao mercado e compre só o que está na lista.&lt;/p&gt;&lt;/div&gt;</span>
+<span class="s2">&lt;div&gt;&lt;b&gt;2&lt;/b&gt;&lt;h3&gt;Compre da estação&lt;/h3&gt;&lt;p&gt;Frutas e legumes da época são mais baratos e mais saborosos.&lt;/p&gt;&lt;/div&gt;</span>
+<span class="s2">&lt;div&gt;&lt;b&gt;3&lt;/b&gt;&lt;h3&gt;Reaproveite&lt;/h3&gt;&lt;p&gt;Arroz, feijão e frango de ontem viram bolinho, sopa e recheio hoje.&lt;/p&gt;&lt;/div&gt;</span>
+<span class="s2">&lt;div&gt;&lt;b&gt;4&lt;/b&gt;&lt;h3&gt;Proteínas espertas&lt;/h3&gt;&lt;p&gt;Ovos, lentilha e sardinha alimentam muito por pouco.&lt;/p&gt;&lt;/div&gt;</span>
+<span class="s2">&lt;div&gt;&lt;b&gt;5&lt;/b&gt;&lt;h3&gt;Congele porções&lt;/h3&gt;&lt;p&gt;Cozinhe em maior quantidade e congele em potes: economiza gás e tempo.&lt;/p&gt;&lt;/div&gt;</span>
+<span class="s2">&lt;/div&gt;</span>
+<span class="s2">&lt;div class="lista"&gt;&lt;h3&gt;Despensa básica deste livro&lt;/h3&gt;&lt;p&gt;arroz · feijão · lentilha · macarrão · farinha de trigo · aveia · ovos · leite · óleo · cebola · alho · tomate · cenoura · abóbora · banana · sardinha em lata · milho em lata · queijo ralado&lt;/p&gt;&lt;/div&gt;&lt;/section&gt;"""</span><span class="p">)</span>
+<span class="c1"># receitas</span>
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">r</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">RECEITAS</span><span class="p">):</span>
+    <span class="n">ing</span> <span class="o">=</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"&lt;li&gt;</span><span class="si">{</span><span class="n">e</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="si">}</span><span class="s2">&lt;/li&gt;"</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">r</span><span class="p">[</span><span class="s2">"ing"</span><span class="p">])</span>
+    <span class="n">modo</span> <span class="o">=</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"&lt;li&gt;</span><span class="si">{</span><span class="n">e</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="si">}</span><span class="s2">&lt;/li&gt;"</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">r</span><span class="p">[</span><span class="s2">"modo"</span><span class="p">])</span>
+    <span class="n">paginas</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"""&lt;section class="page receita" style="--c:</span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s1">'cor'</span><span class="p">]</span><span class="si">}</span><span class="s2">"&gt;</span>
+<span class="s2">&lt;header&gt;&lt;div&gt;&lt;p class="cat"&gt;</span><span class="si">{</span><span class="n">e</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s1">'cat'</span><span class="p">])</span><span class="si">}</span><span class="s2">&lt;/p&gt;&lt;h2&gt;</span><span class="si">{</span><span class="n">e</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s1">'nome'</span><span class="p">])</span><span class="si">}</span><span class="s2">&lt;/h2&gt;</span>
+<span class="s2">&lt;p class="meta"&gt;&lt;span&gt;⏱ </span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s1">'tempo'</span><span class="p">]</span><span class="si">}</span><span class="s2">&lt;/span&gt;&lt;span&gt;🍽 </span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s1">'porcoes'</span><span class="p">]</span><span class="si">}</span><span class="s2"> porções&lt;/span&gt;</span><span class="si">{</span><span class="n">custo</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s1">'custo'</span><span class="p">])</span><span class="si">}</span><span class="s2">&lt;/p&gt;&lt;/div&gt;</span><span class="si">{</span><span class="n">icone_prato</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s1">'cor'</span><span class="p">])</span><span class="si">}</span><span class="s2">&lt;/header&gt;</span>
+<span class="s2">&lt;div class="cols"&gt;&lt;div class="ing"&gt;&lt;h3&gt;Ingredientes&lt;/h3&gt;&lt;ul&gt;</span><span class="si">{</span><span class="n">ing</span><span class="si">}</span><span class="s2">&lt;/ul&gt;&lt;/div&gt;&lt;div class="modo"&gt;&lt;h3&gt;Modo de preparo&lt;/h3&gt;&lt;ol&gt;</span><span class="si">{</span><span class="n">modo</span><span class="si">}</span><span class="s2">&lt;/ol&gt;&lt;/div&gt;&lt;/div&gt;</span>
+<span class="s2">&lt;aside class="dica"&gt;&lt;b&gt;Dica da economia&lt;/b&gt; </span><span class="si">{</span><span class="n">e</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s1">'dica'</span><span class="p">])</span><span class="si">}</span><span class="s2">&lt;/aside&gt;</span>
+<span class="s2">&lt;footer class="num"&gt;</span><span class="si">{</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">4</span><span class="si">}</span><span class="s2">&lt;/footer&gt;&lt;/section&gt;"""</span><span class="p">)</span>
+
+<span class="n">css</span> <span class="o">=</span> <span class="s2">"""</span>
+<span class="s2">@page{size:A5;margin:0}</span>
+<span class="s2">*{box-sizing:border-box}</span>
+<span class="s2">body{margin:0;font-family:"DejaVu Sans",Verdana,sans-serif;color:#3A2E26;background:#ddd}</span>
+<span class="s2">.page{width:148mm;height:210mm;padding:14mm 13mm;background:#FFFBF5;position:relative;overflow:hidden;page-break-after:always;margin:0 auto 8px}</span>
+<span class="s2">h1,h2,h3{font-family:"DejaVu Serif",Georgia,serif;margin:0}</span>
+<span class="s2">.titulo{font-size:22pt;color:#B5462B;margin-bottom:6mm}</span>
+<span class="s2">.capa{background:#B5462B;color:#FFF3E6;padding:0}</span>
+<span class="s2">.capa__in{height:100%;padding:20mm 14mm;display:flex;flex-direction:column;background:radial-gradient(circle at 85</span><span class="si">% 12%</span><span class="s2">,#D9683F 0,transparent 45%)}</span>
+<span class="s2">.capa__tag{text-transform:uppercase;letter-spacing:.2em;font-size:8pt;opacity:.85;margin:0}</span>
+<span class="s2">.capa h1{font-size:46pt;line-height:.95;margin:6mm 0}.capa h1 em{color:#FFD27A}</span>
+<span class="s2">.capa__sub{font-size:11pt;line-height:1.5}</span>
+<span class="s2">.capa__pratos{display:flex;gap:4mm;margin-top:auto}.capa__pratos .ico{width:30mm;height:30mm}</span>
+<span class="s2">.capa__autor{font-size:8pt;opacity:.75;margin:8mm 0 0}</span>
+<span class="s2">.sumario{list-style:none;padding:0;margin:0;font-size:10.5pt}</span>
+<span class="s2">.sumario li{display:flex;align-items:baseline;gap:2mm;padding:2.3mm 0}</span>
+<span class="s2">.sumario i{flex:1;border-bottom:1.5px dotted #C9B8A6}.sumario b{color:#B5462B}</span>
+<span class="s2">.nota{font-size:8pt;color:#7A6A5E;margin-top:8mm}</span>
+<span class="s2">.lead{font-size:10.5pt;line-height:1.55}</span>
+<span class="s2">.tips{display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin-top:5mm}</span>
+<span class="s2">.tips div{background:#fff;border:1px solid #EFE3D3;border-radius:3mm;padding:3.5mm}</span>
+<span class="s2">.tips b{display:inline-grid;place-items:center;width:7mm;height:7mm;border-radius:50%;background:#B5462B;color:#fff;font-size:9pt}</span>
+<span class="s2">.tips h3{font-size:10.5pt;margin:2mm 0 1mm}.tips p{font-size:8.5pt;line-height:1.45;margin:0;color:#5C4D42}</span>
+<span class="s2">.lista{margin-top:5mm;background:#FFF1D6;border-radius:3mm;padding:4mm}.lista h3{font-size:10pt}.lista p{font-size:8.5pt;line-height:1.6;margin:1.5mm 0 0}</span>
+<span class="s2">.receita header{display:flex;justify-content:space-between;gap:4mm;border-bottom:2px solid var(--c);padding-bottom:4mm;margin-bottom:4mm}</span>
+<span class="s2">.receita .ico{width:26mm;height:26mm;flex:none}</span>
+<span class="s2">.cat{font-size:7.5pt;text-transform:uppercase;letter-spacing:.15em;color:var(--c);font-weight:bold;margin:0 0 1mm}</span>
+<span class="s2">.receita h2{font-size:17pt;line-height:1.15}</span>
+<span class="s2">.meta{display:flex;gap:4mm;font-size:8.5pt;color:#6B5B4F;margin:3mm 0 0;flex-wrap:wrap}</span>
+<span class="s2">.custo{font-weight:bold;color:#2E7D32}.custo .off{color:#D8CFC6}</span>
+<span class="s2">.cols{display:grid;grid-template-columns:44</span><span class="si">% 1f</span><span class="s2">r;gap:5mm}</span>
+<span class="s2">.receita h3{font-size:10.5pt;color:var(--c);margin-bottom:2mm}</span>
+<span class="s2">.ing ul{padding-left:4mm;margin:0;font-size:9.8pt;line-height:1.5}.ing li{margin-bottom:1.6mm}</span>
+<span class="s2">.modo ol{padding-left:5mm;margin:0;font-size:9.8pt;line-height:1.55}.modo li{margin-bottom:3mm}</span>
+<span class="s2">.dica{position:absolute;left:13mm;right:13mm;bottom:16mm;background:#fff;border-left:4px solid var(--c);border-radius:2mm;padding:3mm 4mm;font-size:9.3pt;line-height:1.45;box-shadow:0 1px 3px rgba(0,0,0,.06)}</span>
+<span class="s2">.dica b{display:block;color:var(--c);margin-bottom:1mm}</span>
+<span class="s2">.num{position:absolute;bottom:7mm;left:0;right:0;text-align:center;font-size:8pt;color:#A8998C}</span>
+<span class="s2">@media print{body{background:none}.page</span><span class="si">{margin:0}</span><span class="s2">}</span>
+<span class="s2">"""</span>
+<span class="n">doc</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"""&lt;!DOCTYPE html&gt;&lt;html lang="pt-BR"&gt;&lt;head&gt;&lt;meta charset="utf-8"&gt;&lt;title&gt;Cozinha Fácil — e-book de receitas&lt;/title&gt;</span>
+<span class="s2">&lt;style&gt;</span><span class="si">{</span><span class="n">css</span><span class="si">}</span><span class="s2">&lt;/style&gt;&lt;/head&gt;&lt;body&gt;</span><span class="si">{</span><span class="s1">''</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">paginas</span><span class="p">)</span><span class="si">}</span><span class="s2">&lt;/body&gt;&lt;/html&gt;"""</span>
+<span class="p">(</span><span class="n">RAIZ</span> <span class="o">/</span> <span class="s2">"cozinha-facil.html"</span><span class="p">)</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span>
+
+
+<span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">exportar</span><span class="p">():</span>
+    <span class="k">async</span> <span class="k">with</span> <span class="n">async_playwright</span><span class="p">()</span> <span class="k">as</span> <span class="n">p</span><span class="p">:</span>
+        <span class="n">b</span> <span class="o">=</span> <span class="k">await</span> <span class="n">p</span><span class="o">.</span><span class="n">chromium</span><span class="o">.</span><span class="n">launch</span><span class="p">()</span>
+        <span class="n">pg</span> <span class="o">=</span> <span class="k">await</span> <span class="n">b</span><span class="o">.</span><span class="n">new_page</span><span class="p">()</span>
+        <span class="k">await</span> <span class="n">pg</span><span class="o">.</span><span class="n">goto</span><span class="p">((</span><span class="n">RAIZ</span> <span class="o">/</span> <span class="s2">"cozinha-facil.html"</span><span class="p">)</span><span class="o">.</span><span class="n">as_uri</span><span class="p">())</span>
+        <span class="k">await</span> <span class="n">pg</span><span class="o">.</span><span class="n">pdf</span><span class="p">(</span><span class="n">path</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">RAIZ</span> <span class="o">/</span> <span class="s2">"cozinha-facil.pdf"</span><span class="p">),</span> <span class="nb">format</span><span class="o">=</span><span class="s2">"A5"</span><span class="p">,</span> <span class="n">print_background</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">prefer_css_page_size</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="k">await</span> <span class="n">b</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+
+<span class="n">asyncio</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">exportar</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">paginas</span><span class="p">)</span><span class="si">}</span><span class="s2"> páginas"</span><span class="p">)</span>
+</pre></div>
+</div></main></body></html>

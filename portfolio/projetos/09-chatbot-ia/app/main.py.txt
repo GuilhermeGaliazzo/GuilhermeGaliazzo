@@ -1,0 +1,94 @@
+"""API: webhook oficial do WhatsApp Cloud API + simulador web + relatório.
+
+Rodar:  uvicorn app.main:app --reload   ->  http://localhost:8000 (simulador)
+Variáveis: WA_VERIFY_TOKEN, WA_APP_SECRET, WA_TOKEN, WA_PHONE_ID, ANTHROPIC_API_KEY (opcional)
+"""
+from __future__ import annotations
+
+import hashlib
+import hmac
+import logging
+import os
+from pathlib import Path
+
+import httpx
+from fastapi import BackgroundTasks, FastAPI, HTTPException, Request
+from fastapi.responses import FileResponse, PlainTextResponse
+from pydantic import BaseModel, Field
+
+from .bot import Bot
+
+RAIZ = Path(__file__).resolve().parents[1]
+log = logging.getLogger("bot")
+app = FastAPI(title="Gelo Norte — Chatbot WhatsApp com IA")
+bot = Bot(RAIZ / "kb/base_conhecimento.md", os.getenv("DB_PATH", RAIZ / "conversas.sqlite"))
+GRAPH = "https://graph.facebook.com/v21.0"
+
+
+@app.get("/")
+def simulador():
+    return FileResponse(RAIZ / "static/simulador.html")
+
+
+@app.get("/health")
+def health():
+    return {"ok": True, "ia": bot.llm.nome}
+
+
+class Msg(BaseModel):
+    usuario: str = Field(..., max_length=64)
+    texto: str = Field(..., min_length=1, max_length=1000)
+
+
+@app.post("/simular")
+def simular(m: Msg):
+    return {"resposta": bot.responder(m.usuario, m.texto)}
+
+
+@app.get("/relatorio")
+def relatorio():
+    return bot.relatorio()
+
+
+# ---------------- WhatsApp Cloud API ----------------
+@app.get("/webhook")
+def verificar(request: Request):
+    """Handshake que a Meta faz ao cadastrar o webhook."""
+    p = request.query_params
+    if p.get("hub.mode") == "subscribe" and p.get("hub.verify_token") == os.getenv("WA_VERIFY_TOKEN"):
+        return PlainTextResponse(p.get("hub.challenge", ""))
+    raise HTTPException(403, "token inválido")
+
+
+def assinatura_valida(corpo: bytes, cabecalho: str | None) -> bool:
+    segredo = os.getenv("WA_APP_SECRET")
+    if not segredo:            # ambiente de desenvolvimento
+        return True
+    esperado = "sha256=" + hmac.new(segredo.encode(), corpo, hashlib.sha256).hexdigest()
+    return hmac.compare_digest(esperado, cabecalho or "")
+
+
+def enviar_whatsapp(para: str, texto: str):
+    token, phone = os.getenv("WA_TOKEN"), os.getenv("WA_PHONE_ID")
+    if not (token and phone):
+        log.info("[modo seco] para %s: %s", para, texto)
+        return
+    httpx.post(f"{GRAPH}/{phone}/messages", timeout=15, headers={"Authorization": f"Bearer {token}"},
+               json={"messaging_product": "whatsapp", "to": para, "type": "text", "text": {"body": texto}}).raise_for_status()
+
+
+@app.post("/webhook")
+async def receber(request: Request, tarefas: BackgroundTasks):
+    corpo = await request.body()
+    if not assinatura_valida(corpo, request.headers.get("x-hub-signature-256")):
+        raise HTTPException(401, "assinatura inválida")
+    dados = await request.json()
+    for entry in dados.get("entry", []):
+        for ch in entry.get("changes", []):
+            for msg in ch.get("value", {}).get("messages", []):
+                if msg.get("type") != "text":   # áudio/imagem: responde educadamente
+                    tarefas.add_task(enviar_whatsapp, msg["from"], "Por enquanto eu só entendo mensagens de texto. 🙂")
+                    continue
+                resposta = bot.responder(msg["from"], msg["text"]["body"])
+                tarefas.add_task(enviar_whatsapp, msg["from"], resposta)
+    return {"status": "ok"}   # a Meta exige 200 rápido; o envio roda em segundo plano

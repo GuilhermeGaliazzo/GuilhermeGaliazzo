@@ -1,0 +1,181 @@
+"""Identidade visual 'Doces da Vila': gera os arquivos de logo (SVG) e o manual de marca (HTML).
+
+O símbolo é desenhado em código (coordenadas), então todas as variações saem do mesmo desenho
+e nunca ficam diferentes entre si.
+"""
+from pathlib import Path
+
+RAIZ = Path(__file__).parent
+(RAIZ / "logos").mkdir(exist_ok=True)
+
+COR = {  # nome: (hex, papel)
+    "Framboesa": ("#C8385E", "Cor principal · logo, botões, destaques"),
+    "Chocolate": ("#4A2C2A", "Textos e fundos escuros"),
+    "Creme":     ("#FFF4E8", "Fundo principal"),
+    "Pistache":  ("#8DBF98", "Cor de apoio · selos, ilustrações"),
+    "Caramelo":  ("#E3A047", "Cor de apoio · preços, ofertas"),
+}
+
+
+def simbolo(cor_casa: str, cor_cobertura: str, cor_porta: str, x=0, y=0, s=1.0) -> str:
+    """Casinha (a 'vila') cujo telhado é uma cobertura de glacê escorrendo; porta em arco com coração."""
+    return f"""<g transform="translate({x} {y}) scale({s})">
+  <path d="M10 46 L50 12 L90 46 V92 a6 6 0 0 1 -6 6 H16 a6 6 0 0 1 -6 -6 Z" fill="{cor_casa}"/>
+  <path d="M4 48 L50 8 L96 48 C96 54 90 56 88 52 C86 60 78 60 77 52 C75 64 64 64 63 52 C61 58 53 58 52 50
+           C50 60 40 60 39 50 C37 58 29 58 28 52 C26 62 16 62 15 52 C13 56 4 56 4 48 Z" fill="{cor_cobertura}"/>
+  <circle cx="50" cy="4" r="6" fill="{cor_cobertura}"/>
+  <path d="M38 98 V78 a12 12 0 0 1 24 0 V98 Z" fill="{cor_porta}"/>
+  <path d="M50 88 l-5 -5 a3.2 3.2 0 0 1 5 -4 a3.2 3.2 0 0 1 5 4 Z" fill="{cor_cobertura}"/>
+</g>"""
+
+
+def svg(w, h, corpo, bg=None):
+    fundo = f'<rect width="{w}" height="{h}" fill="{bg}"/>' if bg else ""
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">{fundo}{corpo}</svg>'
+
+
+FR, CH, CR, PI, CA = (COR[k][0] for k in COR)
+FONTE_T = "Georgia, 'DejaVu Serif', serif"
+FONTE_S = "Inter, 'Helvetica Neue', Arial, sans-serif"
+
+
+def wordmark(x, y, cor_txt, cor_sub, ancora="start", tam=44):
+    return (f'<text x="{x}" y="{y}" font-family="{FONTE_T}" font-size="{tam}" font-weight="700" fill="{cor_txt}" text-anchor="{ancora}" letter-spacing="-0.5">Doces da Vila</text>'
+            f'<text x="{x}" y="{y + tam * .55}" font-family="{FONTE_S}" font-size="{tam * .28}" fill="{cor_sub}" text-anchor="{ancora}" letter-spacing="{tam * .09}">CONFEITARIA ARTESANAL</text>')
+
+
+logos = {
+    "logo-horizontal.svg": svg(490, 120, simbolo(CH, FR, FR, 8, 8, 1.04) + wordmark(128, 66, CH, FR)),
+    "logo-vertical.svg": svg(300, 250, simbolo(CH, FR, FR, 100, 6, 1.0) + wordmark(150, 160, CH, FR, "middle", 40)),
+    "logo-negativo.svg": svg(490, 120, simbolo(CR, FR, FR, 8, 8, 1.04) + wordmark(128, 66, CR, PI), bg=CH),
+    "logo-monocromatico.svg": svg(490, 120, simbolo(CH, CH, CR, 8, 8, 1.04) + wordmark(128, 66, CH, CH)),
+    "icone.svg": svg(120, 120, f'<rect width="120" height="120" rx="28" fill="{FR}"/>' + simbolo(CR, CH, FR, 14, 10, .92)),
+}
+for nome, conteudo in logos.items():
+    (RAIZ / "logos" / nome).write_text(conteudo, encoding="utf-8")
+
+
+# ---------- contraste WCAG calculado (não "no olho") ----------
+def lum(h):
+    c = [int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+    c = [v / 12.92 if v <= .03928 else ((v + .055) / 1.055) ** 2.4 for v in c]
+    return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]
+
+
+def contraste(a, b):
+    la, lb = sorted((lum(a), lum(b)), reverse=True)
+    return (la + .05) / (lb + .05)
+
+
+def cmyk(h):
+    r, g, b = (int(h[i:i + 2], 16) / 255 for i in (1, 3, 5))
+    k = 1 - max(r, g, b)
+    if k == 1:
+        return "0 0 0 100"
+    return " ".join(str(round((1 - v - k) / (1 - k) * 100)) for v in (r, g, b)) + f" {round(k * 100)}"
+
+
+pares = [("Chocolate", "Creme"), ("Framboesa", "Creme"), ("Creme", "Framboesa"), ("Chocolate", "Pistache"),
+         ("Chocolate", "Caramelo"), ("Creme", "Chocolate"), ("Caramelo", "Creme")]
+linhas_contraste = ""
+for t, f in pares:
+    r = contraste(COR[t][0], COR[f][0])
+    nivel = "AAA" if r >= 7 else "AA" if r >= 4.5 else "AA texto grande" if r >= 3 else "Evitar"
+    ok = "ok" if r >= 4.5 else "mid" if r >= 3 else "bad"
+    linhas_contraste += (f'<tr><td><span class="amostra" style="background:{COR[f][0]};color:{COR[t][0]}">Aa</span></td>'
+                         f'<td>{t} sobre {f}</td><td>{r:.1f}:1</td><td class="{ok}">{nivel}</td></tr>')
+
+cards_cor = "".join(
+    f'<div class="cor"><div class="sw" style="background:{h}"></div><b>{n}</b><code>{h}</code>'
+    f'<small>RGB {int(h[1:3],16)} {int(h[3:5],16)} {int(h[5:7],16)} · CMYK {cmyk(h)}</small><span>{p}</span></div>'
+    for n, (h, p) in COR.items())
+
+inline = lambda nome: logos[nome]
+
+cartao_frente = svg(340, 200, f'<rect width="340" height="200" rx="10" fill="{CR}"/>' + simbolo(CH, FR, FR, 120, 28, 1.0) + wordmark(170, 162, CH, FR, "middle", 26))
+cartao_verso = svg(340, 200, f'''<rect width="340" height="200" rx="10" fill="{FR}"/>
+<text x="28" y="62" font-family="{FONTE_T}" font-size="22" font-weight="700" fill="{CR}">Ana Ribeiro</text>
+<text x="28" y="84" font-family="{FONTE_S}" font-size="11" fill="{CR}" opacity=".85">Confeiteira · fundadora</text>
+<text x="28" y="130" font-family="{FONTE_S}" font-size="11.5" fill="{CR}">(11) 90000-0000 · encomendas</text>
+<text x="28" y="150" font-family="{FONTE_S}" font-size="11.5" fill="{CR}">@docesdavila</text>
+<text x="28" y="170" font-family="{FONTE_S}" font-size="11.5" fill="{CR}">Rua das Flores, 120 · Vila Mariana</text>''' + simbolo(CR, CH, FR, 250, 24, .62))
+post = svg(400, 400, f'''<rect width="400" height="400" fill="{CR}"/>
+<circle cx="330" cy="70" r="120" fill="{PI}" opacity=".35"/><circle cx="40" cy="380" r="90" fill="{CA}" opacity=".3"/>
+<text x="36" y="70" font-family="{FONTE_S}" font-size="13" letter-spacing="3" fill="{FR}" font-weight="700">ENCOMENDAS ABERTAS</text>
+<text x="36" y="130" font-family="{FONTE_T}" font-size="44" font-weight="700" fill="{CH}">Bolo de pote</text>
+<text x="36" y="180" font-family="{FONTE_T}" font-size="44" font-weight="700" fill="{FR}" font-style="italic">de morango</text>
+<rect x="36" y="214" width="150" height="44" rx="22" fill="{CA}"/>
+<text x="111" y="242" font-family="{FONTE_S}" font-size="16" font-weight="700" fill="{CH}" text-anchor="middle">Peça pelo link</text>
+''' + simbolo(CH, FR, FR, 36, 290, .7) + f'<text x="116" y="345" font-family="{FONTE_T}" font-size="20" font-weight="700" fill="{CH}">Doces da Vila</text>')
+etiqueta = svg(220, 220, f'''<circle cx="110" cy="110" r="106" fill="{FR}"/><circle cx="110" cy="110" r="94" fill="none" stroke="{CR}" stroke-width="1.5" stroke-dasharray="4 5"/>
+''' + simbolo(CR, CH, FR, 72, 40, .76) + f'''<text x="110" y="160" font-family="{FONTE_T}" font-size="19" font-weight="700" fill="{CR}" text-anchor="middle">Doces da Vila</text>
+<text x="110" y="178" font-family="{FONTE_S}" font-size="8.5" letter-spacing="2" fill="{CR}" text-anchor="middle">FEITO COM CARINHO</text>''')
+for n, c in (("mockup-cartao-frente.svg", cartao_frente), ("mockup-cartao-verso.svg", cartao_verso), ("mockup-post.svg", post), ("mockup-etiqueta.svg", etiqueta)):
+    (RAIZ / "logos" / n).write_text(c, encoding="utf-8")
+
+html = f"""<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Manual de marca — Doces da Vila</title><style>
+:root{{--fr:{FR};--ch:{CH};--cr:{CR};--pi:{PI};--ca:{CA}}}
+*{{box-sizing:border-box}}body{{margin:0;font:16px/1.6 {FONTE_S};color:var(--ch);background:var(--cr)}}
+.w{{max-width:1040px;margin:auto;padding:0 1.5rem}}
+h1,h2{{font-family:{FONTE_T};line-height:1.1}}h2{{font-size:1.8rem;margin:0 0 .3rem}}
+.hero{{background:var(--fr);color:var(--cr);padding:4rem 0}}.hero p{{max-width:56ch;opacity:.92}}
+.hero small{{letter-spacing:.2em;text-transform:uppercase;font-size:.75rem}}
+section{{padding:3.5rem 0;border-bottom:1px solid #ecd9c6}}
+.lead{{color:#7a5c55;max-width:62ch}}
+.grid{{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:1.5rem}}
+.box{{background:#fff;border-radius:16px;padding:1.5rem;display:grid;place-items:center;min-height:180px;box-shadow:0 2px 10px rgba(74,44,42,.06)}}
+.box svg{{max-width:100%;height:auto;max-height:150px;width:auto}}.box.dark{{background:var(--ch)}}.cap{{font-size:.85rem;color:#7a5c55;margin-top:.5rem;text-align:center}}
+.cores{{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin-top:1.5rem}}
+.cor{{background:#fff;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;padding-bottom:1rem}}
+.cor .sw{{height:96px;margin-bottom:.75rem;border-bottom:1px solid #eee}}.cor b,.cor code,.cor small,.cor span{{padding:0 1rem}}
+.cor small{{color:#8a706a;font-size:.72rem}}.cor span{{font-size:.82rem;margin-top:.4rem}}
+table{{border-collapse:collapse;width:100%;background:#fff;border-radius:14px;overflow:hidden;margin-top:1rem}}
+td,th{{padding:.6rem .9rem;border-bottom:1px solid #f1e4d6;text-align:left}}.amostra{{display:inline-block;padding:.2rem .6rem;border-radius:6px;font-weight:700;border:1px solid #eadbcb}}
+.ok{{color:#2e7d32;font-weight:700}}.mid{{color:#b26a00;font-weight:700}}.bad{{color:#c62828;font-weight:700}}
+.tipo{{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-top:1.5rem}}@media(max-width:700px){{.tipo{{grid-template-columns:1fr}}}}
+.tipo div{{background:#fff;border-radius:14px;padding:1.5rem}}.t1{{font-family:{FONTE_T};font-size:2.6rem;font-weight:700;line-height:1}}.t2{{font-size:2.2rem;font-weight:600;line-height:1}}
+.dont{{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-top:1.5rem}}
+.dont div{{background:#fff;border-radius:14px;padding:1rem;text-align:center;font-size:.85rem}}.dont svg{{width:100%;height:auto}}
+.x{{color:#c62828;font-weight:700;display:block}}
+footer{{padding:2rem 0;font-size:.85rem;color:#8a706a}}
+</style></head><body>
+<header class="hero"><div class="w"><small>Manual de identidade visual · v1.0</small><h1 style="font-size:3rem;margin:.4rem 0">Doces da Vila</h1>
+<p>Confeitaria artesanal de bairro: afeto, receita de família e capricho. A marca precisa parecer <b>acolhedora como a casa da avó</b>, mas <b>profissional</b> o bastante para vender por Instagram e iFood.</p></div></header>
+
+<section><div class="w"><h2>Conceito</h2><p class="lead">O símbolo une as duas ideias do nome: uma <b>casinha</b> (a vila, o bairro, o feito em casa) cujo telhado é uma <b>cobertura de glacê escorrendo</b>. A porta em arco com um coração convida a entrar. Formas arredondadas e sem cantos vivos reforçam o tom afetivo.</p>
+<div class="grid"><div><div class="box">{inline('logo-horizontal.svg')}</div><p class="cap">Versão principal (horizontal)</p></div>
+<div><div class="box">{inline('logo-vertical.svg')}</div><p class="cap">Versão vertical · embalagens, avatar</p></div></div></div></section>
+
+<section><div class="w"><h2>Variações</h2><p class="lead">Use sempre o arquivo pronto da pasta <code>logos/</code>. Nunca redesenhe ou redistribua os elementos.</p>
+<div class="grid"><div><div class="box dark">{inline('logo-negativo.svg')}</div><p class="cap">Negativo · fundos escuros</p></div>
+<div><div class="box">{inline('logo-monocromatico.svg')}</div><p class="cap">Monocromático · carimbo, gravação, 1 cor</p></div>
+<div><div class="box">{inline('icone.svg')}</div><p class="cap">Ícone · perfil de redes, favicon, app</p></div></div>
+<p class="lead" style="margin-top:1.5rem"><b>Área de proteção:</b> mantenha em volta do logo um espaço livre igual à altura da porta da casinha. <b>Tamanho mínimo:</b> 30 mm (impresso) ou 120 px (tela) de largura na versão horizontal; abaixo disso, use o ícone.</p></div></section>
+
+<section><div class="w"><h2>Cores</h2><p class="lead">Framboesa é a cor da marca; chocolate e creme formam a base neutra; pistache e caramelo dão alegria em detalhes, sem disputar com o principal.</p>
+<div class="cores">{cards_cor}</div>
+<h3 style="margin-top:2rem">Combinações de texto (contraste WCAG calculado)</h3>
+<table><tr><th>Amostra</th><th>Combinação</th><th>Contraste</th><th>Uso</th></tr>{linhas_contraste}</table>
+<p class="cap" style="text-align:left">AA exige 4,5:1 para texto normal e 3:1 para texto grande (títulos ≥ 24 px).</p></div></section>
+
+<section><div class="w"><h2>Tipografia</h2><div class="tipo">
+<div><p class="t1">Aa Bb Cc</p><b>Títulos: serifada</b><p class="lead">No digital: <i>Fraunces</i> ou <i>Lora</i> (Google Fonts, gratuitas). Neste manual aparece Georgia como substituta. Peso negrito, itálico para destaques afetivos ("de morango").</p></div>
+<div><p class="t2">Aa Bb Cc</p><b>Textos: Inter</b><p class="lead">Sem serifa, muito legível em telas pequenas. Use caixa-alta espaçada para chamadas curtas ("ENCOMENDAS ABERTAS").</p></div></div></div></section>
+
+<section><div class="w"><h2>Aplicações</h2><div class="grid">
+<div><div class="box">{cartao_frente}</div><p class="cap">Cartão de visita · frente</p></div>
+<div><div class="box">{cartao_verso}</div><p class="cap">Cartão de visita · verso (dados fictícios)</p></div>
+<div><div class="box">{post}</div><p class="cap">Post para Instagram (1080×1080)</p></div>
+<div><div class="box">{etiqueta}</div><p class="cap">Adesivo para embalagem (Ø 5 cm)</p></div></div></div></section>
+
+<section><div class="w"><h2>O que não fazer</h2><div class="dont">
+<div><svg viewBox="0 0 490 120">{simbolo(CH, FR, FR, 8, 8, 1.04)}<g transform="translate(128 0) scale(1.35 0.75)">{wordmark(0, 80, CH, FR)}</g></svg><span class="x">✕ Distorcer</span></div>
+<div><svg viewBox="0 0 490 120">{simbolo("#3B7DD8", "#7BC043", "#7BC043", 8, 8, 1.04)}{wordmark(128, 66, "#3B7DD8", "#7BC043")}</svg><span class="x">✕ Trocar as cores</span></div>
+<div style="background:{CA}"><svg viewBox="0 0 490 120">{simbolo(FR, CA, CA, 8, 8, 1.04)}{wordmark(128, 66, FR, CR)}</svg><span class="x">✕ Fundo sem contraste</span></div>
+<div><svg viewBox="0 0 490 120">{wordmark(10, 66, CH, FR)}{simbolo(CH, FR, FR, 380, 8, 1.04)}</svg><span class="x">✕ Inverter a ordem</span></div>
+</div></div></section>
+<footer><div class="w">Marca fictícia criada para portfólio. Arquivos vetoriais em <code>logos/</code>. Na entrega final ao cliente, os textos do logo são convertidos em curvas.</div></footer>
+</body></html>"""
+(RAIZ / "manual-de-marca.html").write_text(html, encoding="utf-8")
+print("ok", [f"{t}/{f} {contraste(COR[t][0], COR[f][0]):.2f}" for t, f in pares])
